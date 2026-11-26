@@ -24,5 +24,14 @@ All numbers below come from scripts; their outputs are saved under `results/`.
 ### Stage 0 — setup (26 Nov 2026)
 - Created env, `git init`, `.gitignore` (datasets/, outputs/, checkpoints).
 
+### Stage 1 — data layer (26 Nov 2026)
+- Code: `src/qmit/data/{pneumonia,brisc,transforms}.py`. Tests: `tests/test_data.py` (18 tests, all pass, includes sha256 check of every BRISC file).
+- Reproduce: `conda activate qmit && pip install -e . && pytest && python scripts/data_summary.py`
+- Output: `results/data_summary.md`, `results/data_summary.json`.
+- PneumoniaMNIST: the 8 train/val overlap images occur as 10 train rows; all 10 removed -> train 4,698 (1,214 normal, 3,484 pneumonia). No train/test or val/test overlap. 18 extra identical copies inside train and 3 inside test were left as they are.
+- BRISC: train 4,211 / val 744 / test 1,000 after dropping 9 train copies of test images and 36 extra copies of train-only duplicates. 3,094 files saved as RGB, none with real colour. Median mask coverage at 128 px: 1.25%.
+- Shortcut signals found: no-tumour images are mostly not 512x512 (821/1,198) and are all saved as RGB (1,198/1,198); glioma images are all 512x512. To be tested in Stage 3.
+- Preprocessed BRISC arrays are cached in `outputs/cache/` (git-ignored).
+
 ## Open questions
 - The handoff document still says BRISC is not downloaded; it is (datasets/brisc2025/brisc2025). Not edited.
