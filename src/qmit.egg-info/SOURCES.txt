@@ -1,9 +1,0 @@
-pyproject.toml
-src/qmit/__init__.py
-src/qmit.egg-info/PKG-INFO
-src/qmit.egg-info/SOURCES.txt
-src/qmit.egg-info/dependency_links.txt
-src/qmit.egg-info/top_level.txt
-src/qmit/data/__init__.py
-src/qmit/importance/__init__.py
-src/qmit/models/__init__.py
