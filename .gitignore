@@ -1,0 +1,16 @@
+# data (read-only, never committed)
+datasets/
+dataset_check/
+# checkpoints and large outputs
+outputs/
+*.pt
+*.pth
+*.npz
+*.npy
+results/cache/
+# misc
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
