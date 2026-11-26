@@ -1,0 +1,34 @@
+name: pn_evaluator_densenet121_smoke
+role: evaluator
+dataset: pneumoniamnist
+image_size: 64
+arch: densenet121
+pretrained: true
+seed: 1
+epochs: 1
+batch_size: 64
+lr: 0.001
+weight_decay: 0.0001
+warmup_epochs: 1
+class_weights: inverse_frequency
+augmentation:
+  max_rotation_deg: 10
+  max_shift_frac: 0.05
+  hflip: false
+smoke_subset:
+  train: 256
+  val: 128
+class_weight_values:
+- 1.0
+- 1.0
+device: mps
+n_train: 256
+n_val: 128
+meta:
+  git_commit: 145ded11fec4c29b9bc4aabdaa27048f61e82efe-dirty
+  python: 3.11.18
+  torch: 2.15.0
+  torchvision: 0.29.2
+  numpy: 2.4.6
+  platform: macOS-15.5-arm64-arm-64bit
+  machine: arm64

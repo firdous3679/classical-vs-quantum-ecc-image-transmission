@@ -47,7 +47,9 @@ def run_metadata() -> dict:
     return {
         "git_commit": git_commit(),
         "python": platform.python_version(),
-        "torch": torch.__version__,
+        "torch": str(torch.__version__),
+        "torchvision": __import__("torchvision").__version__,
+        "numpy": np.__version__,
         "platform": platform.platform(),
         "machine": platform.machine(),
     }
