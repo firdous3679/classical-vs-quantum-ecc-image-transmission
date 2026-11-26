@@ -33,5 +33,23 @@ All numbers below come from scripts; their outputs are saved under `results/`.
 - Shortcut signals found: no-tumour images are mostly not 512x512 (821/1,198) and are all saved as RGB (1,198/1,198); glioma images are all 512x512. To be tested in Stage 3.
 - Preprocessed BRISC arrays are cached in `outputs/cache/` (git-ignored).
 
+### Stage 2 — PneumoniaMNIST classifiers (26 Nov 2026)
+- Models (`src/qmit/models/nets.py`):
+  - Sender: ResNet-18 with a block-aligned stem (first conv stride 1, max-pool removed). Its layer4 grid is 8x8 at 64 px, one cell per 8x8 block.
+  - Evaluator: standard DenseNet-121.
+  - Both start from ImageNet weights, with the first layer summed to 1 channel.
+- Settings (`configs/pn_sender.yaml`, `configs/pn_evaluator.yaml`):
+  - Image size 64, AdamW, lr 1e-3, weight decay 1e-4, 1 warm-up epoch then cosine, 30 epochs, batch 64.
+  - Inverse-frequency class weights.
+  - Augmentation: rotation up to ±10° and shift up to ±5%, no flips.
+  - Seeds: sender 0, evaluator 1.
+  - Checkpoint = epoch with the best validation AUC.
+- Smoke test: 256 train / 128 val images, 1 epoch, both models (results in `results/runs/*_smoke`).
+- Reproduce: `conda activate qmit && bash scripts/run_stage2.sh` (about 7 min on the M4 Max with MPS).
+- Results: `results/classifiers_pneumoniamnist.md`, plus `test_metrics.json` and `test_predictions.csv` for each run in `results/runs/`.
+- Note: MPS training is not bit-for-bit deterministic, so a rerun can differ slightly in the last digits.
+
 ## Open questions
+- PneumoniaMNIST: test specificity (about 0.83) is much lower than validation performance (val AUC 0.999). The official test set seems to come from a different mix than train/val. The models were selected on val only and the test set was not used for tuning.
+- JPEG-75 alone lowers specificity (sender 0.838 -> 0.726) and changes 26 sender / 16 evaluator test labels. Decide whether the paper's "clean" reference is JPEG-75, and whether the evaluator should be fine-tuned on JPEG-75 images.
 - The handoff document still says BRISC is not downloaded; it is (datasets/brisc2025/brisc2025). Not edited.

@@ -6,6 +6,7 @@ Writes results/classifiers_<dataset>.md
 import argparse
 import json
 
+import pandas as pd
 import yaml
 
 from qmit.utils import RESULTS
@@ -45,6 +46,12 @@ def main():
             L.append(f"| {cfg['arch']} | {cfg['role']} | {cfg['seed']} | {ts['best_epoch']} | "
                      + " | ".join(fmt(m[k]) for k in keys) + " |")
         L.append("")
+    L.append("## Predicted label changed by JPEG-75 alone (no channel noise)\n")
+    L.append("| Model | Images whose label changed | of |\n|---|---|---|")
+    for cfg, _, _ in rows:
+        p = pd.read_csv(RESULTS / "runs" / cfg["name"] / "test_predictions.csv")
+        L.append(f"| {cfg['arch']} | {int((p.pred_original != p.pred_jpeg75).sum())} | {len(p)} |")
+    L.append("")
     out = RESULTS / f"classifiers_{a.dataset}.md"
     out.write_text("\n".join(L))
     print("\n".join(L))
