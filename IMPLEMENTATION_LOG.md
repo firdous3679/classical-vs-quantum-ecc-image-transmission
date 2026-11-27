@@ -212,7 +212,35 @@ Decision (26 Nov 2026): train the 3-class models anyway, and test context relian
 - Reported per source (variance, Grad-CAM, expert mask, random), as means over images with 95% bootstrap CIs, overall and per class: tumour-block capture (as in Stage 4), number of protected blocks, and the share of the budget used.
 **3. Pilot** — rules to be completed after the concealment rule and the meaning of "uniform" are agreed. Nothing in the pilot runs before then.
 
+### Stage 5 — results so far (26 Nov 2026; ideal code, pilot only, not for the paper)
+- Code:
+  - `src/qmit/jpegblocks.py`: our own reader of per-block JPEG and a Huffman decoder that tolerates bit errors.
+  - `src/qmit/selection.py`: budget-based greedy selection.
+  - `src/qmit/conceal.py`: two concealment rules, "mean" and "interp".
+  - Tests: `tests/test_jpegblocks.py`. All 34 tests pass.
+- Checks:
+  - Restart markers leave the decoded pixels unchanged.
+  - Our decoder matches libjpeg within 1 grey level (200 images).
+  - Corruption stays inside its own block.
+- B_i (`results/stage5_pilot/block_bits_summary.md`):
+  - PneumoniaMNIST: median 87 bits per block, mean 5,557 bits per image.
+  - BRISC: median 80 bits per block, mean 20,502 bits per image.
+  - Overhead not counted in B_i: 3.4–3.5 padding bits and 16 marker bits per block.
+- Qubit-budget capture (`results/stage5_pilot/budget_capture.md`):
+  - At rho = 0.1: Grad-CAM 0.747, variance 0.024, expert mask 0.979, random 0.102.
+  - Variance blocks cost 142 bits on average, against 84–86 for Grad-CAM and the expert mask. So variance protects only 14.4 blocks, against 24.2 for Grad-CAM at the same budget.
+- Pilot simulator: `scripts/stage5_pilot.py`, smoke-tested on 2 images and 1 run. The smoke outputs were deleted and are not results.
+  - The pilot uses the same seeded bit-flip pattern for every scheme.
+- Not run yet: the full pilot, pending decisions on the concealment rule and on "uniform".
+
 ## Open questions
+- Stage 5 pilot, concealment rule. Options:
+  - (a) Mean of decoded neighbours (Firdous's rule).
+  - (b) Edge interpolation.
+  - (c) Detection of corrupted blocks with a per-block CRC-16 on the classical side channel, plus (b).
+- Stage 5 pilot, "uniform". Options:
+  - "spread": the same qubit budget, with blocks spread evenly over the image.
+  - "all": every block protected, which costs the full budget (rho = 1).
 - PneumoniaMNIST saliency has no ground truth. The hit-rate check waits for VinDr-CXR access.
 - BRISC 3-class: both models meet the "context-reliant" rule (tumour erasure changes < 50% of predictions), almost entirely because pituitary and glioma predictions survive erasure. Decide how this is stated in the paper and whether it changes the use of BRISC in E1–E7.
 - PneumoniaMNIST: test specificity (about 0.83) is much lower than validation performance (val AUC 0.999). The official test set seems to come from a different mix than train/val. The models were selected on val only and the test set was not used for tuning.
