@@ -1,14 +1,17 @@
-"""Concealment of 8x8 blocks that cannot be decoded.
+"""Concealment of lost 8x8 blocks (blocks the receiver does not trust).
 
 Neighbours are the blocks that decoded on their own (never other concealed blocks), so the
 result does not depend on the order in which blocks are filled.
 
 rule="mean"   : fill the block with one grey level, the mean of the pixels of its decoded
-                4-neighbour blocks (up, down, left, right); if none, of its decoded 8-neighbours;
-                if none, of all decoded pixels; if nothing decoded, 128.
+                neighbour blocks (the up to 8 surrounding blocks); if none, the mean of all
+                decoded pixels in the image; if nothing decoded, 128.
 rule="interp" : fill each pixel by distance-weighted interpolation from the nearest edge pixels
                 of the decoded 4-neighbours (weight 1/distance), the usual spatial concealment of
                 video decoders; falls back to rule="mean" when no 4-neighbour decoded.
+
+"Decoded" means the block is trusted by the receiver: in syntax-only detection, every block
+that decoded; with checksum detection, only blocks that arrived intact (protected or error-free).
 """
 from __future__ import annotations
 
@@ -41,9 +44,8 @@ def conceal(img: np.ndarray, ok: np.ndarray, rule: str = "mean") -> np.ndarray:
             continue
         if rule not in ("mean", "interp"):
             raise ValueError(rule)
-        n8 = [(r + dr, c + dc) for dr in (-1, 0, 1) for dc in (-1, 0, 1)
-              if (dr or dc) and 0 <= r + dr < gh and 0 <= c + dc < gw and okg[r + dr, c + dc]]
-        nbrs = n4 or n8
+        nbrs = [(r + dr, c + dc) for dr in (-1, 0, 1) for dc in (-1, 0, 1)
+                if (dr or dc) and 0 <= r + dr < gh and 0 <= c + dc < gw and okg[r + dr, c + dc]]
         if nbrs:
             v = np.mean([blk(rr, cc).mean() for rr, cc in nbrs])
         elif okg.any():

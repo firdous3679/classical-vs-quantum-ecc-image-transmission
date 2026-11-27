@@ -210,7 +210,37 @@ Decision (26 Nov 2026): train the 3-class models anyway, and test context relian
 - Budget per image: C(rho) = rho x sum_i B_i (rate 1/2, so c_i = B_i), for rho = 0.1, 0.2, 0.3.
 - Selection: rank blocks by weight (ties at random, seed 0; random scheme = seeded permutation, seed 1). Walk down the ranking and add each block whose cost still fits in the remaining budget. A block that does not fit is skipped, and the walk continues.
 - Reported per source (variance, Grad-CAM, expert mask, random), as means over images with 95% bootstrap CIs, overall and per class: tumour-block capture (as in Stage 4), number of protected blocks, and the share of the budget used.
-**3. Pilot** — rules to be completed after the concealment rule and the meaning of "uniform" are agreed. Nothing in the pilot runs before then.
+**3. Pilot** — rules fixed on 26 Nov 2026, after Firdous's decision and before any pilot run:
+- Images:
+  - BRISC: 50 meningioma test images (seeded draw, seed 0).
+  - PneumoniaMNIST: 50 test images, 25 normal and 25 pneumonia (seeded draw, seed 0).
+- Channel (ideal code):
+  - Protected blocks arrive without error.
+  - Each payload bit of an unprotected block flips independently with p_u = 0.5(1 - sqrt(1 - gamma)).
+  - Grid: gamma in {0.01, 0.02, 0.04, 0.08, 0.12}, rho in {0.1, 0.3}, 10 channel runs per image.
+  - The bit-flip pattern is seeded per (dataset, image, gamma, run) and shared by every scheme and rho, so schemes differ only in which blocks they protect.
+- Schemes, all under the same budget rule as part 2:
+  - none, random (new random choice per image and run), variance, Grad-CAM, expert mask (BRISC only).
+  - spread: the same qubit budget with blocks spread evenly, ranked by the bit-reversed raster index.
+- Runs. Detection is the only difference between A and B:
+  - Run A: syntax-only detection (a block is lost only if it fails to decode); fill = mean of decoded neighbours.
+  - Run B: syntax + 16-bit checksum detection (a block is lost if it fails to decode or its checksum fails); same fill as A.
+  - Run C (extra): checksum detection, edge-interpolation fill.
+  - The checksum is modelled as perfect detection of any bit error in the block. A real CRC-16 misses a random error pattern with probability about 2^-16, which is ignored.
+- Fill rule for runs A and B:
+  - A lost block takes one grey level: the mean of the pixels of its decoded neighbours (the up to 8 surrounding blocks the receiver trusts).
+  - If it has none, it takes the image mean (the mean of all trusted pixels).
+  - "Trusted" means decoded in run A, and intact (protected or error-free) in runs B and C. Concealed blocks are never used as neighbours.
+- Classical side-channel overhead (error-free, not qubits):
+  - Selection mask: L bits per image (64 for PneumoniaMNIST, 256 for BRISC).
+  - Runs B and C add 16 checksum bits per block: 1,024 bits per PneumoniaMNIST image and 4,096 per BRISC image. That is about 18% and 20% of the mean payload of 5,557 and 20,502 bits.
+- Metrics:
+  - Diagnosis agreement: the evaluator's label on the received image equals its label on the error-free per-block JPEG-75 image, decoded by our decoder.
+  - Whole-image PSNR, and PSNR inside the expert mask (BRISC), both against the same error-free image.
+  - Per image, MSE is averaged over its 10 runs, then converted to PSNR (inf = no error). Reported: median over images.
+  - Intact share of unprotected blocks, per gamma.
+  - Image-level bootstrap 95% CIs (2000 resamples, seed 12345).
+- Every output is labelled "IDEAL CODE, PILOT ONLY, NOT FOR THE PAPER".
 
 ### Stage 5 — results so far (26 Nov 2026; ideal code, pilot only, not for the paper)
 - Code:
