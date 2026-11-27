@@ -1,0 +1,36 @@
+{
+  "label": "IDEAL CODE, PILOT ONLY, NOT FOR THE PAPER",
+  "meta": {
+    "git_commit": "ea8a048c316d6d7c0d08cae34f4de0664bb8ff06",
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.4.6",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "pneumoniamnist": {
+    "n_images": 624,
+    "blocks_per_image": 64,
+    "B_median": 87.0,
+    "B_mean": 86.83463541666667,
+    "B_min": 16,
+    "B_max": 195,
+    "sum_B_per_image_mean": 5557.416666666667,
+    "pad_bits_per_block_mean": 3.5049078525641026,
+    "marker_bits_per_block": 16,
+    "jpeg_file_bytes_mean": 1186.076923076923
+  },
+  "brisc3": {
+    "n_images": 860,
+    "blocks_per_image": 256,
+    "B_median": 80.0,
+    "B_mean": 80.08508811773255,
+    "B_min": 12,
+    "B_max": 265,
+    "sum_B_per_image_mean": 20501.782558139534,
+    "pad_bits_per_block_mean": 3.4270848473837208,
+    "marker_bits_per_block": 16,
+    "jpeg_file_bytes_mean": 3528.4511627906977
+  }
+}
