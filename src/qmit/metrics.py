@@ -58,3 +58,13 @@ def bootstrap(y: np.ndarray, prob: np.ndarray, classes: list[str], n_boot: int =
         res[k] = {"value": v, "ci95_low": float(lo), "ci95_high": float(hi)}
     return {"n_images": int(n), "n_boot": n_boot, "boot_seed": seed, "boot_skipped": skipped,
             "metrics": res}
+
+
+def boot_mean(x) -> dict:
+    """Mean over items with a percentile bootstrap 95% CI (2000 resamples of items, seed 12345).
+    Moved here unchanged from the Stage 3d / 4 / 5 scripts, which now import it."""
+    x = np.asarray(x, float)
+    rng = np.random.default_rng(BOOT_SEED)
+    b = [x[rng.integers(0, len(x), len(x))].mean() for _ in range(N_BOOT)]
+    lo, hi = np.percentile(b, [2.5, 97.5])
+    return {"value": float(x.mean()), "ci95_low": float(lo), "ci95_high": float(hi), "n": int(len(x))}

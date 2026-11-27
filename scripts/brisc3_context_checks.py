@@ -21,6 +21,7 @@ import numpy as np
 import torch
 from scipy import ndimage
 
+from qmit.metrics import boot_mean
 from qmit.data.datasets import jpeg_roundtrip, to_tensor
 from qmit.data.transforms import HEAD_MIN_THRESHOLD, HEAD_REL_THRESHOLD
 from qmit.evaluate import load_run
@@ -75,12 +76,7 @@ def control_region(region, tissue, rng):
     return None
 
 
-def boot_share(x, rng_seed=BOOT_SEED):
-    x = np.asarray(x, float)
-    rng = np.random.default_rng(rng_seed)
-    b = [x[rng.integers(0, len(x), len(x))].mean() for _ in range(N_BOOT)]
-    lo, hi = np.percentile(b, [2.5, 97.5])
-    return {"value": float(x.mean()), "ci95_low": float(lo), "ci95_high": float(hi), "n": int(len(x))}
+boot_share = boot_mean          # moved to qmit.metrics.boot_mean (identical code)
 
 
 def boot_median(x):

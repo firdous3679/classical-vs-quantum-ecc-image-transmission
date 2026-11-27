@@ -467,6 +467,15 @@ Reproduce: `bash scripts/run_stage7b.sh` (EfficientNet training about 35 min in 
 - PSNR inside the lesion: lesion-only and lesion + nearby give inf (error-free) on most images; Grad-CAM gives inf on BRISC and 28.5–35.4 dB on RSNA (all, γ ≤ 0.04).
 - **Caveat:** on the RSNA opacity subsets, the reference "no opacity" class is tiny (DenseNet: 24 of 100 images; AP: 2; EfficientNet AP: 1). Class-balanced agreement there is unstable (some point estimates lie outside their bootstrap CI). Use the opacity call rate for RSNA lesion results.
 
+### Final results — lesion capture under the qubit budget (27 Nov 2026)
+Purpose: the paper's capture table (Table 7, Section 6.3) must not cite a pilot file. BRISC numbers came from `results/stage5_pilot/budget_capture.md` (stamped pilot); the capture test uses no channel and no code, so the numbers stand. **No rule and no number changed; only moved and relabelled.**
+- New: `scripts/final_capture.py` → `results/final/capture_budget.{md,json}` (no pilot label). BRISC all 860 test images; RSNA the 1,024 opacity test images (also AP / PA). Per dataset and rho: capture [CI], protected blocks [CI], mean B_i of protected blocks.
+- Rules exactly as Stage 5 / 6b: C(ρ) = ρ·ΣB_i, c_i = B_i, ρ = 0.1/0.2/0.3; greedy, skip what does not fit; one tie-break generator (seed 0) per (ρ, source) walked over the images in test order; random weights seed 1 (BRISC: 860 × 256; RSNA: drawn for the whole 4,496-image test set, as in Stage 6b); lesion block = any block with a lesion pixel; weights from the Stage 4 / 6b importance files; bootstrap 2000, seed 12345.
+- Code reuse, no copies: the identical bootstrap-mean helper that existed in three scripts (stage4_importance, stage5_budget_capture, brisc3_context_checks) was moved to `qmit.metrics.boot_mean`; those scripts now import it. The selection loop the Stage 5 and 6b scripts used is now `qmit.selection.select_budget_rows` (calls `select_budget`).
+- Check (`python scripts/final_capture.py --check`): 300 values compared with the Stage 5 / 6b JSON files (capture value, CI and n; protected blocks; mean B_i) — **0 differ, exact float equality**. Test: `tests/test_final_capture.py` (also asserts the Section 6.3 numbers). All 43 tests pass.
+- New values not in the old files (no old value to compare): RSNA protected-blocks CI and RSNA mean B_i of protected blocks (ρ = 0.1: variance 103.7, Grad-CAM 61.9, lesion only 62.0, random 60.8).
+- Reproduce: `bash scripts/run_final.sh`.
+
 ## Open questions
 - PneumoniaMNIST saliency has no ground truth. The hit-rate check waits for VinDr-CXR access.
 - BRISC 3-class: both models meet the "context-reliant" rule (tumour erasure changes < 50% of predictions), almost entirely because pituitary and glioma predictions survive erasure. Decide how this is stated in the paper and whether it changes the use of BRISC in E1–E7.

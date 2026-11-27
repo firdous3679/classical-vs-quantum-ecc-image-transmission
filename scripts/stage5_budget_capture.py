@@ -7,6 +7,7 @@ results/stage5_pilot/{block_bits_summary,budget_capture}.{json,md}
 """
 import numpy as np
 
+from qmit.metrics import boot_mean
 from qmit import jpegblocks as jb
 from qmit.data.datasets import load_split_arrays
 from qmit.selection import select_budget
@@ -17,14 +18,6 @@ OUT = RESULTS / "stage5_pilot"
 RHOS = [0.1, 0.2, 0.3]
 TIE_SEED, RANDOM_SEED, N_BOOT, BOOT_SEED = 0, 1, 2000, 12345
 SIZES = {"pneumoniamnist": 64, "brisc3": 128}
-
-
-def boot_mean(x):
-    x = np.asarray(x, float)
-    rng = np.random.default_rng(BOOT_SEED)
-    b = [x[rng.integers(0, len(x), len(x))].mean() for _ in range(N_BOOT)]
-    lo, hi = np.percentile(b, [2.5, 97.5])
-    return {"value": float(x.mean()), "ci95_low": float(lo), "ci95_high": float(hi), "n": int(len(x))}
 
 
 def fmt(d, nd=3):

@@ -25,3 +25,14 @@ def select_budget(w: np.ndarray, B: np.ndarray, rho: float, tie_rng: np.random.G
             sel[i] = True
             left -= B[i]
     return sel
+
+
+def select_budget_rows(W: np.ndarray, B: np.ndarray, rho: float, rows, tie_seed: int) -> np.ndarray:
+    """select_budget for the images in `rows` (in that order), one tie-break generator (seeded with
+    tie_seed) shared across them, as in the Stage 5 (BRISC) and Stage 6b (RSNA) capture tests.
+    W: (n, ...) weights, B: (n, blocks). Returns a boolean (n, blocks) array; rows not listed stay False."""
+    tie = np.random.default_rng(tie_seed)
+    sel = np.zeros(B.shape, bool)
+    for i in rows:
+        sel[i] = select_budget(W[i].ravel(), B[i], rho, tie)
+    return sel

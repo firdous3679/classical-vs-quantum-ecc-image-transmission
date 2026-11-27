@@ -19,6 +19,7 @@ import numpy as np
 from matplotlib.patches import Rectangle
 from scipy.stats import spearmanr
 
+from qmit.metrics import boot_mean
 from qmit.data.datasets import jpeg_roundtrip, to_tensor
 from qmit.evaluate import load_run
 from qmit.importance.blocks import BLOCK, block_weights, normalise_max, variance_map
@@ -29,14 +30,6 @@ SENDER = {"pneumoniamnist": "pn_sender_resnet18_jpeg75", "brisc3": "brisc3_sende
 BUDGETS = [0.10, 0.20, 0.30]
 TIE_SEED, RANDOM_SEED, FIG_SEED, N_BOOT, BOOT_SEED = 0, 1, 0, 2000, 12345
 OUT = RESULTS / "importance"
-
-
-def boot_mean(x):
-    x = np.asarray(x, float)
-    rng = np.random.default_rng(BOOT_SEED)
-    b = [x[rng.integers(0, len(x), len(x))].mean() for _ in range(N_BOOT)]
-    lo, hi = np.percentile(b, [2.5, 97.5])
-    return {"value": float(x.mean()), "ci95_low": float(lo), "ci95_high": float(hi), "n": int(len(x))}
 
 
 def boot_median(x):
