@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "git_commit": "0ee4f598bd1c6d248ffaa634e697e7f49f80c4de-dirty",
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.4.6",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "classes": [
+    "glioma",
+    "meningioma",
+    "pituitary"
+  ],
+  "chance_balanced_accuracy": 0.3333333333333333,
+  "pass_rule": "head-shape probe on crop=head has balanced accuracy <= 0.4",
+  "head_shape_probe_crop_head": {
+    "depth": 6,
+    "balanced_accuracy": 0.4849427890141183,
+    "ci95_low": 0.4524713823785539,
+    "ci95_high": 0.5198100435698891,
+    "recall_by_class": {
+      "glioma": 0.4645669291338583,
+      "meningioma": 0.4869281045751634,
+      "pituitary": 0.5033333333333333
+    }
+  },
+  "metadata_baseline": {
+    "depth": 4,
+    "balanced_accuracy": 0.4641394335511983,
+    "ci95_low": 0.4458262243888852,
+    "ci95_high": 0.48196208510159283,
+    "recall_by_class": {
+      "glioma": 1.0,
+      "meningioma": 0.3790849673202614,
+      "pituitary": 0.013333333333333334
+    }
+  },
+  "head_shape_probe_crop_none": {
+    "depth": 5,
+    "balanced_accuracy": 0.5916379325133377,
+    "ci95_low": 0.5591829351990187,
+    "ci95_high": 0.6217272577958733,
+    "recall_by_class": {
+      "glioma": 0.5196850393700787,
+      "meningioma": 0.40522875816993464,
+      "pituitary": 0.85
+    }
+  },
+  "plane_mix_test": {
+    "glioma": {
+      "axial": 85,
+      "coronal": 81,
+      "sagittal": 88
+    },
+    "meningioma": {
+      "axial": 137,
+      "coronal": 86,
+      "sagittal": 83
+    },
+    "pituitary": {
+      "axial": 124,
+      "coronal": 90,
+      "sagittal": 86
+    }
+  },
+  "head_shape_probe_within_plane": {
+    "axial": {
+      "depth": 4,
+      "balanced_accuracy": 0.5245402752577367,
+      "ci95_low": 0.4744005042226656,
+      "ci95_high": 0.5726865548273375,
+      "recall_by_class": {
+        "glioma": 0.6941176470588235,
+        "meningioma": 0.22627737226277372,
+        "pituitary": 0.6532258064516129
+      }
+    },
+    "coronal": {
+      "depth": 6,
+      "balanced_accuracy": 0.5997990238300316,
+      "ci95_low": 0.5451513260066254,
+      "ci95_high": 0.6585781599735222,
+      "recall_by_class": {
+        "glioma": 0.4074074074074074,
+        "meningioma": 0.5697674418604651,
+        "pituitary": 0.8222222222222222
+      }
+    },
+    "sagittal": {
+      "depth": 6,
+      "balanced_accuracy": 0.6520256501693878,
+      "ci95_low": 0.5970648411125834,
+      "ci95_high": 0.7096323681698593,
+      "recall_by_class": {
+        "glioma": 0.6477272727272727,
+        "meningioma": 0.5060240963855421,
+        "pituitary": 0.8023255813953488
+      }
+    }
+  },
+  "plane_only_baseline": {
+    "depth": 1,
+    "balanced_accuracy": 0.3082617123839912,
+    "ci95_low": 0.28208064270345884,
+    "ci95_high": 0.3353388209149554,
+    "recall_by_class": {
+      "glioma": 0.6535433070866141,
+      "meningioma": 0.27124183006535946,
+      "pituitary": 0.0
+    }
+  },
+  "passed": false
+}

@@ -169,3 +169,40 @@ def test_grey_from_grey_rgb_is_lossless():
     im = Image.fromarray(np.stack([g] * 3, -1), "RGB")
     out, colour = to_grey(im)
     assert not colour and np.array_equal(out, g)
+
+
+# ------------------------------------------------------------ BRISC 3-class task
+
+@pytest.fixture(scope="module")
+def bidx3():
+    return brisc.build_classification_index_3class()
+
+
+def test_brisc3_same_membership_as_4class(bidx, bidx3):
+    idx4, _ = bidx
+    idx3, rep = bidx3
+    assert set(idx3.tumor_label) == set(brisc.CLASSES_3)
+    keep4 = idx4[idx4.tumor_label != "no_tumor"]
+    for f in ["train", "val", "test"]:
+        assert set(idx3[idx3.fold == f].path) == set(keep4[keep4.fold == f].path)
+    assert rep["clean_counts"]["test"] == 860
+
+
+def test_brisc3_every_test_image_has_mask(bidx3):
+    idx3, _ = bidx3
+    test = idx3[idx3.fold == "test"]
+    assert (test.mask_path != "").all()
+    assert test.mask_path.str.startswith("segmentation_task/test/masks/").all()
+    assert all((brisc.BRISC_ROOT / p).exists() for p in test.mask_path)
+
+
+def test_brisc3_test_equals_segmentation_test(bidx3):
+    """Same 860 images as segmentation_task/test: same file names and identical bytes (sha256)."""
+    idx3, _ = bidx3
+    test = idx3[idx3.fold == "test"]
+    m = brisc.read_manifest()
+    seg = m[(m.task == "segmentation") & (m.split == "test") & (~m.is_mask)]
+    assert len(test) == len(seg) == 860
+    assert set(test.filename) == set(seg.filename)
+    sha_seg = dict(zip(seg.filename, seg.sha256))
+    assert all(sha_seg[f] == h for f, h in zip(test.filename, test.sha256))

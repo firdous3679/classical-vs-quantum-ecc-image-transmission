@@ -89,8 +89,35 @@ All numbers below come from scripts; their outputs are saved under `results/`.
   - The remaining cue is head aspect. The 216x369 no-tumour files have narrow heads (median width/height: axial 0.627, coronal 0.546). No-tumour files that are 512x512 do not (axial 0.886, coronal 0.847). Same class and plane, so the narrowness looks like a horizontal squash in the source files, not anatomy.
 - Verdict: the crop removes the frame and padding cue but not the shape cue. BRISC training is on hold pending a decision.
 
+### Stage 3c — BRISC becomes a 3-class task (decided 26 Nov 2026)
+**Decision:** the BRISC task is now glioma / meningioma / pituitary. no_tumour is dropped from train, val and test. The 4-class code and all probe results are kept, for a possible supplementary 4-class run with aspect augmentation.
+
+**Why no_tumour was dropped. Evidence (all on test, from `results/brisc_shortcut/`):**
+- No-pixel baseline (original width, height, padding only): finds no-tumour images with recall 0.836 and balanced accuracy 0.909 (chance 0.5). Source: `metadata_baseline.md`.
+- Head-shape probe (head height, width, aspect and area in the final 128 px image): balanced accuracy 0.818 with pad only and still 0.809 after the head crop (chance 0.5). Source: `head_geometry_probe.md`.
+- Cause: 354 no-tumour files (235 train, 42 val, 77 test) are 216x369 with horizontally squashed heads. Median head aspect is 0.627 axial and 0.546 coronal, against 0.886 and 0.847 for 512x512 no-tumour files of the same plane. No preprocessing step removes this without inventing a correction or changing the test set.
+
+**3-class data** (`brisc.build_classification_index_3class`, same train/val/test membership as the 4-class index):
+- Train 3,312 / val 585 / test 860.
+- Rows dropped: 899 / 159 / 140 no_tumour.
+- Tests (24 pass) confirm two things. Every test image has a mask in `segmentation_task/test/masks`. The 860 test images are the same files as `segmentation_task/test`, with the same names and identical sha256.
+
+**3-class probe** (`python scripts/brisc3_probe.py`, results in `brisc3_probe.md`). Pass rule fixed before the run: balanced accuracy <= 0.40 (chance 0.333).
+
+| Probe | Balanced accuracy [95% CI] |
+|---|---|
+| Head shape, crop to head (main) | 0.485 [0.452, 0.520] — **FAIL** |
+| Head shape, pad only | 0.592 [0.559, 0.622] |
+| No-pixel metadata | 0.464 [0.446, 0.482] |
+| Plane label only (diagnostic) | 0.308 [0.282, 0.335] |
+| Head shape within axial / coronal / sagittal | 0.525 / 0.600 / 0.652 |
+
+Reading of these numbers (an interpretation, not verified): plane does not explain the signal, and every glioma file is 512x512, so it is not the squash artefact. The likely source is slice choice: a slice is cut through the tumour, so tumour location shapes the head outline. The metadata baseline relies on format: non-512 files are mostly meningioma (118 of 306 meningioma test images, against 102 of 1,113 in train).
+
+Status: training is on hold, as instructed, because the probe failed.
+
 ## Open questions
-- BRISC: how to neutralise the squashed 216x369 no-tumour files (354 files across folds; most of the no-tumour test set). Options are given in the chat of 26 Nov 2026.
+- BRISC 3-class: the head-shape probe is 0.485 (rule <= 0.40). Proceed, or change the task again? Options are in the chat of 26 Nov 2026.
 - PneumoniaMNIST: test specificity (about 0.83) is much lower than validation performance (val AUC 0.999). The official test set seems to come from a different mix than train/val. The models were selected on val only and the test set was not used for tuning.
 - JPEG-75 alone lowers specificity (sender 0.838 -> 0.726) and changes 26 sender / 16 evaluator test labels. Decide whether the paper's "clean" reference is JPEG-75, and whether the evaluator should be fine-tuned on JPEG-75 images.
 - The handoff document still says BRISC is not downloaded; it is (datasets/brisc2025/brisc2025). Not edited.

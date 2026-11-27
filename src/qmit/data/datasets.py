@@ -18,14 +18,19 @@ def load_split_arrays(dataset: str, size: int, crop: str | None = None) -> dict:
         d = pneumonia.load_pneumonia(size)
         folds = {s: (d.images[s], d.labels[s]) for s in pneumonia.SPLITS}
         return {"folds": folds, "classes": pneumonia.CLASSES, "report": d.report}
-    if dataset == "brisc":
-        idx, rep = brisc.build_classification_index()
+    if dataset in ("brisc", "brisc3"):
+        if dataset == "brisc":
+            idx, rep = brisc.build_classification_index()
+            classes = brisc.CLASSES
+        else:
+            idx, rep = brisc.build_classification_index_3class()
+            classes = brisc.CLASSES_3
         arr = brisc.load_arrays(idx, size, crop or brisc.DEFAULT_CROP)
         folds = {}
         for f in ["train", "val", "test"]:
             sel = (idx.fold == f).to_numpy()
             folds[f] = (arr["images"][sel], idx.label.to_numpy()[sel].astype(np.int64))
-        return {"folds": folds, "classes": brisc.CLASSES, "report": rep, "index": idx, "arrays": arr}
+        return {"folds": folds, "classes": classes, "report": rep, "index": idx, "arrays": arr}
     raise ValueError(dataset)
 
 

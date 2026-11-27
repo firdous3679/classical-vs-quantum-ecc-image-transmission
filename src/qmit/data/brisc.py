@@ -112,6 +112,30 @@ def build_classification_index(root: Path = BRISC_ROOT, val_fraction: float = VA
     return idx, rep
 
 
+CLASSES_3 = ["glioma", "meningioma", "pituitary"]
+
+
+def build_classification_index_3class(root: Path = BRISC_ROOT, val_fraction: float = VAL_FRACTION,
+                                      seed: int = SPLIT_SEED) -> tuple[pd.DataFrame, dict]:
+    """3-class task (glioma, meningioma, pituitary), decided 26 Nov 2026.
+
+    Built from the 4-class index, so train/val/test membership is unchanged; the
+    no_tumor rows are dropped from every fold and labels are renumbered 0..2.
+    Reason: the no_tumor class carries a format shortcut (squashed 216x369 files,
+    see IMPLEMENTATION_LOG.md, Stage 3c).
+    """
+    idx, rep4 = build_classification_index(root, val_fraction, seed)
+    dropped = idx[idx.tumor_label == "no_tumor"].fold.value_counts().reindex(["train", "val", "test"]).to_dict()
+    idx = idx[idx.tumor_label != "no_tumor"].copy()
+    idx["label"] = idx.tumor_label.map({c: i for i, c in enumerate(CLASSES_3)}).astype(int)
+    idx = idx.reset_index(drop=True)
+    rep = {"based_on_4class": rep4, "no_tumor_rows_dropped": dropped,
+           "clean_counts": idx.fold.value_counts().reindex(["train", "val", "test"]).to_dict(),
+           "class_counts": {f: idx[idx.fold == f].tumor_label.value_counts().reindex(CLASSES_3).to_dict()
+                            for f in ["train", "val", "test"]}}
+    return idx, rep
+
+
 def build_segmentation_index(root: Path = BRISC_ROOT) -> tuple[pd.DataFrame, dict]:
     """Image/mask pairs of the segmentation task. Train copies of test images are dropped."""
     m = read_manifest(root)
