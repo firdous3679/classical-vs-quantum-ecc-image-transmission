@@ -327,8 +327,35 @@ Decision (26 Nov 2026): train the 3-class models anyway, and test context relian
 - Reproduce: `pytest tests/test_rsna.py && python scripts/rsna_data_summary.py` (DICOM decoding takes about 1.5 min the first time; cached in `outputs/cache/`).
 - Not started: training, capture test and floor check. They wait for the image-size decision.
 
+### Stage 6b — RSNA rules fixed BEFORE any RSNA training (26 Nov 2026)
+**Image size.** 128 px is the default. Size check:
+- Train one evaluator at 128 px and one at 224 px with identical settings (JPEG-75, seed 1). Compare validation AUC only, never test.
+- **Rule:** if 224 beats 128 by more than 0.02 validation AUC, stop and tell Firdous. Otherwise continue at 128.
+- If 128 is kept, its size-check evaluator *is* the final RSNA evaluator. Same config and seed; selected on validation only.
+
+**Training settings** (same recipe as the other datasets):
+- ImageNet weights; AdamW lr 1e-3, weight decay 1e-4; 1 warm-up epoch then cosine; 30 epochs; batch 64.
+- Inverse-frequency class weights (about 24% opacity).
+- Augmentation: rotation up to ±10°, shift up to ±5%, no flips (chest X-ray).
+- JPEG-75 train and val images. Best epoch chosen on validation AUC.
+- Seeds: sender ResNet-18 (block-aligned) 0, evaluator DenseNet-121 1.
+
+**View-position safeguards:**
+- View-only baseline: AUC on the test set from the AP/PA label alone (AP = 1, PA = 0), with a 95% bootstrap CI.
+- Every RSNA result (clean AUC, agreement, capture) is reported for all images, AP only and PA only.
+
+**Context checks after training** (rules as in BRISC Stage 3d, adapted):
+- Erase test, both models, on the opacity test images:
+  - Region = union of the expert boxes at 128 px, dilated by 1 px, filled with the mean of a 3 px ring just outside it, restricted to body tissue (same threshold rule as the BRISC head mask).
+  - Control = the same region moved to a random place inside the body, not touching the boxes or their ring. Seeded placement, up to 1,000 tries. Images where no place exists are reported and left out of the paired comparison.
+  - The erased image is re-encoded with JPEG-75. Reported: share of predictions that change, with 95% CIs, tumour-style erase vs control, and the paired difference.
+  - **Decision rule:** a model is called context-reliant if the box-erase share is below 0.5, or not above the control share.
+- Grad-CAM, sender only: (share of Grad-CAM inside the boxes) / (box share of the image), on opacity test images.
+- Flat-image floor: evaluator predictions on flat grey images at levels 0, 32, 64, ..., 224 and 255, and the implied per-class agreement, class-balanced agreement and AUC floor.
+
+**Capture tests:** as in Stage 4 (top 10/20/30% of blocks) and Stage 5 (qubit budget rho = 0.1/0.2/0.3), for variance, Grad-CAM, expert boxes and random. A region block is any block with at least one box pixel. Opacity test images only.
+
 ## Open questions
-- RSNA image size: 128 or 224 px. Proposal in the chat of 26 Nov 2026.
 - PneumoniaMNIST saliency has no ground truth. The hit-rate check waits for VinDr-CXR access.
 - BRISC 3-class: both models meet the "context-reliant" rule (tumour erasure changes < 50% of predictions), almost entirely because pituitary and glioma predictions survive erasure. Decide how this is stated in the paper and whether it changes the use of BRISC in E1–E7.
 - PneumoniaMNIST: test specificity (about 0.83) is much lower than validation performance (val AUC 0.999). The official test set seems to come from a different mix than train/val. The models were selected on val only and the test set was not used for tuning.
