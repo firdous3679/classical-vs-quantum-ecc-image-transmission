@@ -429,6 +429,25 @@ Reproduce: `bash scripts/run_stage7.sh` (simulation about 5 min on the M4 Max; a
 - Concealed-block share ranges from about 0.12 (none) to 0.09 (protected schemes) at γ = 0.04.
 - RSNA clean AUC on the 200 view-balanced images is 0.818, lower than within AP (0.849) or PA (0.855), because balancing the views removes the view cue.
 
+### Stage 7b — rules fixed BEFORE running (27 Nov 2026). IDEAL CODE, PILOT ONLY
+Same 200-image samples, seeds, channel, detection (syntax), fill (interp), γ, ρ, runs and bootstrap as Stage 7.
+
+**1. Expert schemes** (BRISC and RSNA; PneumoniaMNIST has no lesion annotation).
+- A lesion block = any 8x8 block with at least one lesion pixel (BRISC mask; RSNA boxes).
+- "expert" = **lesion only**, unchanged from Stage 7: lesion blocks ranked by the share of their pixels inside the lesion; no other block has weight, so after the lesion the greedy budget fill follows the fixed tie-break order.
+- "expert_near" = **lesion + nearby**: lesion blocks first (same order as "expert"), then every other block by Euclidean distance between block centres to the nearest lesion block, nearest first. Equal distances are broken by the same fixed tie-break order (seed 0). No random fill.
+- Lesion subset: BRISC all 200 images; RSNA the 100 ground-truth opacity images (50 AP, 50 PA). All expert comparisons are reported on this subset only, with none, random, spread, variance and Grad-CAM on the same images.
+- Reported on the lesion subset, for every scheme: class-balanced and per-class agreement (reference classes as in Stage 7), PSNR inside the lesion (median over images), concealed-block share. BRISC: AUC (macro) as well. RSNA: AUC is undefined (one ground-truth class), so report instead the **opacity call rate** = share of runs where the received image is labelled opacity, with its value on clean JPEG-75 images; RSNA also split by AP and PA.
+- Paired differences reported (95% CI, descriptive, no decision rule): expert_near − expert, expert_near − Grad-CAM, expert − Grad-CAM.
+- The Stage 7 schemes are re-simulated with the same seeds, so their received images are identical to Stage 7.
+
+**2. Second evaluator: EfficientNet-B0** (torchvision, ImageNet weights, first conv summed to 1 channel, standard strides, classifier replaced).
+- One per dataset; same split and image size; trained on JPEG-75 train/val images from the start (PneumoniaMNIST too, unlike its DenseNet evaluator, which was fine-tuned on JPEG-75 from an original-image checkpoint); **seed 2**.
+- Same recipe as the DenseNet evaluators: AdamW lr 1e-3, weight decay 1e-4, 1 warm-up epoch then cosine, 30 epochs, batch 64, same augmentation and class weights per dataset; best epoch on validation AUC. Smoke test first.
+- Report clean AUC on the whole test set (JPEG-75 and original), with CIs; RSNA also AP and PA.
+- Re-run the Stage 7 simulation with this evaluator (reference = its own label on the error-free JPEG-75 image) and apply the **same go/no-go rule** as Stage 7: Grad-CAM − variance, ρ = 0.2, γ = 0.01, 0.02, 0.04, paired 95% CI above zero for class-balanced agreement and AUC; GO if RSNA passes and at least one other dataset passes.
+- Grad-CAM still comes from the sender only (decision: the evaluator is never used to build an importance map).
+
 ## Open questions
 - PneumoniaMNIST saliency has no ground truth. The hit-rate check waits for VinDr-CXR access.
 - BRISC 3-class: both models meet the "context-reliant" rule (tumour erasure changes < 50% of predictions), almost entirely because pituitary and glioma predictions survive erasure. Decide how this is stated in the paper and whether it changes the use of BRISC in E1–E7.
