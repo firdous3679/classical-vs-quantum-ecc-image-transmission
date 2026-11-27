@@ -1,0 +1,19 @@
+name: pn_sender_resnet18_jpeg75
+init_from: pn_sender_resnet18         # fine-tune the Stage 2 checkpoint (same role, same seed)
+jpeg_quality: 75          # train and val images are JPEG-75 decoded
+role: sender
+dataset: pneumoniamnist
+image_size: 64
+arch: resnet18_block_aligned
+pretrained: true          # ImageNet weights, first layer summed to 1 channel
+seed: 0
+epochs: 10
+batch_size: 64
+lr: 0.0001
+weight_decay: 0.0001
+warmup_epochs: 0
+class_weights: inverse_frequency
+augmentation:
+  max_rotation_deg: 10
+  max_shift_frac: 0.05
+  hflip: false            # chest X-rays are not left-right symmetric

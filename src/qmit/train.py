@@ -1,6 +1,6 @@
 """Train one classifier from a YAML config.
 
-Usage:
+Usage (fine-tuning: set init_from and jpeg_quality in the config):
   python -m qmit.train --config configs/pn_sender.yaml            # full run
   python -m qmit.train --config configs/pn_sender.yaml --smoke    # small subset, 1 epoch
 
@@ -21,7 +21,7 @@ import torch
 import torch.nn as nn
 import yaml
 
-from .data.datasets import augment, load_split_arrays, subset, to_tensor
+from .data.datasets import augment, jpeg_roundtrip, load_split_arrays, subset, to_tensor
 from .metrics import point_metrics
 from .models.nets import build_model
 from .utils import OUTPUTS, RESULTS, get_device, run_metadata, save_json, set_seed
@@ -60,10 +60,19 @@ def main(argv=None):
     if a.smoke:
         xtr, ytr = subset(xtr, ytr, cfg["smoke_subset"]["train"], cfg["seed"])
         xva, yva = subset(xva, yva, cfg["smoke_subset"]["val"], cfg["seed"])
+    if cfg.get("jpeg_quality"):
+        # train and select on JPEG-decoded images, as the receiver will see them
+        xtr, xva = jpeg_roundtrip(xtr, cfg["jpeg_quality"]), jpeg_roundtrip(xva, cfg["jpeg_quality"])
     Xtr, Ytr = to_tensor(xtr).to(dev), torch.from_numpy(ytr).to(dev)
     Xva = to_tensor(xva).to(dev)
 
-    model = build_model(cfg["arch"], len(classes), cfg["pretrained"]).to(dev)
+    model = build_model(cfg["arch"], len(classes), cfg["pretrained"])
+    if cfg.get("init_from"):
+        ck = torch.load(OUTPUTS / "runs" / cfg["init_from"] / "best.pt", map_location="cpu")
+        assert ck["config"]["arch"] == cfg["arch"] and ck["config"]["role"] == cfg["role"]
+        model.load_state_dict(ck["state_dict"])
+        cfg["init_from_epoch"] = ck["epoch"]
+    model = model.to(dev)
     if cfg.get("class_weights") == "inverse_frequency":
         counts = np.bincount(ytr, minlength=len(classes)).astype(float)
         w = counts.sum() / (len(classes) * counts)
