@@ -355,9 +355,38 @@ Decision (26 Nov 2026): train the 3-class models anyway, and test context relian
 
 **Capture tests:** as in Stage 4 (top 10/20/30% of blocks) and Stage 5 (qubit budget rho = 0.1/0.2/0.3), for variance, Grad-CAM, expert boxes and random. A region block is any block with at least one box pixel. Opacity test images only.
 
+### Stage 6b — RSNA results, 128 px (27 Nov 2026)
+Commands: `scripts/run_stage6.sh` (each step is one command). Tables: results/rsna/classifiers_128.md and results/rsna/context_capture_128.md.
+
+**Training.**
+- Sender ResNet-18 (seed 0): best validation AUC 0.868 at epoch 9 of 30. Validation AUC then fell to about 0.837 (over-fitting). The epoch-9 checkpoint is used; selection was on validation only. Time 90 min (MPS).
+- Evaluator DenseNet-121 (seed 1): the size-check run, best validation AUC 0.873 at epoch 15.
+
+**Clean test results (JPEG-75 reference), AUC [95% CI]:**
+- View-only baseline: 0.713 [0.698, 0.728].
+- Sender: all 0.865 [0.854, 0.877]; AP 0.804 [0.785, 0.823]; PA 0.839 [0.813, 0.864].
+- Evaluator: all 0.874 [0.862, 0.885]; AP 0.818 [0.799, 0.837]; PA 0.850 [0.825, 0.873].
+- Within each view, AUC is still 0.80–0.85. So the models are not just reading AP vs PA.
+- PA sensitivity is low (sender 0.52, evaluator 0.50; only 9% of PA films show opacity).
+- JPEG-75 alone changes 366 sender and 236 evaluator test labels (of 4,496).
+
+**Context checks (rule fixed above):**
+- Erase test, share of predictions changed (box vs control):
+  - Sender: 0.302 vs 0.060. **Context-reliant = YES** (share < 0.5).
+  - Evaluator: 0.617 vs 0.083. **Context-reliant = NO.**
+  - Similar in AP and PA.
+- The control region could be placed in 601 of 1,024 opacity images (the boxes often cover most of the lungs).
+- Sender Grad-CAM in the boxes: median ratio 2.31 (AP 2.33, PA 2.24); ratio > 1 for 86% of images.
+- Flat-image floor (evaluator): dark flat images (0–96) give opacity; bright ones (128–255) give no opacity. A flat received image gives class-balanced agreement 0.5 and AUC 0.5.
+
+**Capture (opacity test images, all; AP / PA in the table):**
+- Top 10% of blocks: Grad-CAM 0.336, variance 0.028, random 0.102, expert boxes 0.709.
+- Qubit budget ρ = 0.1: Grad-CAM 0.330, variance 0.012, random 0.100, expert boxes 0.695. Variance protects fewer blocks (15.4 vs about 26), because the high-variance blocks cost more bits.
+
 ## Open questions
 - PneumoniaMNIST saliency has no ground truth. The hit-rate check waits for VinDr-CXR access.
 - BRISC 3-class: both models meet the "context-reliant" rule (tumour erasure changes < 50% of predictions), almost entirely because pituitary and glioma predictions survive erasure. Decide how this is stated in the paper and whether it changes the use of BRISC in E1–E7.
 - PneumoniaMNIST: test specificity (about 0.83) is much lower than validation performance (val AUC 0.999). The official test set seems to come from a different mix than train/val. The models were selected on val only and the test set was not used for tuning.
 - JPEG-75 alone lowers specificity (sender 0.838 -> 0.726) and changes 26 sender / 16 evaluator test labels. Decide whether the paper's "clean" reference is JPEG-75, and whether the evaluator should be fine-tuned on JPEG-75 images.
+- RSNA sender is context-reliant by the fixed rule (box erase changes 30% of its predictions); the evaluator is not (62%). Decide whether this matters for the sender's role, since the sender only ranks blocks.
 - The handoff document still says BRISC is not downloaded; it is (datasets/brisc2025/brisc2025). Not edited.
