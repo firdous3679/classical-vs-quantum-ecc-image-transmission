@@ -18,11 +18,14 @@ packaging==26.3
 pandas==3.1.1
 pillow==13.0.0
 pluggy==1.7.0
+pydicom==3.0.2
 Pygments==2.21.0
 pyparsing==3.3.3
 pytest==9.2.0
 python-dateutil==4.0.0
 PyYAML==6.0.4
+# Editable Git install with no remote (qmit==0.1.0)
+-e /Users/firdous/Diagnosis-Aware_QLDPC_Protection_QMIT
 scikit-learn==1.9.1
 scipy==1.17.1
 sympy==1.14.0

@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "git_commit": "6df88e3f4cecf7d794fd8541f4adc9fa188b5fd8-dirty",
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.4.6",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "index": {
+    "raw_images": 30000,
+    "raw_patients": 12274,
+    "max_images_per_patient": 75,
+    "dropped_no_calculated_label": 316,
+    "calculated_label_combinations": {
+      "No Lung Opacity / Not Normal": 12788,
+      "Normal": 9790,
+      "Lung Opacity": 7106
+    },
+    "images": 29684,
+    "patients": 12233,
+    "label_counts": {
+      "no_opacity": 22578,
+      "opacity": 7106
+    },
+    "calc_label_counts": {
+      "No Lung Opacity / Not Normal": 12788,
+      "Normal": 9790,
+      "Lung Opacity": 7106
+    },
+    "patients_with_both_labels": 1946,
+    "fold_images": {
+      "train": 20563,
+      "val": 4625,
+      "test": 4496
+    },
+    "fold_patients": {
+      "train": 8563,
+      "val": 1835,
+      "test": 1835
+    },
+    "fold_opacity_share": {
+      "train": 0.23858386422214659,
+      "val": 0.25427027027027027,
+      "test": 0.2277580071174377
+    },
+    "fold_label_counts": {
+      "train": {
+        "no_opacity": 15657,
+        "opacity": 4906
+      },
+      "val": {
+        "no_opacity": 3449,
+        "opacity": 1176
+      },
+      "test": {
+        "no_opacity": 3472,
+        "opacity": 1024
+      }
+    },
+    "boxes_per_opacity_image": {
+      "1": 3030,
+      "2": 3892,
+      "3": 160,
+      "4": 24
+    },
+    "split_seed": 0,
+    "fractions": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "stratification": "patient label = 1 if any image of the patient shows opacity"
+  },
+  "view_by_label": {
+    "AP": {
+      "no_opacity": 8063,
+      "opacity": 5492
+    },
+    "PA": {
+      "no_opacity": 14515,
+      "opacity": 1614
+    }
+  },
+  "opacity_share_by_view": {
+    "AP": 0.4051641460715603,
+    "PA": 0.10006820013640028
+  },
+  "identical_image_groups": 3,
+  "identical_groups_across_folds": 0,
+  "identical_groups_across_patients": 1,
+  "n_boxes": 11390,
+  "box_size_1024": {
+    "width": {
+      "p5": 119.0,
+      "p25": 170.0,
+      "p50": 211.22869,
+      "p75": 253.70406,
+      "p95": 313.11369049999985
+    },
+    "height": {
+      "p5": 115.0,
+      "p25": 192.9908875,
+      "p50": 285.73738000000003,
+      "p75": 423.118455,
+      "p95": 612.84849
+    },
+    "area_share": {
+      "p5": 0.01510384349447321,
+      "p25": 0.032602222860717345,
+      "p50": 0.05704354123457646,
+      "p75": 0.09554292084991092,
+      "p95": 0.16711292384100454
+    }
+  },
+  "size_128": {
+    "box_width_px": {
+      "p5": 14.875,
+      "p25": 21.25,
+      "p50": 26.40358625,
+      "p75": 31.7130075,
+      "p95": 39.13921131249998
+    },
+    "box_height_px": {
+      "p5": 14.375,
+      "p25": 24.1238609375,
+      "p50": 35.717172500000004,
+      "p75": 52.889806875,
+      "p95": 76.60606125
+    },
+    "box_short_side_px": {
+      "p5": 12.77130375,
+      "p25": 19.4886971875,
+      "p50": 25.05599625,
+      "p75": 30.737358125,
+      "p95": 38.5
+    },
+    "box_short_side_in_blocks": {
+      "p5": 1.59641296875,
+      "p25": 2.4360871484375,
+      "p50": 3.13199953125,
+      "p75": 3.842169765625,
+      "p95": 4.8125
+    },
+    "region_area_share_per_image": {
+      "p5": 0.01739501953125,
+      "p25": 0.0428466796875,
+      "p50": 0.0814208984375,
+      "p75": 0.1556396484375,
+      "p95": 0.300994873046875
+    },
+    "region_blocks_per_image": {
+      "p5": 9.0,
+      "p25": 18.0,
+      "p50": 32.0,
+      "p75": 57.0,
+      "p95": 102.0
+    },
+    "blocks_per_image": 256,
+    "region_block_share_per_image": {
+      "p5": 0.03515625,
+      "p25": 0.0703125,
+      "p50": 0.125,
+      "p75": 0.22265625,
+      "p95": 0.3984375
+    },
+    "sender_gradcam_grid": "16x16"
+  },
+  "size_224": {
+    "box_width_px": {
+      "p5": 26.03125,
+      "p25": 37.1875,
+      "p50": 46.2062759375,
+      "p75": 55.497763125,
+      "p95": 68.49361979687497
+    },
+    "box_height_px": {
+      "p5": 25.15625,
+      "p25": 42.216756640625,
+      "p50": 62.505051875,
+      "p75": 92.55716203125,
+      "p95": 134.06060718749998
+    },
+    "box_short_side_px": {
+      "p5": 22.3497815625,
+      "p25": 34.105220078125,
+      "p50": 43.8479934375,
+      "p75": 53.79037671875,
+      "p95": 67.375
+    },
+    "box_short_side_in_blocks": {
+      "p5": 2.7937226953125,
+      "p25": 4.263152509765625,
+      "p50": 5.4809991796875,
+      "p75": 6.72379708984375,
+      "p95": 8.421875
+    },
+    "region_area_share_per_image": {
+      "p5": 0.017338966836734693,
+      "p25": 0.043048469387755105,
+      "p50": 0.08155293367346939,
+      "p75": 0.1556670519770408,
+      "p95": 0.30042749521683676
+    },
+    "region_blocks_per_image": {
+      "p5": 20.0,
+      "p25": 46.0,
+      "p50": 84.0,
+      "p75": 151.0,
+      "p95": 279.0
+    },
+    "blocks_per_image": 784,
+    "region_block_share_per_image": {
+      "p5": 0.025510204081632654,
+      "p25": 0.058673469387755105,
+      "p50": 0.10714285714285714,
+      "p75": 0.19260204081632654,
+      "p95": 0.35586734693877553
+    },
+    "sender_gradcam_grid": "28x28"
+  }
+}

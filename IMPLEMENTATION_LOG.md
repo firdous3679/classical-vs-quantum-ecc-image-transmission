@@ -294,7 +294,41 @@ Decision (26 Nov 2026): train the 3-class models anyway, and test context relian
 13. Main pipeline: syntax-only detection (a block is lost only if it fails to decode), edge-interpolation fill, no checksum. Runs A (syntax, mean fill) and B (checksum, mean fill) of the Stage 5 pilot stay in this log as a documented ablation.
 14. BRISC agreement uses all three tumour classes. Meningioma is still reported separately as the main classification test, with glioma and pituitary labelled context-reliant (decision 10).
 
+### Stage 6 — RSNA Pneumonia data layer (26 Nov 2026)
+- Rules (Firdous): see the docstring of `src/qmit/data/rsna.py`.
+  - Labels from the "Calculated" group only: opacity vs no opacity, where no opacity = Normal + No Lung Opacity / Not Normal. 316 unlabelled images dropped.
+  - Expert region: the Calculated "Lung Opacity" boxes.
+  - Split by patient (img_id prefix) 70/15/15, stratified by patient label. A patient counts as positive if any of their images shows opacity (1,946 patients have images of both labels). Seed 0.
+- Environment: added pydicom 3.0.2; `environment.yml` and `requirements-lock.txt` updated.
+- Verified, and covered by tests (`tests/test_rsna.py`, 8 tests; 42 tests pass in total):
+  - 30,000 images and 12,274 patients, with up to 75 images per patient. 316 images have no Calculated label.
+  - After the drop: 29,684 images from 12,233 patients. Opacity 7,106; no opacity 22,578 (Normal 9,790 + Not Normal 12,788).
+  - Boxes exist exactly on the opacity images, all in 1024x1024 coordinates; 11,390 boxes in total.
+  - Every DICOM is 1024x1024, 8-bit, MONOCHROME2, stored as baseline JPEG inside the DICOM.
+- Split (`results/rsna/data_summary.md`):
+  - Train: 8,563 patients, 20,563 images.
+  - Val: 1,835 patients, 4,625 images.
+  - Test: 1,835 patients, 4,496 images.
+  - Opacity share: 0.239 / 0.254 / 0.228 (train / val / test).
+  - Identical decoded images: 3 groups, none across folds, 1 across patients.
+- Context cue found:
+  - Opacity share is 0.405 for AP films (5,492 of 13,555) and 0.100 for PA films (1,614 of 16,129).
+  - Some AP films carry burned-in text ("PORTABLE", "AP").
+  - To be tested like BRISC (Stage 3) once models exist.
+- Expert-region size (median [5th–95th percentile]):
+
+| Quantity | 128 px | 224 px |
+|---|---|---|
+| Box short side (px) | 25.1 [12.8–38.5] | 43.8 [22.3–67.4] |
+| Box short side (8x8 blocks) | 3.1 [1.6–4.8] | 5.5 [2.8–8.4] |
+| Region share of image | 0.081 | 0.082 |
+| Region blocks per image | 32 of 256 | 84 of 784 |
+
+- Reproduce: `pytest tests/test_rsna.py && python scripts/rsna_data_summary.py` (DICOM decoding takes about 1.5 min the first time; cached in `outputs/cache/`).
+- Not started: training, capture test and floor check. They wait for the image-size decision.
+
 ## Open questions
+- RSNA image size: 128 or 224 px. Proposal in the chat of 26 Nov 2026.
 - PneumoniaMNIST saliency has no ground truth. The hit-rate check waits for VinDr-CXR access.
 - BRISC 3-class: both models meet the "context-reliant" rule (tumour erasure changes < 50% of predictions), almost entirely because pituitary and glioma predictions survive erasure. Decide how this is stated in the paper and whether it changes the use of BRISC in E1–E7.
 - PneumoniaMNIST: test specificity (about 0.83) is much lower than validation performance (val AUC 0.999). The official test set seems to come from a different mix than train/val. The models were selected on val only and the test set was not used for tuning.
