@@ -158,6 +158,23 @@ Decision (26 Nov 2026): train the 3-class models anyway, and test context relian
   - Accuracy by format: 512x512 images 0.978 (sender) / 0.989 (evaluator); other formats 0.975 / 0.975. No visible gap.
 - Limitation: the control region must lie inside head tissue, which includes neck and face, so some control patches fall outside the brain.
 
+## Decisions recorded on 26 Nov 2026, before Stage 4 and before any transmission results exist
+9. BRISC main metrics: PSNR and SSIM inside the expert mask, and Dice, on all 860 test images.
+10. BRISC diagnosis agreement is reported per class:
+    - Meningioma is the main classification test.
+    - Pituitary and glioma are reported and labelled context-reliant. The evidence is the erase test (Stage 3d): erasing the tumour changes 0.003 / 0.003 of pituitary and 0.091 / 0.031 of glioma predictions (sender / evaluator), against 0.513 / 0.722 for meningioma.
+
+### Stage 4 — importance maps: rules fixed before running (26 Nov 2026)
+- Importance sources:
+  - Sender Grad-CAM (main). Uses `pn_sender_resnet18_jpeg75` and `brisc3_sender_resnet18` only, never an evaluator. Computed on the JPEG-75 test image for the predicted class, from layer4, upsampled bilinearly, divided by its maximum.
+  - Pixel variance (baseline). Variance of each 8x8 block of the JPEG-75 image, divided by the image's maximum.
+  - Expert mask (BRISC only, upper bound). The binary mask.
+- Block weight = mean of the map over the 8x8 block.
+- Tumour-block capture test (BRISC, 860 test images, no channel noise):
+  - A tumour block is any 8x8 block with at least one mask pixel.
+  - Selection: for each source, take the top k = round(p x 256) blocks, for p = 10%, 20%, 30% (k = 26, 51, 77). Ties are broken at random (seed 0). Random selection is a seeded random permutation (seed 1).
+  - Captured share per image = tumour blocks selected / tumour blocks. Reported as the mean over images with a 95% bootstrap CI (2000 resamples, seed 12345), overall and per class. Random selection should score about p.
+
 ## Open questions
 - BRISC 3-class: both models meet the "context-reliant" rule (tumour erasure changes < 50% of predictions), almost entirely because pituitary and glioma predictions survive erasure. Decide how this is stated in the paper and whether it changes the use of BRISC in E1–E7.
 - PneumoniaMNIST: test specificity (about 0.83) is much lower than validation performance (val AUC 0.999). The official test set seems to come from a different mix than train/val. The models were selected on val only and the test set was not used for tuning.
