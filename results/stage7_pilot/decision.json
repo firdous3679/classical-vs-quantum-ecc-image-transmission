@@ -1,0 +1,9 @@
+{
+  "label": "IDEAL CODE, PILOT ONLY",
+  "go": true,
+  "passes": {
+    "pneumoniamnist": true,
+    "brisc3": true,
+    "rsna": true
+  }
+}

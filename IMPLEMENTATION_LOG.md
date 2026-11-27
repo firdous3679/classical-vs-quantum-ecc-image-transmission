@@ -412,10 +412,28 @@ Label on every output: **"IDEAL CODE, PILOT ONLY"**.
 - RSNA is judged on all images (AP/PA shown but not used by the rule).
 - **GO** if RSNA passes and at least one of PneumoniaMNIST and BRISC passes. Otherwise **NO-GO**: stop and report.
 
+### Stage 7 — results (27 Nov 2026). IDEAL CODE, PILOT ONLY
+Reproduce: `bash scripts/run_stage7.sh` (simulation about 5 min on the M4 Max; analysis about 1 min). Outputs: `results/stage7_pilot/` (summary.md, decision.json, <dataset>.{md,json}); raw per-run results in `outputs/stage7/`.
+- Smoke test first (2 images, 1 gamma, 2 runs per dataset). The fast bootstrap AUC was checked against sklearn (binary and macro 3-class, including a resample): identical.
+- Reference vs libjpeg evaluator labels: 0, 0 and 1 mismatches of 200 (PneumoniaMNIST, BRISC, RSNA).
+
+**Go/no-go: GO.** All 9 dataset × γ conditions pass on both metrics (Grad-CAM − variance at ρ = 0.2, paired 95% CI above zero):
+- PneumoniaMNIST: agreement +0.016 / +0.031 / +0.086; AUC +0.002 / +0.004 / +0.012 (γ = 0.01 / 0.02 / 0.04). Small but above zero; the AUC lower bound at γ = 0.01 is +0.0004.
+- BRISC: agreement +0.076 / +0.148 / +0.203; AUC +0.033 / +0.088 / +0.199.
+- RSNA (all): agreement +0.054 / +0.080 / +0.126; AUC +0.021 / +0.043 / +0.080. Also above zero within AP and within PA (PA AUC at γ = 0.01: +0.015, lower bound +0.001).
+
+**Other observations (ρ = 0.2, γ = 0.04):**
+- Grad-CAM beats the expert region on class-balanced agreement on BRISC (0.646 vs 0.517) and RSNA (0.835 vs 0.770), and on BRISC AUC. Likely reason: both models also use context outside the lesion (Stage 3d, Stage 6b), so protecting only the lesion leaves part of what the evaluator uses unprotected. Not tested.
+- Errors push towards one class. PneumoniaMNIST: normal agreement 0.62 (none) → 0.87 (Grad-CAM); pneumonia stays about 0.98. RSNA: opacity agreement 0.43 → 0.71; no opacity stays about 0.94. So channel damage mainly turns opacity into "no opacity", the clinically dangerous direction. BRISC: glioma and pituitary drop most.
+- Grad-CAM protection trades whole-image PSNR for region PSNR (RSNA whole 21.5 dB vs variance 22.0; RSNA box PSNR 28.5 vs 24.0).
+- Concealed-block share ranges from about 0.12 (none) to 0.09 (protected schemes) at γ = 0.04.
+- RSNA clean AUC on the 200 view-balanced images is 0.818, lower than within AP (0.849) or PA (0.855), because balancing the views removes the view cue.
+
 ## Open questions
 - PneumoniaMNIST saliency has no ground truth. The hit-rate check waits for VinDr-CXR access.
 - BRISC 3-class: both models meet the "context-reliant" rule (tumour erasure changes < 50% of predictions), almost entirely because pituitary and glioma predictions survive erasure. Decide how this is stated in the paper and whether it changes the use of BRISC in E1–E7.
 - PneumoniaMNIST: test specificity (about 0.83) is much lower than validation performance (val AUC 0.999). The official test set seems to come from a different mix than train/val. The models were selected on val only and the test set was not used for tuning.
 - JPEG-75 alone lowers specificity (sender 0.838 -> 0.726) and changes 26 sender / 16 evaluator test labels. Decide whether the paper's "clean" reference is JPEG-75, and whether the evaluator should be fine-tuned on JPEG-75 images.
 - RSNA sender is context-reliant by the fixed rule (box erase changes 30% of its predictions); the evaluator is not (62%). Decide whether this matters for the sender's role, since the sender only ranks blocks.
+- Stage 7: Grad-CAM (sender) beats the expert region on agreement. Sender and evaluator are separate models with different seeds and architectures, but trained on the same data, so they may rely on the same context. Decide how to present this (it can look circular to a reviewer).
 - The handoff document still says BRISC is not downloaded; it is (datasets/brisc2025/brisc2025). Not edited.
