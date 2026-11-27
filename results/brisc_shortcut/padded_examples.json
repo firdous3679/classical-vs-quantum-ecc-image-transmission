@@ -1,0 +1,40 @@
+{
+  "no_tumour_idx": [
+    3613,
+    3110,
+    3093,
+    3513,
+    3452,
+    3441,
+    3100,
+    3550
+  ],
+  "tumour_idx": [
+    2176,
+    2181,
+    2698,
+    4791,
+    2687,
+    2085,
+    2174,
+    2395
+  ],
+  "files": [
+    "classification_task/train/no_tumor/brisc2025_train_03099_no_co_t1.jpg",
+    "classification_task/train/no_tumor/brisc2025_train_02504_no_ax_t1.jpg",
+    "classification_task/train/no_tumor/brisc2025_train_02484_no_ax_t1.jpg",
+    "classification_task/train/no_tumor/brisc2025_train_02980_no_co_t1.jpg",
+    "classification_task/train/no_tumor/brisc2025_train_02905_no_co_t1.jpg",
+    "classification_task/train/no_tumor/brisc2025_train_02892_no_co_t1.jpg",
+    "classification_task/train/no_tumor/brisc2025_train_02494_no_ax_t1.jpg",
+    "classification_task/train/no_tumor/brisc2025_train_03021_no_co_t1.jpg",
+    "classification_task/train/meningioma/brisc2025_train_01394_me_ax_t1.jpg",
+    "classification_task/train/meningioma/brisc2025_train_01402_me_ax_t1.jpg",
+    "classification_task/train/meningioma/brisc2025_train_02015_me_sa_t1.jpg",
+    "classification_task/train/pituitary/brisc2025_train_04493_pi_sa_t1.jpg",
+    "classification_task/train/meningioma/brisc2025_train_02003_me_sa_t1.jpg",
+    "classification_task/train/meningioma/brisc2025_train_01284_me_ax_t1.jpg",
+    "classification_task/train/meningioma/brisc2025_train_01391_me_ax_t1.jpg",
+    "classification_task/train/meningioma/brisc2025_train_01661_me_co_t1.jpg"
+  ]
+}

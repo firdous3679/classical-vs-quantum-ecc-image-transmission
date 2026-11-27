@@ -65,6 +65,19 @@ All numbers below come from scripts; their outputs are saved under `results/`.
 - Results: `results/classifiers_pneumoniamnist.md`, `results/jpeg_label_changes_pneumoniamnist.json`.
 - Note: JPEG-75 validation AUC is nearly flat across the 10 epochs (sender 0.9977–0.9984, evaluator 0.9970–0.9977). The epoch-2 choice therefore rests on very small differences.
 
+### Stage 3a — BRISC padding-shortcut check, before any long training (26 Nov 2026)
+- Reproduce: `python scripts/brisc_shortcut_check.py`. Outputs are in `results/brisc_shortcut/`.
+- No-pixel baseline: a decision tree that sees only the original width, height and padding fraction. Depth chosen on val.
+  - No tumour vs tumour, on test: no-tumour recall 0.836, tumour recall 0.981, balanced accuracy 0.909 (chance 0.5).
+  - Four classes, on test: accuracy 0.475. It gets 1.000 on glioma, because every glioma image is 512x512.
+- Format by split:
+  - Test: 117 of 140 no-tumour images and 118 of 306 meningioma images are not 512x512.
+  - Train: 595 of 899 no-tumour images and 102 of 1,113 meningioma images are not 512x512.
+- Figure `padded_examples.png`:
+  - The padding bars are black, like the MRI background, so they are not visible as bars.
+  - What does stand out: padded no-tumour heads are narrow and fill only the middle of the frame, and many are low axial slices showing the eyes.
+- Verdict: the shortcut is real. Full BRISC training is on hold until a fix is approved.
+
 ## Open questions
 - PneumoniaMNIST: test specificity (about 0.83) is much lower than validation performance (val AUC 0.999). The official test set seems to come from a different mix than train/val. The models were selected on val only and the test set was not used for tuning.
 - JPEG-75 alone lowers specificity (sender 0.838 -> 0.726) and changes 26 sender / 16 evaluator test labels. Decide whether the paper's "clean" reference is JPEG-75, and whether the evaluator should be fine-tuned on JPEG-75 images.

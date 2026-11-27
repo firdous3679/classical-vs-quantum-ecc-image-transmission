@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "git_commit": "7d345d83cc8ffa78f13c9305c8fdab07aeb2a9c4",
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.4.6",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "features": [
+    "orig_width",
+    "orig_height",
+    "pad_fraction"
+  ],
+  "model": "DecisionTreeClassifier, depth chosen on val (1..6), class_weight=balanced",
+  "seed": 0,
+  "four_class": {
+    "depth": 5,
+    "test_accuracy": 0.475,
+    "by_class_and_format": [
+      {
+        "group": "all",
+        "class": "glioma",
+        "n": 254,
+        "accuracy": 1.0
+      },
+      {
+        "group": "all",
+        "class": "meningioma",
+        "n": 306,
+        "accuracy": 0.32679738562091504
+      },
+      {
+        "group": "all",
+        "class": "no_tumor",
+        "n": 140,
+        "accuracy": 0.8357142857142857
+      },
+      {
+        "group": "all",
+        "class": "pituitary",
+        "n": 300,
+        "accuracy": 0.013333333333333334
+      },
+      {
+        "group": "all",
+        "class": "ALL",
+        "n": 1000,
+        "accuracy": 0.475
+      },
+      {
+        "group": "orig_512x512",
+        "class": "glioma",
+        "n": 254,
+        "accuracy": 1.0
+      },
+      {
+        "group": "orig_512x512",
+        "class": "meningioma",
+        "n": 188,
+        "accuracy": 0.0
+      },
+      {
+        "group": "orig_512x512",
+        "class": "no_tumor",
+        "n": 23,
+        "accuracy": 0.0
+      },
+      {
+        "group": "orig_512x512",
+        "class": "pituitary",
+        "n": 296,
+        "accuracy": 0.0
+      },
+      {
+        "group": "orig_512x512",
+        "class": "ALL",
+        "n": 761,
+        "accuracy": 0.33377135348226017
+      },
+      {
+        "group": "orig_not_512x512",
+        "class": "glioma",
+        "n": 0,
+        "accuracy": null
+      },
+      {
+        "group": "orig_not_512x512",
+        "class": "meningioma",
+        "n": 118,
+        "accuracy": 0.847457627118644
+      },
+      {
+        "group": "orig_not_512x512",
+        "class": "no_tumor",
+        "n": 117,
+        "accuracy": 1.0
+      },
+      {
+        "group": "orig_not_512x512",
+        "class": "pituitary",
+        "n": 4,
+        "accuracy": 1.0
+      },
+      {
+        "group": "orig_not_512x512",
+        "class": "ALL",
+        "n": 239,
+        "accuracy": 0.9246861924686193
+      }
+    ],
+    "chance_uniform_guess_per_class": 0.25
+  },
+  "no_tumour_vs_tumour": {
+    "depth": 4,
+    "test_accuracy": 0.961,
+    "no_tumour_recall": 0.8357142857142857,
+    "tumour_recall": 0.9813953488372092,
+    "balanced_accuracy": 0.9085548172757475,
+    "chance_balanced_accuracy": 0.5,
+    "test_no_tumour_n": 140,
+    "test_tumour_n": 860
+  },
+  "format_counts": {
+    "test/glioma": {
+      "False": 0,
+      "True": 254
+    },
+    "test/meningioma": {
+      "False": 118,
+      "True": 188
+    },
+    "test/no_tumor": {
+      "False": 117,
+      "True": 23
+    },
+    "test/pituitary": {
+      "False": 4,
+      "True": 296
+    },
+    "train/glioma": {
+      "False": 0,
+      "True": 975
+    },
+    "train/meningioma": {
+      "False": 102,
+      "True": 1011
+    },
+    "train/no_tumor": {
+      "False": 595,
+      "True": 304
+    },
+    "train/pituitary": {
+      "False": 30,
+      "True": 1194
+    },
+    "val/glioma": {
+      "False": 0,
+      "True": 172
+    },
+    "val/meningioma": {
+      "False": 20,
+      "True": 177
+    },
+    "val/no_tumor": {
+      "False": 109,
+      "True": 50
+    },
+    "val/pituitary": {
+      "False": 9,
+      "True": 207
+    }
+  }
+}
