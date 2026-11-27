@@ -19,6 +19,12 @@ All numbers below come from scripts; their outputs are saved under `results/`.
 3. BRISC: drop train copies of the 7 train/test duplicate groups; keep one copy of each remaining train-only duplicate group.
 4. BRISC validation = 15% of cleaned train, stratified by class. PneumoniaMNIST keeps its official val split.
 
+## Decisions made on 26 Nov 2026, after Stage 2
+5. Fine-tune both PneumoniaMNIST models on JPEG-75 images, under new run names. The Stage 2 checkpoints and results are kept.
+6. The best checkpoint is chosen on JPEG-75 validation AUC only. The test set is never used for tuning.
+7. From now on, the reference for "diagnosis agreement" is the JPEG-75 image with no channel noise. Original-image numbers appear in one table only.
+8. Stage 3: the BRISC models train on JPEG-75 images from the start.
+
 ## Stage log
 
 ### Stage 0 — setup (26 Nov 2026)
@@ -48,6 +54,16 @@ All numbers below come from scripts; their outputs are saved under `results/`.
 - Reproduce: `conda activate qmit && bash scripts/run_stage2.sh` (about 7 min on the M4 Max with MPS).
 - Results: `results/classifiers_pneumoniamnist.md`, plus `test_metrics.json` and `test_predictions.csv` for each run in `results/runs/`.
 - Note: MPS training is not bit-for-bit deterministic, so a rerun can differ slightly in the last digits.
+
+### Stage 2b — JPEG-75 fine-tuning, PneumoniaMNIST (26 Nov 2026)
+- Code: the `jpeg_quality` and `init_from` config keys in `src/qmit/train.py`. Train and val images are JPEG-75 round-tripped once (PIL, baseline, quality 75) before augmentation.
+- Settings (`configs/pn_{sender,evaluator}_jpeg75.yaml`):
+  - Start from each model's own Stage 2 best checkpoint. Same role, same seed (sender 0, evaluator 1).
+  - 10 epochs, AdamW lr 1e-4, cosine schedule, no warm-up. All else as in Stage 2.
+- Runs: `pn_sender_resnet18_jpeg75`, `pn_evaluator_densenet121_jpeg75`. Smoke test (1 epoch, 256/128 images) was run first.
+- Reproduce: `bash scripts/run_stage2.sh && bash scripts/run_stage2_jpeg75.sh` (the second script needs the first one's checkpoints).
+- Results: `results/classifiers_pneumoniamnist.md`, `results/jpeg_label_changes_pneumoniamnist.json`.
+- Note: JPEG-75 validation AUC is nearly flat across the 10 epochs (sender 0.9977–0.9984, evaluator 0.9970–0.9977). The epoch-2 choice therefore rests on very small differences.
 
 ## Open questions
 - PneumoniaMNIST: test specificity (about 0.83) is much lower than validation performance (val AUC 0.999). The official test set seems to come from a different mix than train/val. The models were selected on val only and the test set was not used for tuning.

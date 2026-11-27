@@ -1,0 +1,6 @@
+{
+  "pn_evaluator_densenet121": 16,
+  "pn_evaluator_densenet121_jpeg75": 7,
+  "pn_sender_resnet18": 26,
+  "pn_sender_resnet18_jpeg75": 14
+}

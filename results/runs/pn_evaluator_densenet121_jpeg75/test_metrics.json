@@ -1,0 +1,73 @@
+{
+  "run": "pn_evaluator_densenet121_jpeg75",
+  "checkpoint": "best",
+  "checkpoint_epoch": 2,
+  "meta": {
+    "git_commit": "a134665850de2e3976bc8ddfc9f6753d5bfc5848",
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.4.6",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "jpeg_quality": 75,
+  "results": {
+    "original": {
+      "n_images": 624,
+      "n_boot": 2000,
+      "boot_seed": 12345,
+      "boot_skipped": 0,
+      "metrics": {
+        "accuracy": {
+          "value": 0.9519230769230769,
+          "ci95_low": 0.9342948717948718,
+          "ci95_high": 0.967948717948718
+        },
+        "auc": {
+          "value": 0.9908557966250274,
+          "ci95_low": 0.9841328068313284,
+          "ci95_high": 0.9958788061762053
+        },
+        "sensitivity": {
+          "value": 0.9897435897435898,
+          "ci95_low": 0.979328165374677,
+          "ci95_high": 0.9975247524752475
+        },
+        "specificity": {
+          "value": 0.8888888888888888,
+          "ci95_low": 0.8471615720524017,
+          "ci95_high": 0.9289155502481621
+        }
+      }
+    },
+    "jpeg75": {
+      "n_images": 624,
+      "n_boot": 2000,
+      "boot_seed": 12345,
+      "boot_skipped": 0,
+      "metrics": {
+        "accuracy": {
+          "value": 0.9439102564102564,
+          "ci95_low": 0.9262820512820513,
+          "ci95_high": 0.9615384615384616
+        },
+        "auc": {
+          "value": 0.9903133903133903,
+          "ci95_low": 0.983742122645775,
+          "ci95_high": 0.9952548177516457
+        },
+        "sensitivity": {
+          "value": 0.9923076923076923,
+          "ci95_low": 0.983044600841211,
+          "ci95_high": 1.0
+        },
+        "specificity": {
+          "value": 0.8632478632478633,
+          "ci95_low": 0.8181818181818182,
+          "ci95_high": 0.9094654640272456
+        }
+      }
+    }
+  }
+}
