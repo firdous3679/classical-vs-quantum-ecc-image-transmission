@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "git_commit": "b1795eca2f72ad99d39deff4659d88d38e4d46e5",
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.4.6",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "runs": {
+    "128": {
+      "run": "rsna_evaluator_densenet121_128",
+      "best_epoch": 15,
+      "best_val_auc": 0.872935170008856,
+      "train_time_s": 1625.5353891849518,
+      "val_auc_last_epoch": 0.8419874981015891
+    },
+    "224": {
+      "run": "rsna_evaluator_densenet121_224",
+      "best_epoch": 10,
+      "best_val_auc": 0.8771984583917649,
+      "train_time_s": 4476.790600061417,
+      "val_auc_last_epoch": 0.8494751263799227
+    }
+  },
+  "val_auc_224_minus_128": 0.004263288382908903,
+  "rule_margin": 0.02,
+  "decision": "continue at 128",
+  "note": "validation AUC only; the test set was not used"
+}

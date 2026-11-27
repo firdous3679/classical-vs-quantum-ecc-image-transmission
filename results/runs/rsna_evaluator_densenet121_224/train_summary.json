@@ -1,0 +1,6 @@
+{
+  "best_epoch": 10,
+  "best_val_auc": 0.8771984583917649,
+  "train_time_s": 4476.790600061417,
+  "device": "mps"
+}
