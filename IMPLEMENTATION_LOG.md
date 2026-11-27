@@ -116,8 +116,33 @@ Reading of these numbers (an interpretation, not verified): plane does not expla
 
 Status: training is on hold, as instructed, because the probe failed.
 
+Decision (26 Nov 2026): train the 3-class models anyway, and test context reliance directly with the checks below.
+
+### Stage 3d — 3-class BRISC training and context checks: rules fixed BEFORE running (26 Nov 2026)
+**Training** (`configs/brisc3_{sender,evaluator}.yaml`):
+- 128 px, crop to head, JPEG-75 train and val from the start.
+- ImageNet weights, AdamW lr 1e-3, weight decay 1e-4, 1 warm-up epoch then cosine, 30 epochs, batch 64, no class weights.
+- Augmentation: rotation up to ±10°, shift up to ±5%, left-right flip.
+- Seeds: sender 0, evaluator 1. Best epoch chosen on JPEG-75 validation macro AUC.
+- Smoke test (256/128 images, 1 epoch) passed for both models.
+
+**Checks** (all on the 860 JPEG-75 test images; the reference is the model's prediction on the unerased JPEG-75 image):
+1. Erase test, for both models:
+   - Tumour region = binary mask (threshold 128) at 128 px, dilated by 1 px. It is filled with the mean grey level of a 3 px ring just outside the region, restricted to head tissue.
+   - The erased image is JPEG-75 encoded again before prediction.
+   - Control: the same region shape is moved to a random place inside the head, not touching the tumour or its ring, and filled the same way from its own ring. The placement is seeded.
+   - Reported: share of test predictions that change, with 95% bootstrap CIs, for tumour erase and control erase, plus the paired difference.
+2. Grad-CAM inside the mask, sender only (the evaluator is never used for saliency):
+   - Grad-CAM from layer4 (16x16 grid) for the predicted class, upsampled bilinearly to 128 px.
+   - Per image: (share of Grad-CAM weight inside the mask) / (mask's share of the image). A value of 1.0 means no better than random.
+   - Reported: median and mean over images, with 95% bootstrap CIs.
+3. Accuracy per class and by original format group (512x512 or not), with 95% bootstrap CIs.
+
+**Decision rule** (fixed before running, applied to each model separately): the model is reported as **context-reliant** if
+- tumour erasure changes fewer than half of the test predictions (share < 0.5), **or**
+- tumour erasure changes no more predictions than the control erase (share_tumour <= share_control, comparing point estimates).
+
 ## Open questions
-- BRISC 3-class: the head-shape probe is 0.485 (rule <= 0.40). Proceed, or change the task again? Options are in the chat of 26 Nov 2026.
 - PneumoniaMNIST: test specificity (about 0.83) is much lower than validation performance (val AUC 0.999). The official test set seems to come from a different mix than train/val. The models were selected on val only and the test set was not used for tuning.
 - JPEG-75 alone lowers specificity (sender 0.838 -> 0.726) and changes 26 sender / 16 evaluator test labels. Decide whether the paper's "clean" reference is JPEG-75, and whether the evaluator should be fine-tuned on JPEG-75 images.
 - The handoff document still says BRISC is not downloaded; it is (datasets/brisc2025/brisc2025). Not edited.

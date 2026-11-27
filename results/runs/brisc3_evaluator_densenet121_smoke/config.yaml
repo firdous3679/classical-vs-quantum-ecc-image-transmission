@@ -1,0 +1,33 @@
+name: brisc3_evaluator_densenet121_smoke
+role: evaluator
+dataset: brisc3
+image_size: 128
+crop: head
+jpeg_quality: 75
+arch: densenet121
+pretrained: true
+seed: 1
+epochs: 1
+batch_size: 64
+lr: 0.001
+weight_decay: 0.0001
+warmup_epochs: 1
+class_weights: none
+augmentation:
+  max_rotation_deg: 10
+  max_shift_frac: 0.05
+  hflip: true
+smoke_subset:
+  train: 256
+  val: 128
+device: mps
+n_train: 255
+n_val: 126
+meta:
+  git_commit: 65c5ec86e17699e67227938bccde1bd1ae93ddc4
+  python: 3.11.18
+  torch: 2.15.0
+  torchvision: 0.29.2
+  numpy: 2.4.6
+  platform: macOS-15.5-arm64-arm-64bit
+  machine: arm64

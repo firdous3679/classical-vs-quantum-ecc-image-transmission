@@ -1,0 +1,19 @@
+name: brisc3_sender_resnet18
+role: sender
+dataset: brisc3            # glioma / meningioma / pituitary (no_tumour dropped, see log Stage 3c)
+image_size: 128
+crop: head                 # square crop around the head, then resize
+jpeg_quality: 75           # train and val images are JPEG-75 decoded, from the start
+arch: resnet18_block_aligned
+pretrained: true           # ImageNet weights, first layer summed to 1 channel
+seed: 0
+epochs: 30
+batch_size: 64
+lr: 0.001
+weight_decay: 0.0001
+warmup_epochs: 1
+class_weights: none        # classes are close to balanced (975 / 1113 / 1224 in train)
+augmentation:
+  max_rotation_deg: 10
+  max_shift_frac: 0.05
+  hflip: true              # brain MRI: left-right flips are acceptable
