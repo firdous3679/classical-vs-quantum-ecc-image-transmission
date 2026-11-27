@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "git_commit": "d98f2c789b273718fb12cd9e614db6f9976a8022",
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.4.6",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "sender_run": "pn_sender_resnet18_jpeg75",
+  "sender_checkpoint_epoch": 2,
+  "n_test": 624,
+  "image_size": 64,
+  "block": 8,
+  "blocks_per_image": 64,
+  "sender_test_accuracy_jpeg75": 0.9391025641025641,
+  "spearman_variance_vs_gradcam_blocks": {
+    "median": {
+      "value": -0.23712361090905754,
+      "ci95_low": -0.26076604317864416,
+      "ci95_high": -0.21748589156520548,
+      "n": 624
+    },
+    "mean": {
+      "value": -0.22496153263882435,
+      "ci95_low": -0.23969760968691006,
+      "ci95_high": -0.20947019189376004,
+      "n": 624
+    }
+  }
+}

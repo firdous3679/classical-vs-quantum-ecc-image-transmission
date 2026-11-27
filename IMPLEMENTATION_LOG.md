@@ -175,7 +175,32 @@ Decision (26 Nov 2026): train the 3-class models anyway, and test context relian
   - Selection: for each source, take the top k = round(p x 256) blocks, for p = 10%, 20%, 30% (k = 26, 51, 77). Ties are broken at random (seed 0). Random selection is a seeded random permutation (seed 1).
   - Captured share per image = tumour blocks selected / tumour blocks. Reported as the mean over images with a 95% bootstrap CI (2000 resamples, seed 12345), overall and per class. Random selection should score about p.
 
+### Stage 4 — results (26 Nov 2026)
+- Code:
+  - `src/qmit/importance/{gradcam,blocks}.py`. Grad-CAM refuses any model whose role is not "sender".
+  - Tests: `tests/test_importance.py` (6). All 30 tests pass.
+- Reproduce: `bash scripts/run_stage4.sh` (about 1 min).
+- Outputs:
+  - `results/importance/{pneumoniamnist,brisc3}_summary.{md,json}`
+  - Figures: `pneumoniamnist_example.png`, `brisc3_example_{glioma,meningioma,pituitary}.png`
+  - Block weights: `outputs/importance/*.npz` (git-ignored)
+- Rank agreement between variance and Grad-CAM block weights (median Spearman per image): PneumoniaMNIST -0.237 [-0.261, -0.217]; BRISC 0.211 [0.193, 0.225].
+- BRISC tumour-block capture (mean share of each image's tumour blocks; 860 test images):
+
+| Budget | Variance | Grad-CAM | Expert mask | Random |
+|---|---|---|---|---|
+| 10% | 0.059 | 0.770 | 0.992 | 0.108 |
+| 20% | 0.254 | 0.886 | 1.000 | 0.205 |
+| 30% | 0.482 | 0.927 | 1.000 | 0.301 |
+
+  - Random matches the budget, as expected. Variance is below random at 10%: tumours are bright, even regions with low pixel variance, while the skull rim has high variance.
+  - CIs and per-class values are in `brisc3_summary.md`.
+- Observations (not yet checked against ground truth):
+  - On PneumoniaMNIST, Grad-CAM concentrates on the central chest (mediastinum and inner lung fields).
+  - With no region labels for PneumoniaMNIST, its saliency cannot be checked until VinDr-CXR (E6).
+
 ## Open questions
+- PneumoniaMNIST saliency has no ground truth. The hit-rate check waits for VinDr-CXR access.
 - BRISC 3-class: both models meet the "context-reliant" rule (tumour erasure changes < 50% of predictions), almost entirely because pituitary and glioma predictions survive erasure. Decide how this is stated in the paper and whether it changes the use of BRISC in E1–E7.
 - PneumoniaMNIST: test specificity (about 0.83) is much lower than validation performance (val AUC 0.999). The official test set seems to come from a different mix than train/val. The models were selected on val only and the test set was not used for tuning.
 - JPEG-75 alone lowers specificity (sender 0.838 -> 0.726) and changes 26 sender / 16 evaluator test labels. Decide whether the paper's "clean" reference is JPEG-75, and whether the evaluator should be fine-tuned on JPEG-75 images.
