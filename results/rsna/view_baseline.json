@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "git_commit": "f0d4fd1ecda6357ab3a4231e4cda0fb4fa2de9e0",
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.4.6",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "train_opacity_share_by_view": {
+    "AP": 0.4008519701810437,
+    "PA": 0.10221068647632686
+  },
+  "test_n": 4496,
+  "test_AP": 2018,
+  "test_PA": 2478,
+  "test_opacity_share_by_view": {
+    "AP": 0.39444995044598613,
+    "PA": 0.09200968523002422
+  },
+  "auc": {
+    "value": 0.712692612327189,
+    "ci95_low": 0.6979857875395651,
+    "ci95_high": 0.7284305247456513
+  },
+  "sensitivity_if_AP_means_opacity": 0.77734375,
+  "specificity_if_AP_means_opacity": 0.6480414746543779
+}
