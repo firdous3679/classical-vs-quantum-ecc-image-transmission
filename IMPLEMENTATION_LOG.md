@@ -199,6 +199,19 @@ Decision (26 Nov 2026): train the 3-class models anyway, and test context relian
   - On PneumoniaMNIST, Grad-CAM concentrates on the central chest (mediastinum and inner lung fields).
   - With no region labels for PneumoniaMNIST, its saliency cannot be checked until VinDr-CXR (E6).
 
+### Stage 5 — rules fixed BEFORE running (26 Nov 2026). Everything in Stage 5 is "ideal code, pilot only, not for the paper".
+**1. Per-block JPEG and B_i**
+- Encoding: each test image (already at its training size and crop) is encoded with Pillow (libjpeg) as baseline greyscale JPEG, quality 75, with `restart_marker_blocks=1`. A restart marker therefore follows every 8x8 block. Restart markers do not change the decoded pixels, and this was checked to be identical to the plain JPEG-75 image the models were trained on.
+- B_i: our own reader parses the file, cuts the entropy-coded data at each restart marker, removes JPEG byte stuffing, and Huffman-decodes the block with the file's own tables.
+  - B_i = the number of bits the decoder consumes for that block: the DC code and its bits, the AC codes and their bits, and the end-of-block code.
+  - Not counted in B_i: the 1-bits that pad the segment to a whole byte, stuffed zero bytes, and the 16-bit restart marker. These overheads are recorded separately.
+  - Self-check: our decoder applied to the error-free bits must reproduce the libjpeg-decoded image to within a small rounding difference, which is reported.
+**2. Qubit-budget capture test** (BRISC, 860 test images)
+- Budget per image: C(rho) = rho x sum_i B_i (rate 1/2, so c_i = B_i), for rho = 0.1, 0.2, 0.3.
+- Selection: rank blocks by weight (ties at random, seed 0; random scheme = seeded permutation, seed 1). Walk down the ranking and add each block whose cost still fits in the remaining budget. A block that does not fit is skipped, and the walk continues.
+- Reported per source (variance, Grad-CAM, expert mask, random), as means over images with 95% bootstrap CIs, overall and per class: tumour-block capture (as in Stage 4), number of protected blocks, and the share of the budget used.
+**3. Pilot** — rules to be completed after the concealment rule and the meaning of "uniform" are agreed. Nothing in the pilot runs before then.
+
 ## Open questions
 - PneumoniaMNIST saliency has no ground truth. The hit-rate check waits for VinDr-CXR access.
 - BRISC 3-class: both models meet the "context-reliant" rule (tumour erasure changes < 50% of predictions), almost entirely because pituitary and glioma predictions survive erasure. Decide how this is stated in the paper and whether it changes the use of BRISC in E1–E7.
