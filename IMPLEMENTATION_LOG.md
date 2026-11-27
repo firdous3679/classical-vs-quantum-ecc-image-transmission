@@ -261,16 +261,33 @@ Decision (26 Nov 2026): train the 3-class models anyway, and test context relian
   - Variance blocks cost 142 bits on average, against 84–86 for Grad-CAM and the expert mask. So variance protects only 14.4 blocks, against 24.2 for Grad-CAM at the same budget.
 - Pilot simulator: `scripts/stage5_pilot.py`, smoke-tested on 2 images and 1 run. The smoke outputs were deleted and are not results.
   - The pilot uses the same seeded bit-flip pattern for every scheme.
-- Not run yet: the full pilot, pending decisions on the concealment rule and on "uniform".
+- Full pilot: run on 26 Nov 2026 (see below).
+
+### Stage 5 — pilot results (26 Nov 2026). IDEAL CODE, PILOT ONLY, NOT FOR THE PAPER
+- Reproduce: `bash scripts/run_stage5.sh` (about 5 min). Outputs are in `results/stage5_pilot/`:
+  - `pilot_summary.md`
+  - `pilot_<dataset>_<detect>_<fill>.{md,json}`
+  - `default_class_check.md`
+  - Per-run rows in `outputs/stage5/` (git-ignored).
+- The checksum's 16 bits per block (runs B and C) are classical side-channel overhead: 1,024 bits per PneumoniaMNIST image and 4,096 per BRISC image. This is in addition to the L-bit selection mask.
+- Intact share of unprotected blocks (scheme "none"), at gamma = 0.01 / 0.02 / 0.04 / 0.08 / 0.12:
+  - PneumoniaMNIST: 0.80 / 0.65 / 0.42 / 0.19 / 0.08.
+  - BRISC: 0.82 / 0.68 / 0.49 / 0.29 / 0.19.
+- **Validity problem found: the evaluator falls back to a default class on destroyed images** (`default_class_check.md`).
+  - PneumoniaMNIST: a flat grey image of any brightness is called "pneumonia" with probability 1.000. Pneumonia images "agree" about 1.00 at every gamma, even with no protection.
+  - BRISC: bright flat images are called "meningioma" and dark ones "glioma". The pilot holds only meningioma images, so with no protection, agreement in runs B and C *rises* with noise (0.90 at gamma 0.04, 0.96 at 0.12).
+  - Overall agreement is therefore not a valid metric as it stands.
+- What survives on the informative images (PneumoniaMNIST, 25 normal images only), rho = 0.3, run A, gamma = 0.08:
+  - Grad-CAM 0.85 [0.74, 0.94]; variance 0.54 [0.44, 0.66]; random 0.57 [0.46, 0.67]; spread 0.50; none 0.48.
+  - The gap is smaller at rho = 0.1.
+- BRISC PSNR inside the mask, rho = 0.3: the median is inf (no error) for Grad-CAM and the expert mask at every gamma. Variance, random and spread range from about 15 to 29 dB.
+- Detection:
+  - Checksum detection with a flat mean fill (run B) lowers normal-image agreement compared with syntax-only detection (run A).
+  - Edge interpolation (run C) recovers most of it.
+  - Likely reason (not tested): most corrupted blocks carry only a few flipped detail bits and look nearly right, so replacing them with a flat patch removes more than it repairs.
 
 ## Open questions
-- Stage 5 pilot, concealment rule. Options:
-  - (a) Mean of decoded neighbours (Firdous's rule).
-  - (b) Edge interpolation.
-  - (c) Detection of corrupted blocks with a per-block CRC-16 on the classical side channel, plus (b).
-- Stage 5 pilot, "uniform". Options:
-  - "spread": the same qubit budget, with blocks spread evenly over the image.
-  - "all": every block protected, which costs the full budget (rho = 1).
+- **The diagnosis-agreement metric must be fixed before any main experiment** (evaluator default-class fallback). Options are given in the chat of 26 Nov 2026.
 - PneumoniaMNIST saliency has no ground truth. The hit-rate check waits for VinDr-CXR access.
 - BRISC 3-class: both models meet the "context-reliant" rule (tumour erasure changes < 50% of predictions), almost entirely because pituitary and glioma predictions survive erasure. Decide how this is stated in the paper and whether it changes the use of BRISC in E1–E7.
 - PneumoniaMNIST: test specificity (about 0.83) is much lower than validation performance (val AUC 0.999). The official test set seems to come from a different mix than train/val. The models were selected on val only and the test set was not used for tuning.

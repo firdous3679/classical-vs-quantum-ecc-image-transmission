@@ -1,0 +1,2403 @@
+{
+  "label": "IDEAL CODE, PILOT ONLY, NOT FOR THE PAPER",
+  "meta": {
+    "git_commit": "9a6211ca0e334f75518aa21df98a355811dbc3d7",
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.4.6",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "dataset": "pneumoniamnist",
+  "evaluator": "pn_evaluator_densenet121_jpeg75",
+  "evaluator_epoch": 2,
+  "images": [
+    1,
+    19,
+    30,
+    46,
+    89,
+    90,
+    136,
+    146,
+    150,
+    203,
+    231,
+    238,
+    245,
+    247,
+    271,
+    278,
+    279,
+    282,
+    306,
+    319,
+    327,
+    338,
+    355,
+    356,
+    357,
+    361,
+    376,
+    398,
+    400,
+    417,
+    421,
+    430,
+    431,
+    445,
+    451,
+    472,
+    480,
+    492,
+    512,
+    526,
+    527,
+    538,
+    565,
+    573,
+    575,
+    577,
+    585,
+    590,
+    596,
+    606
+  ],
+  "image_classes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0
+  ],
+  "gammas": [
+    0.01,
+    0.02,
+    0.04,
+    0.08,
+    0.12
+  ],
+  "p_u": {
+    "0.01": 0.0025062814466900174,
+    "0.02": 0.00502525316941671,
+    "0.04": 0.010102051443364402,
+    "0.08": 0.020416847668728033,
+    "0.12": 0.030958424017657027
+  },
+  "rhos": [
+    0.1,
+    0.3
+  ],
+  "runs": 10,
+  "schemes": [
+    "none",
+    "random",
+    "variance",
+    "gradcam",
+    "spread"
+  ],
+  "detect": "crc",
+  "fill": "mean",
+  "checksum_side_channel_bits_per_image": 1024,
+  "selection_mask_side_channel_bits_per_image": 64,
+  "reference": "our own error-free decode of the restart-marker JPEG-75 file",
+  "reference_vs_libjpeg_prediction_mismatches": 0,
+  "results": {
+    "gamma=0.01/rho=0.1/gradcam": {
+      "agreement": {
+        "value": 0.94,
+        "ci95_low": 0.8859999999999999,
+        "ci95_high": 0.982,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 25.524216438237875,
+        "ci95_low": 24.938302747481345,
+        "ci95_high": 27.203384946356273,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 6.92,
+        "ci95_low": 6.7,
+        "ci95_high": 7.16,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 11.355999999999996,
+        "ci95_low": 10.864,
+        "ci95_high": 11.831999999999999,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 2.0199999999999996,
+        "ci95_low": 1.8920000000000001,
+        "ci95_high": 2.142,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 11.355999999999996,
+        "ci95_low": 10.864,
+        "ci95_high": 11.831999999999999,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.8011332775512449,
+        "ci95_low": 0.7931921221549172,
+        "ci95_high": 0.8094259575270464,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.01/rho=0.1/none": {
+      "agreement": {
+        "value": 0.9039999999999999,
+        "ci95_low": 0.84,
+        "ci95_high": 0.956,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 25.283028934329828,
+        "ci95_low": 24.703884982065922,
+        "ci95_high": 26.459321652828116,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 12.540000000000003,
+        "ci95_low": 12.005999999999998,
+        "ci95_high": 13.051999999999998,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 2.246,
+        "ci95_low": 2.1060000000000003,
+        "ci95_high": 2.3819999999999997,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 12.540000000000003,
+        "ci95_low": 12.005999999999998,
+        "ci95_high": 13.051999999999998,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.8040625000000001,
+        "ci95_low": 0.7960624999999999,
+        "ci95_high": 0.8124062499999998,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.01/rho=0.1/random": {
+      "agreement": {
+        "value": 0.9159999999999999,
+        "ci95_low": 0.8580000000000001,
+        "ci95_high": 0.9620000000000001,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 25.801555166695547,
+        "ci95_low": 25.071525138492696,
+        "ci95_high": 26.731636811498085,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 6.45,
+        "ci95_low": 6.3759999999999994,
+        "ci95_high": 6.5280000000000005,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 11.32,
+        "ci95_low": 10.844,
+        "ci95_high": 11.76,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 2.0279999999999996,
+        "ci95_low": 1.9020000000000001,
+        "ci95_high": 2.148,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 11.32,
+        "ci95_low": 10.844,
+        "ci95_high": 11.76,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.8033379547641752,
+        "ci95_low": 0.795610319266899,
+        "ci95_high": 0.8116480212805538,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.01/rho=0.1/spread": {
+      "agreement": {
+        "value": 0.904,
+        "ci95_low": 0.84,
+        "ci95_high": 0.9560000000000001,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 26.064549614327902,
+        "ci95_low": 25.219123463542097,
+        "ci95_high": 27.55146243348347,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 5.78,
+        "ci95_low": 5.62,
+        "ci95_high": 5.94,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 11.322000000000001,
+        "ci95_low": 10.87,
+        "ci95_high": 11.753999999999998,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 2.018,
+        "ci95_low": 1.8940000000000001,
+        "ci95_high": 2.144,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 11.322000000000001,
+        "ci95_low": 10.87,
+        "ci95_high": 11.753999999999998,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.8054630820183128,
+        "ci95_low": 0.7980121402278343,
+        "ci95_high": 0.8134862755954759,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.01/rho=0.1/variance": {
+      "agreement": {
+        "value": 0.9079999999999998,
+        "ci95_low": 0.8440000000000001,
+        "ci95_high": 0.9619999999999999,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 26.269501559912307,
+        "ci95_low": 25.450845098462132,
+        "ci95_high": 28.01822668039916,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 5.24,
+        "ci95_low": 5.06,
+        "ci95_high": 5.42,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 11.224,
+        "ci95_low": 10.761999999999999,
+        "ci95_high": 11.668000000000001,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 2.044,
+        "ci95_low": 1.918,
+        "ci95_high": 2.1679999999999997,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 11.224,
+        "ci95_low": 10.761999999999999,
+        "ci95_high": 11.668000000000001,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.808807532273114,
+        "ci95_low": 0.8009510863658268,
+        "ci95_high": 0.8170363653142206,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.01/rho=0.3/gradcam": {
+      "agreement": {
+        "value": 0.972,
+        "ci95_low": 0.9420000000000001,
+        "ci95_high": 0.996,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 26.583708431173616,
+        "ci95_low": 25.664699351601442,
+        "ci95_high": 28.222060544612276,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 20.44,
+        "ci95_low": 19.94,
+        "ci95_high": 20.98,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 8.786,
+        "ci95_low": 8.405999999999999,
+        "ci95_high": 9.158000000000001,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 1.554,
+        "ci95_low": 1.442,
+        "ci95_high": 1.6699999999999997,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 8.786,
+        "ci95_low": 8.405999999999999,
+        "ci95_high": 9.158000000000001,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.7986274207552703,
+        "ci95_low": 0.791290773024841,
+        "ci95_high": 0.8064704803525684,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.01/rho=0.3/none": {
+      "agreement": {
+        "value": 0.9039999999999999,
+        "ci95_low": 0.84,
+        "ci95_high": 0.956,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 25.283028934329828,
+        "ci95_low": 24.703884982065922,
+        "ci95_high": 26.459321652828116,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 12.540000000000003,
+        "ci95_low": 12.005999999999998,
+        "ci95_high": 13.051999999999998,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 2.246,
+        "ci95_low": 2.1060000000000003,
+        "ci95_high": 2.3819999999999997,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 12.540000000000003,
+        "ci95_low": 12.005999999999998,
+        "ci95_high": 13.051999999999998,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.8040625000000001,
+        "ci95_low": 0.7960624999999999,
+        "ci95_high": 0.8124062499999998,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.01/rho=0.3/random": {
+      "agreement": {
+        "value": 0.946,
+        "ci95_low": 0.9079999999999998,
+        "ci95_high": 0.978,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 27.043434661504335,
+        "ci95_low": 26.20983895874501,
+        "ci95_high": 27.851381444210816,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 19.248,
+        "ci95_low": 19.156000000000002,
+        "ci95_high": 19.343999999999998,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 8.69,
+        "ci95_low": 8.312000000000001,
+        "ci95_high": 9.046,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 1.5620000000000003,
+        "ci95_low": 1.4440000000000004,
+        "ci95_high": 1.6680000000000004,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 8.69,
+        "ci95_low": 8.312000000000001,
+        "ci95_high": 9.046,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.8057001269055232,
+        "ci95_low": 0.7977480942587896,
+        "ci95_high": 0.8141153814908919,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.01/rho=0.3/spread": {
+      "agreement": {
+        "value": 0.922,
+        "ci95_low": 0.86,
+        "ci95_high": 0.97,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 27.09892818742918,
+        "ci95_low": 25.967226871602126,
+        "ci95_high": 28.4886768994009,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 19.72,
+        "ci95_low": 19.48,
+        "ci95_high": 20.0,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 8.808,
+        "ci95_low": 8.437999999999999,
+        "ci95_high": 9.17,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 1.5760000000000003,
+        "ci95_low": 1.47,
+        "ci95_high": 1.68,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 8.808,
+        "ci95_low": 8.437999999999999,
+        "ci95_high": 9.17,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.8010369604771909,
+        "ci95_low": 0.7926528154008313,
+        "ci95_high": 0.8095179598395855,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.01/rho=0.3/variance": {
+      "agreement": {
+        "value": 0.9259999999999999,
+        "ci95_low": 0.8759999999999999,
+        "ci95_high": 0.9680000000000001,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 28.044052078787196,
+        "ci95_low": 27.112859709184445,
+        "ci95_high": 29.68106720028215,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 15.74,
+        "ci95_low": 15.4,
+        "ci95_high": 16.08,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 8.815999999999999,
+        "ci95_low": 8.398,
+        "ci95_high": 9.206,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 1.64,
+        "ci95_low": 1.536,
+        "ci95_high": 1.734,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 8.815999999999999,
+        "ci95_low": 8.398,
+        "ci95_high": 9.206,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.8167944646652988,
+        "ci95_low": 0.8078671983816654,
+        "ci95_high": 0.825895551368867,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.02/rho=0.1/gradcam": {
+      "agreement": {
+        "value": 0.8540000000000001,
+        "ci95_low": 0.774,
+        "ci95_high": 0.92,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 22.92347628784364,
+        "ci95_low": 22.01506478246248,
+        "ci95_high": 24.635878031689053,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 6.92,
+        "ci95_low": 6.7,
+        "ci95_high": 7.16,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 20.552,
+        "ci95_low": 19.822,
+        "ci95_high": 21.278000000000002,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 3.8680000000000003,
+        "ci95_low": 3.7239999999999998,
+        "ci95_high": 4.005999999999999,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 20.552,
+        "ci95_low": 19.822,
+        "ci95_high": 21.278000000000002,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.6400657486191969,
+        "ci95_low": 0.6279114447560908,
+        "ci95_high": 0.6527273304735192,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.02/rho=0.1/none": {
+      "agreement": {
+        "value": 0.784,
+        "ci95_low": 0.698,
+        "ci95_high": 0.862,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 22.658859889830847,
+        "ci95_low": 21.676189201549665,
+        "ci95_high": 24.209512134517155,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 22.686,
+        "ci95_low": 21.878,
+        "ci95_high": 23.486000000000004,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 4.298,
+        "ci95_low": 4.146,
+        "ci95_high": 4.444000000000001,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 22.686,
+        "ci95_low": 21.878,
+        "ci95_high": 23.486000000000004,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.6455312500000001,
+        "ci95_low": 0.63303125,
+        "ci95_high": 0.6581562500000001,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.02/rho=0.1/random": {
+      "agreement": {
+        "value": 0.828,
+        "ci95_low": 0.7559999999999999,
+        "ci95_high": 0.892,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 23.17695022462202,
+        "ci95_low": 22.25583424267301,
+        "ci95_high": 24.65581723035397,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 6.45,
+        "ci95_low": 6.3759999999999994,
+        "ci95_high": 6.5280000000000005,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 20.516000000000005,
+        "ci95_low": 19.754,
+        "ci95_high": 21.252000000000002,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 3.8340000000000005,
+        "ci95_low": 3.6860000000000004,
+        "ci95_high": 3.98,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 20.516000000000005,
+        "ci95_low": 19.754,
+        "ci95_high": 21.252000000000002,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.6435186878651921,
+        "ci95_low": 0.6307156205094853,
+        "ci95_high": 0.656665848944395,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.02/rho=0.1/spread": {
+      "agreement": {
+        "value": 0.7959999999999999,
+        "ci95_low": 0.71,
+        "ci95_high": 0.8740000000000001,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 23.247996226563792,
+        "ci95_low": 22.38035029789905,
+        "ci95_high": 24.77844921885488,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 5.78,
+        "ci95_low": 5.62,
+        "ci95_high": 5.94,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 20.57,
+        "ci95_low": 19.862000000000002,
+        "ci95_high": 21.276,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 3.89,
+        "ci95_low": 3.738,
+        "ci95_high": 4.0360000000000005,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 20.57,
+        "ci95_low": 19.862000000000002,
+        "ci95_high": 21.276,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.6465629476965353,
+        "ci95_low": 0.6339815312682642,
+        "ci95_high": 0.6589923692926061,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.02/rho=0.1/variance": {
+      "agreement": {
+        "value": 0.778,
+        "ci95_low": 0.686,
+        "ci95_high": 0.86,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 23.674397956415454,
+        "ci95_low": 22.55420486524399,
+        "ci95_high": 25.33377332843642,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 5.24,
+        "ci95_low": 5.06,
+        "ci95_high": 5.42,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 20.561999999999998,
+        "ci95_low": 19.826,
+        "ci95_high": 21.28,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 3.9139999999999997,
+        "ci95_low": 3.76,
+        "ci95_high": 4.062,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 20.561999999999998,
+        "ci95_low": 19.826,
+        "ci95_high": 21.28,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.6497541060424292,
+        "ci95_low": 0.636795051626729,
+        "ci95_high": 0.6628164477529299,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.02/rho=0.3/gradcam": {
+      "agreement": {
+        "value": 0.9580000000000001,
+        "ci95_low": 0.92,
+        "ci95_high": 0.988,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 23.813145891295164,
+        "ci95_low": 22.900269998486312,
+        "ci95_high": 25.261717784573783,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 20.44,
+        "ci95_low": 19.94,
+        "ci95_high": 20.98,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 15.948000000000002,
+        "ci95_low": 15.324000000000002,
+        "ci95_high": 16.534000000000002,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 2.9360000000000004,
+        "ci95_low": 2.826,
+        "ci95_high": 3.046,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 15.948000000000002,
+        "ci95_low": 15.324000000000002,
+        "ci95_high": 16.534000000000002,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.6342714147125423,
+        "ci95_low": 0.6220467927613705,
+        "ci95_high": 0.6467542266687363,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.02/rho=0.3/none": {
+      "agreement": {
+        "value": 0.784,
+        "ci95_low": 0.698,
+        "ci95_high": 0.862,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 22.658859889830847,
+        "ci95_low": 21.676189201549665,
+        "ci95_high": 24.209512134517155,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 22.686,
+        "ci95_low": 21.878,
+        "ci95_high": 23.486000000000004,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 4.298,
+        "ci95_low": 4.146,
+        "ci95_high": 4.444000000000001,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 22.686,
+        "ci95_low": 21.878,
+        "ci95_high": 23.486000000000004,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.6455312500000001,
+        "ci95_low": 0.63303125,
+        "ci95_high": 0.6581562500000001,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.02/rho=0.3/random": {
+      "agreement": {
+        "value": 0.8599999999999999,
+        "ci95_low": 0.7919999999999999,
+        "ci95_high": 0.92,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 24.295891426427694,
+        "ci95_low": 23.167039687531975,
+        "ci95_high": 25.97596600275258,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 19.248,
+        "ci95_low": 19.156000000000002,
+        "ci95_high": 19.343999999999998,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 15.818,
+        "ci95_low": 15.202,
+        "ci95_high": 16.43,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 2.9560000000000004,
+        "ci95_low": 2.8339999999999996,
+        "ci95_high": 3.076,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 15.818,
+        "ci95_low": 15.202,
+        "ci95_high": 16.43,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.6464676353759066,
+        "ci95_low": 0.6328337743584165,
+        "ci95_high": 0.6599073582493012,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.02/rho=0.3/spread": {
+      "agreement": {
+        "value": 0.8240000000000001,
+        "ci95_low": 0.742,
+        "ci95_high": 0.8959999999999999,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 24.064806952596022,
+        "ci95_low": 23.25069569396245,
+        "ci95_high": 25.54173997479097,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 19.72,
+        "ci95_low": 19.48,
+        "ci95_high": 20.0,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 16.098000000000003,
+        "ci95_low": 15.504000000000001,
+        "ci95_high": 16.69,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 2.94,
+        "ci95_low": 2.806,
+        "ci95_high": 3.0780000000000007,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 16.098000000000003,
+        "ci95_low": 15.504000000000001,
+        "ci95_high": 16.69,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.6364452682958145,
+        "ci95_low": 0.6233782859616839,
+        "ci95_high": 0.6497952288996582,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.02/rho=0.3/variance": {
+      "agreement": {
+        "value": 0.8420000000000001,
+        "ci95_low": 0.7639999999999999,
+        "ci95_high": 0.9120000000000001,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 25.581166272882328,
+        "ci95_low": 24.1630181795059,
+        "ci95_high": 27.187744236893124,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 15.74,
+        "ci95_low": 15.4,
+        "ci95_high": 16.08,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 16.108,
+        "ci95_low": 15.499999999999998,
+        "ci95_high": 16.694000000000003,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 3.2140000000000004,
+        "ci95_low": 3.0780000000000003,
+        "ci95_high": 3.3440000000000003,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 16.108,
+        "ci95_low": 15.499999999999998,
+        "ci95_high": 16.694000000000003,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.6653632433861612,
+        "ci95_low": 0.6515594220000673,
+        "ci95_high": 0.6793935798722819,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.04/rho=0.1/gradcam": {
+      "agreement": {
+        "value": 0.6960000000000001,
+        "ci95_low": 0.5840000000000001,
+        "ci95_high": 0.802,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 20.231713953149786,
+        "ci95_low": 19.531567938949266,
+        "ci95_high": 21.415735759262574,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 6.92,
+        "ci95_low": 6.7,
+        "ci95_high": 7.16,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 33.306000000000004,
+        "ci95_low": 32.306,
+        "ci95_high": 34.284,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 6.957999999999999,
+        "ci95_low": 6.69,
+        "ci95_high": 7.23,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 33.306000000000004,
+        "ci95_low": 32.306,
+        "ci95_high": 34.284,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.41671909122335604,
+        "ci95_low": 0.4003265059199723,
+        "ci95_high": 0.433441950487504,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.04/rho=0.1/none": {
+      "agreement": {
+        "value": 0.6579999999999999,
+        "ci95_low": 0.542,
+        "ci95_high": 0.7739999999999999,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 19.78928354156431,
+        "ci95_low": 19.184436655455755,
+        "ci95_high": 21.030548887577496,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 37.056,
+        "ci95_low": 35.946,
+        "ci95_high": 38.17,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 7.808000000000001,
+        "ci95_low": 7.516000000000002,
+        "ci95_high": 8.1,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 37.056,
+        "ci95_low": 35.946,
+        "ci95_high": 38.17,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.42100000000000004,
+        "ci95_low": 0.40359375,
+        "ci95_high": 0.4383437500000001,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.04/rho=0.1/random": {
+      "agreement": {
+        "value": 0.69,
+        "ci95_low": 0.5800000000000001,
+        "ci95_high": 0.7979999999999999,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 20.610773108488736,
+        "ci95_low": 19.77986251611092,
+        "ci95_high": 21.73089077428847,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 6.45,
+        "ci95_low": 6.3759999999999994,
+        "ci95_high": 6.5280000000000005,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 33.464,
+        "ci95_low": 32.437999999999995,
+        "ci95_high": 34.478,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 7.074000000000001,
+        "ci95_low": 6.790000000000001,
+        "ci95_high": 7.352,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 33.464,
+        "ci95_low": 32.437999999999995,
+        "ci95_high": 34.478,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.4185644455235107,
+        "ci95_low": 0.4008615160050917,
+        "ci95_high": 0.43611725946953883,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.04/rho=0.1/spread": {
+      "agreement": {
+        "value": 0.674,
+        "ci95_low": 0.56,
+        "ci95_high": 0.784,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 20.835754608799164,
+        "ci95_low": 20.0529641783805,
+        "ci95_high": 22.02389125866805,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 5.78,
+        "ci95_low": 5.62,
+        "ci95_high": 5.94,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 33.588,
+        "ci95_low": 32.57000000000001,
+        "ci95_high": 34.592,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 7.132000000000001,
+        "ci95_low": 6.8420000000000005,
+        "ci95_high": 7.436,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 33.588,
+        "ci95_low": 32.57000000000001,
+        "ci95_high": 34.592,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.4229075486788274,
+        "ci95_low": 0.4054890132988813,
+        "ci95_high": 0.44064012017184984,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.04/rho=0.1/variance": {
+      "agreement": {
+        "value": 0.662,
+        "ci95_low": 0.544,
+        "ci95_high": 0.772,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 20.91257252467277,
+        "ci95_low": 20.13410506103495,
+        "ci95_high": 22.324708298823438,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 5.24,
+        "ci95_low": 5.06,
+        "ci95_high": 5.42,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 33.648,
+        "ci95_low": 32.622,
+        "ci95_high": 34.666,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 7.116000000000001,
+        "ci95_low": 6.828,
+        "ci95_high": 7.413999999999999,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 33.648,
+        "ci95_low": 32.622,
+        "ci95_high": 34.666,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.426971402791022,
+        "ci95_low": 0.4092813969464866,
+        "ci95_high": 0.4453728423923632,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.04/rho=0.3/gradcam": {
+      "agreement": {
+        "value": 0.8980000000000001,
+        "ci95_low": 0.8280000000000001,
+        "ci95_high": 0.958,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 21.152123665222263,
+        "ci95_low": 20.27770967324644,
+        "ci95_high": 22.374911091191656,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 20.44,
+        "ci95_low": 19.94,
+        "ci95_high": 20.98,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 25.899999999999995,
+        "ci95_low": 25.074,
+        "ci95_high": 26.742000000000004,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 5.330000000000001,
+        "ci95_low": 5.093999999999999,
+        "ci95_high": 5.574,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 25.899999999999995,
+        "ci95_low": 25.074,
+        "ci95_high": 26.742000000000004,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.4059600965538028,
+        "ci95_low": 0.39018317410895986,
+        "ci95_high": 0.4221654516761609,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.04/rho=0.3/none": {
+      "agreement": {
+        "value": 0.6579999999999999,
+        "ci95_low": 0.542,
+        "ci95_high": 0.7739999999999999,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 19.78928354156431,
+        "ci95_low": 19.184436655455755,
+        "ci95_high": 21.030548887577496,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 37.056,
+        "ci95_low": 35.946,
+        "ci95_high": 38.17,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 7.808000000000001,
+        "ci95_low": 7.516000000000002,
+        "ci95_high": 8.1,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 37.056,
+        "ci95_low": 35.946,
+        "ci95_high": 38.17,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.42100000000000004,
+        "ci95_low": 0.40359375,
+        "ci95_high": 0.4383437500000001,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.04/rho=0.3/random": {
+      "agreement": {
+        "value": 0.76,
+        "ci95_low": 0.67,
+        "ci95_high": 0.846,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 21.97341095476689,
+        "ci95_low": 20.931685489914898,
+        "ci95_high": 23.3595232925907,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 19.248,
+        "ci95_low": 19.156000000000002,
+        "ci95_high": 19.343999999999998,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 26.13,
+        "ci95_low": 25.33,
+        "ci95_high": 26.934,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 5.56,
+        "ci95_low": 5.329999999999999,
+        "ci95_high": 5.788,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 26.13,
+        "ci95_low": 25.33,
+        "ci95_high": 26.934,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.4160344769415801,
+        "ci95_low": 0.3984906831659661,
+        "ci95_high": 0.4337880998550603,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.04/rho=0.3/spread": {
+      "agreement": {
+        "value": 0.68,
+        "ci95_low": 0.568,
+        "ci95_high": 0.7879999999999999,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 21.86446710492325,
+        "ci95_low": 21.03372653929172,
+        "ci95_high": 23.038607278396544,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 19.72,
+        "ci95_low": 19.48,
+        "ci95_high": 20.0,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 25.896,
+        "ci95_low": 25.122000000000003,
+        "ci95_high": 26.666,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 5.512,
+        "ci95_low": 5.26,
+        "ci95_high": 5.772,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 25.896,
+        "ci95_low": 25.122000000000003,
+        "ci95_high": 26.666,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.41524844696298,
+        "ci95_low": 0.39847355757239117,
+        "ci95_high": 0.43229046967456797,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.04/rho=0.3/variance": {
+      "agreement": {
+        "value": 0.7339999999999999,
+        "ci95_low": 0.634,
+        "ci95_high": 0.828,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 22.831433790366333,
+        "ci95_low": 22.18156264601676,
+        "ci95_high": 24.32090755017328,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 15.74,
+        "ci95_low": 15.4,
+        "ci95_high": 16.08,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 26.747999999999998,
+        "ci95_low": 25.983999999999995,
+        "ci95_high": 27.513999999999996,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 5.836000000000001,
+        "ci95_low": 5.588000000000001,
+        "ci95_high": 6.098000000000001,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 26.747999999999998,
+        "ci95_low": 25.983999999999995,
+        "ci95_high": 27.513999999999996,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.444550527039678,
+        "ci95_low": 0.4261777860006167,
+        "ci95_high": 0.463075142726841,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.08/rho=0.1/gradcam": {
+      "agreement": {
+        "value": 0.5940000000000001,
+        "ci95_low": 0.45799999999999996,
+        "ci95_high": 0.722,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 18.00584612318927,
+        "ci95_low": 16.510358289954812,
+        "ci95_high": 18.951160026486583,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 6.92,
+        "ci95_low": 6.7,
+        "ci95_high": 7.16,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 46.68,
+        "ci95_low": 45.838,
+        "ci95_high": 47.56800000000001,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 11.501999999999999,
+        "ci95_low": 11.187999999999999,
+        "ci95_high": 11.834000000000001,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 46.68,
+        "ci95_low": 45.838,
+        "ci95_high": 47.56800000000001,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.18239727689128776,
+        "ci95_low": 0.16823785757497187,
+        "ci95_high": 0.19614651597646152,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.08/rho=0.1/none": {
+      "agreement": {
+        "value": 0.586,
+        "ci95_low": 0.44799999999999995,
+        "ci95_high": 0.722,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 17.04120506016131,
+        "ci95_low": 16.14841545542119,
+        "ci95_high": 18.4929472275751,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 52.14800000000001,
+        "ci95_low": 51.24,
+        "ci95_high": 53.078,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 12.926000000000004,
+        "ci95_low": 12.613999999999999,
+        "ci95_high": 13.262,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 52.14800000000001,
+        "ci95_low": 51.24,
+        "ci95_high": 53.078,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.18518749999999998,
+        "ci95_low": 0.17065625,
+        "ci95_high": 0.199375,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.08/rho=0.1/random": {
+      "agreement": {
+        "value": 0.604,
+        "ci95_low": 0.47,
+        "ci95_high": 0.73,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 18.154588326095432,
+        "ci95_low": 17.52179066398719,
+        "ci95_high": 19.610373943111817,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 6.45,
+        "ci95_low": 6.3759999999999994,
+        "ci95_high": 6.5280000000000005,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 47.016000000000005,
+        "ci95_low": 46.18599999999999,
+        "ci95_high": 47.88199999999999,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 11.641999999999998,
+        "ci95_low": 11.359999999999998,
+        "ci95_high": 11.936,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 47.016000000000005,
+        "ci95_low": 46.18599999999999,
+        "ci95_high": 47.88199999999999,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.18305509975992,
+        "ci95_low": 0.16839373931614543,
+        "ci95_high": 0.19735472045103988,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.08/rho=0.1/spread": {
+      "agreement": {
+        "value": 0.596,
+        "ci95_low": 0.46,
+        "ci95_high": 0.726,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 18.587402524743837,
+        "ci95_low": 17.885547587788288,
+        "ci95_high": 19.68209308992004,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 5.78,
+        "ci95_low": 5.62,
+        "ci95_high": 5.94,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 47.312,
+        "ci95_low": 46.50599999999999,
+        "ci95_high": 48.124,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 11.718,
+        "ci95_low": 11.4,
+        "ci95_high": 12.066,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 47.312,
+        "ci95_low": 46.50599999999999,
+        "ci95_high": 48.124,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.18714761143068073,
+        "ci95_low": 0.17216160652947388,
+        "ci95_high": 0.20156556850923335,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.08/rho=0.1/variance": {
+      "agreement": {
+        "value": 0.5880000000000001,
+        "ci95_low": 0.45,
+        "ci95_high": 0.72,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 18.651509898087042,
+        "ci95_low": 17.86367429574448,
+        "ci95_high": 19.954423748271868,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 5.24,
+        "ci95_low": 5.06,
+        "ci95_high": 5.42,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 47.51000000000001,
+        "ci95_low": 46.71200000000001,
+        "ci95_high": 48.324000000000005,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 11.893999999999998,
+        "ci95_low": 11.591999999999999,
+        "ci95_high": 12.216000000000001,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 47.51000000000001,
+        "ci95_low": 46.71200000000001,
+        "ci95_high": 48.324000000000005,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.1911411496303588,
+        "ci95_low": 0.17572608610948762,
+        "ci95_high": 0.20580111046171828,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.08/rho=0.3/gradcam": {
+      "agreement": {
+        "value": 0.772,
+        "ci95_low": 0.6739999999999999,
+        "ci95_high": 0.866,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 19.10011170843252,
+        "ci95_low": 18.002860748534363,
+        "ci95_high": 19.90180558884178,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 20.44,
+        "ci95_low": 19.94,
+        "ci95_high": 20.98,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 36.036,
+        "ci95_low": 35.279999999999994,
+        "ci95_high": 36.826,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 8.786000000000001,
+        "ci95_low": 8.51,
+        "ci95_high": 9.066,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 36.036,
+        "ci95_low": 35.279999999999994,
+        "ci95_high": 36.826,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.1730940265534416,
+        "ci95_low": 0.1605372326507003,
+        "ci95_high": 0.18572423540781519,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.08/rho=0.3/none": {
+      "agreement": {
+        "value": 0.586,
+        "ci95_low": 0.44799999999999995,
+        "ci95_high": 0.722,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 17.04120506016131,
+        "ci95_low": 16.14841545542119,
+        "ci95_high": 18.4929472275751,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 52.14800000000001,
+        "ci95_low": 51.24,
+        "ci95_high": 53.078,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 12.926000000000004,
+        "ci95_low": 12.613999999999999,
+        "ci95_high": 13.262,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 52.14800000000001,
+        "ci95_low": 51.24,
+        "ci95_high": 53.078,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.18518749999999998,
+        "ci95_low": 0.17065625,
+        "ci95_high": 0.199375,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.08/rho=0.3/random": {
+      "agreement": {
+        "value": 0.6539999999999999,
+        "ci95_low": 0.534,
+        "ci95_high": 0.768,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 20.167803655646786,
+        "ci95_low": 19.30139441733951,
+        "ci95_high": 21.533237506197196,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 19.248,
+        "ci95_low": 19.156000000000002,
+        "ci95_high": 19.343999999999998,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 36.583999999999996,
+        "ci95_low": 35.926,
+        "ci95_high": 37.26599999999999,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 9.136,
+        "ci95_low": 8.894,
+        "ci95_high": 9.394,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 36.583999999999996,
+        "ci95_low": 35.926,
+        "ci95_high": 37.26599999999999,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.18248329344346945,
+        "ci95_low": 0.16754122056259826,
+        "ci95_high": 0.19707186568758753,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.08/rho=0.3/spread": {
+      "agreement": {
+        "value": 0.59,
+        "ci95_low": 0.45,
+        "ci95_high": 0.722,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 19.898687766010838,
+        "ci95_low": 19.15127742127772,
+        "ci95_high": 20.779402768623367,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 19.72,
+        "ci95_low": 19.48,
+        "ci95_high": 20.0,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 36.391999999999996,
+        "ci95_low": 35.71000000000001,
+        "ci95_high": 37.088,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 8.994000000000002,
+        "ci95_low": 8.690000000000001,
+        "ci95_high": 9.318000000000001,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 36.391999999999996,
+        "ci95_low": 35.71000000000001,
+        "ci95_high": 37.088,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.1781194734306278,
+        "ci95_low": 0.16316557588013603,
+        "ci95_high": 0.19294055344722685,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.08/rho=0.3/variance": {
+      "agreement": {
+        "value": 0.648,
+        "ci95_low": 0.526,
+        "ci95_high": 0.762,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 20.64219681104393,
+        "ci95_low": 19.505801051601534,
+        "ci95_high": 21.584945136263343,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 15.74,
+        "ci95_low": 15.4,
+        "ci95_high": 16.08,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 38.17,
+        "ci95_low": 37.54600000000001,
+        "ci95_high": 38.81,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 9.847999999999999,
+        "ci95_low": 9.564,
+        "ci95_high": 10.158000000000001,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 38.17,
+        "ci95_low": 37.54600000000001,
+        "ci95_high": 38.81,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.20808471930060957,
+        "ci95_low": 0.1916019472494517,
+        "ci95_high": 0.22403379622462616,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.12/rho=0.1/gradcam": {
+      "agreement": {
+        "value": 0.5820000000000001,
+        "ci95_low": 0.442,
+        "ci95_high": 0.72,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 16.496617404235874,
+        "ci95_low": 15.48650235057204,
+        "ci95_high": 17.65384558255519,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 6.92,
+        "ci95_low": 6.7,
+        "ci95_high": 7.16,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 52.403999999999996,
+        "ci95_low": 51.784,
+        "ci95_high": 53.012,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 14.692000000000002,
+        "ci95_low": 14.348000000000003,
+        "ci95_high": 15.042,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 52.403999999999996,
+        "ci95_low": 51.784,
+        "ci95_high": 53.012,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.08209883289729024,
+        "ci95_low": 0.0731117055962791,
+        "ci95_high": 0.09117358325280285,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.12/rho=0.1/none": {
+      "agreement": {
+        "value": 0.58,
+        "ci95_low": 0.44,
+        "ci95_high": 0.72,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 15.656423100181838,
+        "ci95_low": 14.844367012466368,
+        "ci95_high": 16.511538723620028,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 58.593999999999994,
+        "ci95_low": 57.986,
+        "ci95_high": 59.19,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 16.524,
+        "ci95_low": 16.112,
+        "ci95_high": 16.931999999999995,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 58.593999999999994,
+        "ci95_low": 57.986,
+        "ci95_high": 59.19,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.08446875000000002,
+        "ci95_low": 0.07515625,
+        "ci95_high": 0.09396874999999999,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.12/rho=0.1/random": {
+      "agreement": {
+        "value": 0.588,
+        "ci95_low": 0.45,
+        "ci95_high": 0.72,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 17.35135164290353,
+        "ci95_low": 16.892373712673695,
+        "ci95_high": 17.93306362204551,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 6.45,
+        "ci95_low": 6.3759999999999994,
+        "ci95_high": 6.5280000000000005,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 52.85999999999999,
+        "ci95_low": 52.306,
+        "ci95_high": 53.404,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 14.890000000000002,
+        "ci95_low": 14.500000000000002,
+        "ci95_high": 15.26,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 52.85999999999999,
+        "ci95_low": 52.306,
+        "ci95_high": 53.404,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.08151262287806015,
+        "ci95_low": 0.07225372937018174,
+        "ci95_high": 0.09083821000484846,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.12/rho=0.1/spread": {
+      "agreement": {
+        "value": 0.584,
+        "ci95_low": 0.444,
+        "ci95_high": 0.72,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 17.604421387218988,
+        "ci95_low": 16.87574325417644,
+        "ci95_high": 18.60995272353793,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 5.78,
+        "ci95_low": 5.62,
+        "ci95_high": 5.94,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 53.236,
+        "ci95_low": 52.71599999999999,
+        "ci95_high": 53.746,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 15.05,
+        "ci95_low": 14.693999999999999,
+        "ci95_high": 15.427999999999999,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 53.236,
+        "ci95_low": 52.71599999999999,
+        "ci95_high": 53.746,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.08548675033580444,
+        "ci95_low": 0.07609869369507931,
+        "ci95_high": 0.09517005444646098,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.12/rho=0.1/variance": {
+      "agreement": {
+        "value": 0.584,
+        "ci95_low": 0.444,
+        "ci95_high": 0.72,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 17.71014801652474,
+        "ci95_low": 17.048467130861546,
+        "ci95_high": 18.379890442618155,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 5.24,
+        "ci95_low": 5.06,
+        "ci95_high": 5.42,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 53.61199999999999,
+        "ci95_low": 53.071999999999996,
+        "ci95_high": 54.12999999999999,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 15.212,
+        "ci95_low": 14.817999999999998,
+        "ci95_high": 15.588,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 53.61199999999999,
+        "ci95_low": 53.071999999999996,
+        "ci95_high": 54.12999999999999,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.08740771581203154,
+        "ci95_low": 0.077611983348201,
+        "ci95_high": 0.09727669978570036,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.12/rho=0.3/gradcam": {
+      "agreement": {
+        "value": 0.696,
+        "ci95_low": 0.576,
+        "ci95_high": 0.806,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 18.07619606980539,
+        "ci95_low": 17.09419952882949,
+        "ci95_high": 19.127127433147816,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 20.44,
+        "ci95_low": 19.94,
+        "ci95_high": 20.98,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 40.21000000000001,
+        "ci95_low": 39.510000000000005,
+        "ci95_high": 40.89000000000001,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 11.206000000000001,
+        "ci95_low": 10.847999999999999,
+        "ci95_high": 11.561999999999998,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 40.21000000000001,
+        "ci95_low": 39.510000000000005,
+        "ci95_high": 40.89000000000001,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.07727545443177805,
+        "ci95_low": 0.06956384426598698,
+        "ci95_high": 0.08538105444746462,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.12/rho=0.3/none": {
+      "agreement": {
+        "value": 0.58,
+        "ci95_low": 0.44,
+        "ci95_high": 0.72,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 15.656423100181838,
+        "ci95_low": 14.844367012466368,
+        "ci95_high": 16.511538723620028,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 58.593999999999994,
+        "ci95_low": 57.986,
+        "ci95_high": 59.19,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 16.524,
+        "ci95_low": 16.112,
+        "ci95_high": 16.931999999999995,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 58.593999999999994,
+        "ci95_low": 57.986,
+        "ci95_high": 59.19,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.08446875000000002,
+        "ci95_low": 0.07515625,
+        "ci95_high": 0.09396874999999999,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.12/rho=0.3/random": {
+      "agreement": {
+        "value": 0.6259999999999999,
+        "ci95_low": 0.496,
+        "ci95_high": 0.746,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 19.439877657217444,
+        "ci95_low": 18.756323482691847,
+        "ci95_high": 20.50012863134142,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 19.248,
+        "ci95_low": 19.156000000000002,
+        "ci95_high": 19.343999999999998,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 41.13000000000001,
+        "ci95_low": 40.684,
+        "ci95_high": 41.558,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 11.548,
+        "ci95_low": 11.232000000000001,
+        "ci95_high": 11.866000000000001,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 41.13000000000001,
+        "ci95_low": 40.684,
+        "ci95_high": 41.558,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.08081897076408491,
+        "ci95_low": 0.07147318758136136,
+        "ci95_high": 0.09027533344492537,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.12/rho=0.3/spread": {
+      "agreement": {
+        "value": 0.58,
+        "ci95_low": 0.44,
+        "ci95_high": 0.72,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 19.109063087636798,
+        "ci95_low": 18.619098656445424,
+        "ci95_high": 20.11721789041583,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 19.72,
+        "ci95_low": 19.48,
+        "ci95_high": 20.0,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 40.764,
+        "ci95_low": 40.28999999999999,
+        "ci95_high": 41.238,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 11.418000000000001,
+        "ci95_low": 11.098000000000003,
+        "ci95_high": 11.752,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 40.764,
+        "ci95_low": 40.28999999999999,
+        "ci95_high": 41.238,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.07938206164760951,
+        "ci95_low": 0.06985067498012577,
+        "ci95_high": 0.08943600514753194,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    },
+    "gamma=0.12/rho=0.3/variance": {
+      "agreement": {
+        "value": 0.618,
+        "ci95_low": 0.48599999999999993,
+        "ci95_high": 0.742,
+        "n": 50
+      },
+      "psnr_whole_median": {
+        "value": 18.95308250298482,
+        "ci95_low": 18.006903348684215,
+        "ci95_high": 19.72432783999841,
+        "n": 50
+      },
+      "protected_blocks": {
+        "value": 15.74,
+        "ci95_low": 15.4,
+        "ci95_high": 16.08,
+        "n": 50
+      },
+      "corrupted_blocks": {
+        "value": 43.576,
+        "ci95_low": 43.162,
+        "ci95_high": 43.95400000000001,
+        "n": 50
+      },
+      "undecodable_blocks": {
+        "value": 12.731999999999998,
+        "ci95_low": 12.321999999999997,
+        "ci95_high": 13.138,
+        "n": 50
+      },
+      "concealed_blocks": {
+        "value": 43.576,
+        "ci95_low": 43.162,
+        "ci95_high": 43.95400000000001,
+        "n": 50
+      },
+      "intact_share_of_unprotected_blocks": {
+        "value": 0.09638808691530881,
+        "ci95_low": 0.08556305207867916,
+        "ci95_high": 0.10729029145423201,
+        "n": 50
+      },
+      "share_image_runs_error_free_whole": 0.0
+    }
+  }
+}
