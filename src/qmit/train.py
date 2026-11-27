@@ -32,7 +32,10 @@ def predict(model, x: torch.Tensor, batch: int = 256) -> np.ndarray:
     model.eval()
     out = []
     for i in range(0, len(x), batch):
-        out.append(torch.softmax(model(x[i:i + batch]), 1).float().cpu())
+        xb = x[i:i + batch]
+        if xb.dtype == torch.uint8:            # (N, H, W) uint8 -> (N, 1, H, W) in [0, 1], as to_tensor
+            xb = xb.float().unsqueeze(1) / 255.0
+        out.append(torch.softmax(model(xb), 1).float().cpu())
     return torch.cat(out).numpy()
 
 
@@ -63,8 +66,9 @@ def main(argv=None):
     if cfg.get("jpeg_quality"):
         # train and select on JPEG-decoded images, as the receiver will see them
         xtr, xva = jpeg_roundtrip(xtr, cfg["jpeg_quality"]), jpeg_roundtrip(xva, cfg["jpeg_quality"])
-    Xtr, Ytr = to_tensor(xtr).to(dev), torch.from_numpy(ytr).to(dev)
-    Xva = to_tensor(xva).to(dev)
+    # images stay uint8 on the device (4x less memory); converted per batch exactly as to_tensor does
+    Xtr, Ytr = torch.from_numpy(np.ascontiguousarray(xtr)).to(dev), torch.from_numpy(ytr).to(dev)
+    Xva = torch.from_numpy(np.ascontiguousarray(xva)).to(dev)
 
     model = build_model(cfg["arch"], len(classes), cfg["pretrained"])
     if cfg.get("init_from"):
@@ -105,7 +109,7 @@ def main(argv=None):
         tot, nb = 0.0, 0
         for i in range(0, len(Ytr), bs):
             j = perm[i:i + bs]
-            xb = augment(Xtr[j], gen, aug["max_rotation_deg"], aug["max_shift_frac"], aug["hflip"])
+            xb = augment(Xtr[j].float().unsqueeze(1) / 255.0, gen, aug["max_rotation_deg"], aug["max_shift_frac"], aug["hflip"])
             loss = crit(model(xb), Ytr[j])
             opt.zero_grad(set_to_none=True)
             loss.backward()

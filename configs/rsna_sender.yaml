@@ -1,0 +1,18 @@
+name: rsna_sender_resnet18_128
+role: sender
+dataset: rsna              # lung opacity (1) vs no opacity (0); Calculated labels; split by patient
+image_size: 128
+jpeg_quality: 75           # train and val images are JPEG-75 decoded
+arch: resnet18_block_aligned
+pretrained: true
+seed: 0
+epochs: 30
+batch_size: 64
+lr: 0.001
+weight_decay: 0.0001
+warmup_epochs: 1
+class_weights: inverse_frequency   # about 24% opacity
+augmentation:
+  max_rotation_deg: 10
+  max_shift_frac: 0.05
+  hflip: false             # chest X-rays are not left-right symmetric

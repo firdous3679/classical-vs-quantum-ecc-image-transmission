@@ -9,7 +9,7 @@ import torch
 import torch.nn.functional as F
 from PIL import Image
 
-from . import brisc, pneumonia
+from . import brisc, pneumonia, rsna
 
 
 def load_split_arrays(dataset: str, size: int, crop: str | None = None) -> dict:
@@ -31,6 +31,14 @@ def load_split_arrays(dataset: str, size: int, crop: str | None = None) -> dict:
             sel = (idx.fold == f).to_numpy()
             folds[f] = (arr["images"][sel], idx.label.to_numpy()[sel].astype(np.int64))
         return {"folds": folds, "classes": classes, "report": rep, "index": idx, "arrays": arr}
+    if dataset == "rsna":
+        idx, rep = rsna.build_index()
+        arr = rsna.load_arrays(idx, (size,))[size]
+        folds = {}
+        for f in ["train", "val", "test"]:
+            sel = (idx.fold == f).to_numpy()
+            folds[f] = (arr["images"][sel], idx.label.to_numpy()[sel].astype(np.int64))
+        return {"folds": folds, "classes": rsna.CLASSES, "report": rep, "index": idx, "arrays": arr}
     raise ValueError(dataset)
 
 
