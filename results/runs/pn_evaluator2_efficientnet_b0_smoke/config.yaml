@@ -1,0 +1,35 @@
+name: pn_evaluator2_efficientnet_b0_smoke
+role: evaluator
+dataset: pneumoniamnist
+image_size: 64
+jpeg_quality: 75
+arch: efficientnet_b0
+pretrained: true
+seed: 2
+epochs: 1
+batch_size: 64
+lr: 0.001
+weight_decay: 0.0001
+warmup_epochs: 1
+class_weights: inverse_frequency
+augmentation:
+  max_rotation_deg: 10
+  max_shift_frac: 0.05
+  hflip: false
+smoke_subset:
+  train: 256
+  val: 128
+class_weight_values:
+- 1.0
+- 1.0
+device: mps
+n_train: 256
+n_val: 128
+meta:
+  git_commit: 9454e206c1badd780340a227652eab6dd32b10da-dirty
+  python: 3.11.18
+  torch: 2.15.0
+  torchvision: 0.29.2
+  numpy: 2.4.6
+  platform: macOS-15.5-arm64-arm-64bit
+  machine: arm64

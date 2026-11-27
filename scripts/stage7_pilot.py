@@ -4,8 +4,14 @@ Per-block JPEG-75 with restart markers. Protected blocks arrive error-free. Each
 unprotected block flips with p_u = 0.5 * (1 - sqrt(1 - gamma)). Syntax-only detection, edge-interpolation fill.
 The same bit flips (seeded by dataset, image, gamma, run) are used for every scheme and rho.
 
-Usage: python scripts/stage7_pilot.py --dataset {pneumoniamnist,brisc3,rsna} [--smoke]
-Writes outputs/stage7/sim_<dataset>[_smoke].npz (raw per-run results; analysed by stage7_summary.py)
+Stage 7b options (rules: IMPLEMENTATION_LOG.md, Stage 7b):
+  --expert-near     add the "lesion + nearby" scheme (expert_near)
+  --evaluator RUN   use another evaluator run (default: the Stage 7 DenseNet-121 evaluator)
+  --tag TAG         output file suffix
+Without these options the script reproduces Stage 7 exactly.
+
+Usage: python scripts/stage7_pilot.py --dataset {pneumoniamnist,brisc3,rsna} [--smoke] [--expert-near] [--evaluator RUN --tag TAG]
+Writes outputs/stage7/sim_<dataset>[_<tag>][_smoke].npz (raw per-run results; analysed by stage7_summary.py)
 """
 import argparse
 import time
@@ -13,6 +19,7 @@ import zlib
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
+from scipy import ndimage
 
 from qmit import jpegblocks as jb
 from qmit.conceal import conceal
@@ -55,8 +62,20 @@ def pick_images(ds, y, view):
     return np.sort(np.concatenate([rng.choice(np.flatnonzero(s), n, replace=False) for s, n in zip(strata, counts)]))
 
 
-def schemes_for(ds):
-    return ["none", "random", "spread", "variance", "gradcam"] + (["expert"] if ds in EXPERT_KEY else [])
+def schemes_for(ds, expert_near=False):
+    s = ["none", "random", "spread", "variance", "gradcam"] + (["expert"] if ds in EXPERT_KEY else [])
+    return s + (["expert_near"] if expert_near and ds in EXPERT_KEY else [])
+
+
+def expert_near_weights(w_expert):
+    """Lesion + nearby (Stage 7b): lesion blocks first, in the 'expert' order (share of the block inside the
+    lesion); then every other block by Euclidean distance between block centres to the nearest lesion block,
+    nearest first. Equal values fall to the fixed tie-break order. No lesion: all zero (tie-break order)."""
+    les = w_expert > 0
+    if not les.any():
+        return np.zeros(w_expert.size)
+    dist = ndimage.distance_transform_edt(~les)            # 0 inside the lesion
+    return np.where(les, w_expert, -dist).ravel()
 
 
 def simulate_image(args):
@@ -104,10 +123,15 @@ def main():
     ap.add_argument("--dataset", required=True, choices=list(EVAL))
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--workers", type=int, default=12)
+    ap.add_argument("--expert-near", action="store_true")
+    ap.add_argument("--evaluator", default=None)
+    ap.add_argument("--tag", default="")
     a = ap.parse_args()
     ds, t0 = a.dataset, time.time()
     dev = get_device()
-    model, cfg, data, ep = load_run(EVAL[ds], "best", dev)
+    ev_run = a.evaluator or EVAL[ds]
+    model, cfg, data, ep = load_run(ev_run, "best", dev)
+    assert cfg["dataset"] == ds
     assert cfg["role"] == "evaluator"
     x_test, y_test = data["folds"]["test"]
     imp = np.load(OUTPUTS / "importance" / f"{IMP[ds]}.npz")
@@ -124,13 +148,14 @@ def main():
     runs, gammas = RUNS, GAMMAS
     if a.smoke:
         picks, runs, gammas = picks[[0, -1]], 2, GAMMAS[-1:]
-    schemes = schemes_for(ds)
+    schemes = schemes_for(ds, a.expert_near)
 
     jobs = []
     for i in picks:
         W = {"variance": imp["w_variance"][i].ravel(), "gradcam": imp["w_gradcam"][i].ravel()}
         if ds in EXPERT_KEY:
             W["expert"] = imp[EXPERT_KEY[ds]][i].ravel()
+            W["expert_near"] = expert_near_weights(imp[EXPERT_KEY[ds]][i])
         W["spread"] = spread_weights(W["variance"].size)
         jobs.append((ds, int(i), x_test[i], W, schemes, runs, gammas))
 
@@ -165,8 +190,8 @@ def main():
     out = OUTPUTS / "stage7"
     out.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(
-        out / f"sim_{ds}{'_smoke' if a.smoke else ''}.npz",
-        label=LABEL, dataset=ds, evaluator=EVAL[ds], evaluator_epoch=ep, git_commit=git_commit(),
+        out / f"sim_{ds}{'_' + a.tag if a.tag else ''}{'_smoke' if a.smoke else ''}.npz",
+        label=LABEL, dataset=ds, evaluator=ev_run, evaluator_epoch=ep, git_commit=git_commit(),
         classes=np.array(data["classes"]), picks=picks, y=y_test[picks], view=view[picks],
         has_region=np.array([region is not None and region[i].any() for i in picks]),
         gammas=np.array(gammas), rhos=np.array(RHOS), schemes=np.array(schemes), runs=runs,

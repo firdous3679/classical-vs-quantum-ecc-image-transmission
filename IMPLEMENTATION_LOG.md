@@ -448,6 +448,25 @@ Same 200-image samples, seeds, channel, detection (syntax), fill (interp), γ, �
 - Re-run the Stage 7 simulation with this evaluator (reference = its own label on the error-free JPEG-75 image) and apply the **same go/no-go rule** as Stage 7: Grad-CAM − variance, ρ = 0.2, γ = 0.01, 0.02, 0.04, paired 95% CI above zero for class-balanced agreement and AUC; GO if RSNA passes and at least one other dataset passes.
 - Grad-CAM still comes from the sender only (decision: the evaluator is never used to build an importance map).
 
+### Stage 7b — results (27 Nov 2026). IDEAL CODE, PILOT ONLY
+Reproduce: `bash scripts/run_stage7b.sh` (EfficientNet training about 35 min in total; simulations about 15 min; analysis a few minutes). Outputs: `results/stage7b_pilot/` (summary.md, evaluators.md, expert_7b_densenet.md, expert_7b_effb0.md, 7b_effb0/).
+- Checks: smoke tests for the three EfficientNet configs and for the new scheme. With `--expert-near` the Stage 7 schemes are reproduced exactly (same MSE, probabilities identical).
+- Reference vs libjpeg label mismatches with EfficientNet-B0: 0, 0, 2 of 200.
+
+**Second evaluator (EfficientNet-B0, seed 2), clean test AUC (JPEG-75):**
+- PneumoniaMNIST 0.975 [0.960, 0.988] (DenseNet 0.990); BRISC 1.000 [0.999, 1.000] (0.999); RSNA 0.879 [0.868, 0.890] (0.874), AP 0.822, PA 0.861.
+
+**Go/no-go with EfficientNet-B0 (same rule): GO.** RSNA and BRISC pass; PneumoniaMNIST fails.
+- PneumoniaMNIST: agreement +0.007 [−0.000, +0.015] at γ = 0.01; AUC CI includes zero at γ = 0.01 and 0.02.
+- All Grad-CAM − variance gains are smaller than with DenseNet (about half on RSNA). The EfficientNet evaluator is less hurt by the channel overall (e.g. BRISC 'none' agreement at γ = 0.04, ρ = 0.2: 0.757 vs 0.403).
+
+**Expert schemes (lesion subset, ρ = 0.2):**
+- "Lesion + nearby" beats "lesion only" almost everywhere (BRISC DenseNet agreement +0.037 to +0.077, all CIs above zero; RSNA opacity call rate +0.011 to +0.094).
+- BRISC: Grad-CAM still beats lesion + nearby (DenseNet agreement −0.013 to −0.052, CIs below zero; EfficientNet −0.006 to −0.025).
+- RSNA: lesion + nearby and Grad-CAM are about equal with DenseNet (CIs include zero for the opacity call rate at every γ). With EfficientNet, lesion + nearby gives a higher opacity call rate (+0.015 to +0.078, CIs above zero).
+- PSNR inside the lesion: lesion-only and lesion + nearby give inf (error-free) on most images; Grad-CAM gives inf on BRISC and 28.5–35.4 dB on RSNA (all, γ ≤ 0.04).
+- **Caveat:** on the RSNA opacity subsets, the reference "no opacity" class is tiny (DenseNet: 24 of 100 images; AP: 2; EfficientNet AP: 1). Class-balanced agreement there is unstable (some point estimates lie outside their bootstrap CI). Use the opacity call rate for RSNA lesion results.
+
 ## Open questions
 - PneumoniaMNIST saliency has no ground truth. The hit-rate check waits for VinDr-CXR access.
 - BRISC 3-class: both models meet the "context-reliant" rule (tumour erasure changes < 50% of predictions), almost entirely because pituitary and glioma predictions survive erasure. Decide how this is stated in the paper and whether it changes the use of BRISC in E1–E7.
@@ -455,4 +474,6 @@ Same 200-image samples, seeds, channel, detection (syntax), fill (interp), γ, �
 - JPEG-75 alone lowers specificity (sender 0.838 -> 0.726) and changes 26 sender / 16 evaluator test labels. Decide whether the paper's "clean" reference is JPEG-75, and whether the evaluator should be fine-tuned on JPEG-75 images.
 - RSNA sender is context-reliant by the fixed rule (box erase changes 30% of its predictions); the evaluator is not (62%). Decide whether this matters for the sender's role, since the sender only ranks blocks.
 - Stage 7: Grad-CAM (sender) beats the expert region on agreement. Sender and evaluator are separate models with different seeds and architectures, but trained on the same data, so they may rely on the same context. Decide how to present this (it can look circular to a reviewer).
+- Stage 7b: with EfficientNet-B0, PneumoniaMNIST fails the go/no-go conditions (gains too small at γ ≤ 0.02). The rule still gives GO (RSNA + BRISC). Decide whether PneumoniaMNIST stays in the paper's main results.
+- Stage 7b: on RSNA lesion subsets, class-balanced agreement is unstable because few opacity images have a 'no opacity' reference label. Decide whether the paper uses the opacity call rate there.
 - The handoff document still says BRISC is not downloaded; it is (datasets/brisc2025/brisc2025). Not edited.

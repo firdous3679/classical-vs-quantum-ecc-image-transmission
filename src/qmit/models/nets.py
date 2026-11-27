@@ -7,6 +7,7 @@ last feature map has exactly one cell per 8x8 image block:
 64 px -> 8x8 grid, 128 px -> 16x16 grid. Grad-CAM is read from `layer4`.
 
 Evaluator: standard torchvision DenseNet-121 (unchanged strides).
+Second evaluator (Stage 7b): standard torchvision EfficientNet-B0 (unchanged strides).
 
 Both take 1-channel input. The pretrained RGB first-layer filters are summed
 over the colour channels, which gives the same response to a grey image
@@ -53,11 +54,20 @@ def densenet121(num_classes: int, pretrained: bool = True) -> nn.Module:
     return nn.Sequential(Normalise(), m)
 
 
+def efficientnet_b0(num_classes: int, pretrained: bool = True) -> nn.Module:
+    m = models.efficientnet_b0(weights="IMAGENET1K_V1" if pretrained else None)
+    m.features[0][0] = _grey_conv(m.features[0][0], pretrained=pretrained)
+    m.classifier[1] = nn.Linear(m.classifier[1].in_features, num_classes)
+    return nn.Sequential(Normalise(), m)
+
+
 def build_model(arch: str, num_classes: int, pretrained: bool = True) -> nn.Module:
     if arch == "resnet18_block_aligned":
         return resnet18_block_aligned(num_classes, pretrained)
     if arch == "densenet121":
         return densenet121(num_classes, pretrained)
+    if arch == "efficientnet_b0":
+        return efficientnet_b0(num_classes, pretrained)
     raise ValueError(arch)
 
 
