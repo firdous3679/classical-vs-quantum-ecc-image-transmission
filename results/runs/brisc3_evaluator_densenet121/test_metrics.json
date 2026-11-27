@@ -1,0 +1,133 @@
+{
+  "run": "brisc3_evaluator_densenet121",
+  "checkpoint": "best",
+  "checkpoint_epoch": 28,
+  "meta": {
+    "git_commit": "4e0a9a6bffe4f1d026a78e0aa2f6f920ccd26fd7",
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.4.6",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "jpeg_quality": 75,
+  "results": {
+    "original": {
+      "n_images": 860,
+      "n_boot": 2000,
+      "boot_seed": 12345,
+      "boot_skipped": 0,
+      "metrics": {
+        "accuracy": {
+          "value": 0.986046511627907,
+          "ci95_low": 0.977906976744186,
+          "ci95_high": 0.9930232558139535
+        },
+        "auc_macro": {
+          "value": 0.9987006722119885,
+          "ci95_low": 0.9971190701835217,
+          "ci95_high": 0.99982028584967
+        },
+        "sensitivity_glioma": {
+          "value": 0.9724409448818898,
+          "ci95_low": 0.950565625634923,
+          "ci95_high": 0.9912673248528574
+        },
+        "specificity_glioma": {
+          "value": 0.9966996699669967,
+          "ci95_low": 0.9915966386554622,
+          "ci95_high": 1.0
+        },
+        "sensitivity_meningioma": {
+          "value": 0.9869281045751634,
+          "ci95_low": 0.9731543624161074,
+          "ci95_high": 0.996885217441625
+        },
+        "specificity_meningioma": {
+          "value": 0.9927797833935018,
+          "ci95_low": 0.9839857651245552,
+          "ci95_high": 0.9982486865148862
+        },
+        "sensitivity_pituitary": {
+          "value": 0.9966666666666667,
+          "ci95_low": 0.9893199892082172,
+          "ci95_high": 1.0
+        },
+        "specificity_pituitary": {
+          "value": 0.9892857142857143,
+          "ci95_low": 0.9806678383128296,
+          "ci95_high": 0.9964788732394366
+        },
+        "sensitivity_macro": {
+          "value": 0.9853452387079066,
+          "ci95_low": 0.9767915148131192,
+          "ci95_high": 0.9926974093796603
+        },
+        "specificity_macro": {
+          "value": 0.9929217225487376,
+          "ci95_low": 0.9888311058906436,
+          "ci95_high": 0.9964634388963974
+        }
+      }
+    },
+    "jpeg75": {
+      "n_images": 860,
+      "n_boot": 2000,
+      "boot_seed": 12345,
+      "boot_skipped": 0,
+      "metrics": {
+        "accuracy": {
+          "value": 0.9872093023255814,
+          "ci95_low": 0.9790697674418605,
+          "ci95_high": 0.9941860465116279
+        },
+        "auc_macro": {
+          "value": 0.998848993582332,
+          "ci95_low": 0.9975250650155241,
+          "ci95_high": 0.9998377284496837
+        },
+        "sensitivity_glioma": {
+          "value": 0.9803149606299213,
+          "ci95_low": 0.9606299212598425,
+          "ci95_high": 0.9960474308300395
+        },
+        "specificity_glioma": {
+          "value": 0.9966996699669967,
+          "ci95_low": 0.9915966386554622,
+          "ci95_high": 1.0
+        },
+        "sensitivity_meningioma": {
+          "value": 0.9836601307189542,
+          "ci95_low": 0.9688449182242991,
+          "ci95_high": 0.9966890149279829
+        },
+        "specificity_meningioma": {
+          "value": 0.9963898916967509,
+          "ci95_low": 0.9906362649408689,
+          "ci95_high": 1.0
+        },
+        "sensitivity_pituitary": {
+          "value": 0.9966666666666667,
+          "ci95_low": 0.9893199892082172,
+          "ci95_high": 1.0
+        },
+        "specificity_pituitary": {
+          "value": 0.9875,
+          "ci95_low": 0.9782608695652174,
+          "ci95_high": 0.996363801352912
+        },
+        "sensitivity_macro": {
+          "value": 0.9868805860051807,
+          "ci95_low": 0.9787465708450854,
+          "ci95_high": 0.9941512749156485
+        },
+        "specificity_macro": {
+          "value": 0.9935298538879159,
+          "ci95_low": 0.9894755769573044,
+          "ci95_high": 0.9970883222594112
+        }
+      }
+    }
+  }
+}

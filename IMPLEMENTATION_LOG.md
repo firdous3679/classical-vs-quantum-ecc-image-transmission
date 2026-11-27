@@ -142,7 +142,24 @@ Decision (26 Nov 2026): train the 3-class models anyway, and test context relian
 - tumour erasure changes fewer than half of the test predictions (share < 0.5), **or**
 - tumour erasure changes no more predictions than the control erase (share_tumour <= share_control, comparing point estimates).
 
+### Stage 3d — results (26 Nov 2026)
+- Reproduce: `bash scripts/run_stage3.sh` (training takes about 22 min on the M4 Max with MPS; the checks about 3 min).
+- Best epochs: sender 14, evaluator 28. Recorded commits: sender fb499a2, evaluator 4e0a9a6. Both clean; the evaluator commit only adds check code.
+- Clean test results (JPEG-75 reference, n = 860; `results/classifiers_brisc3.md`):
+  - Sender: accuracy 0.978 [0.967, 0.987], macro AUC 0.997 [0.994, 0.999].
+  - Evaluator: accuracy 0.987 [0.979, 0.994], macro AUC 0.999 [0.998, 1.000].
+  - JPEG-75 alone changes 6 sender and 5 evaluator test labels.
+- Context checks (`results/brisc3_context/context_checks.md`):
+  - Tumour erase changes 0.210 [0.184, 0.240] of sender predictions and 0.267 [0.238, 0.300] of evaluator predictions.
+  - Control erase changes 0.004 (sender) and 0.006 (evaluator). The control region was placed in 817 of 860 images.
+  - **Decision rule result: both models are context-reliant**, because the tumour-erase share is below 0.5. They are not context-reliant on the second criterion, since tumour erase changes about 0.20–0.25 more predictions than the control (paired CI excludes 0).
+  - By class, tumour erase changes these shares of sender / evaluator predictions: pituitary 0.003 / 0.003, glioma 0.091 / 0.031, meningioma 0.513 / 0.722.
+  - Grad-CAM, sender only: median inside-mask ratio 4.96 [4.69, 5.19], above 1 in 95.6% of images.
+  - Accuracy by format: 512x512 images 0.978 (sender) / 0.989 (evaluator); other formats 0.975 / 0.975. No visible gap.
+- Limitation: the control region must lie inside head tissue, which includes neck and face, so some control patches fall outside the brain.
+
 ## Open questions
+- BRISC 3-class: both models meet the "context-reliant" rule (tumour erasure changes < 50% of predictions), almost entirely because pituitary and glioma predictions survive erasure. Decide how this is stated in the paper and whether it changes the use of BRISC in E1–E7.
 - PneumoniaMNIST: test specificity (about 0.83) is much lower than validation performance (val AUC 0.999). The official test set seems to come from a different mix than train/val. The models were selected on val only and the test set was not used for tuning.
 - JPEG-75 alone lowers specificity (sender 0.838 -> 0.726) and changes 26 sender / 16 evaluator test labels. Decide whether the paper's "clean" reference is JPEG-75, and whether the evaluator should be fine-tuned on JPEG-75 images.
 - The handoff document still says BRISC is not downloaded; it is (datasets/brisc2025/brisc2025). Not edited.

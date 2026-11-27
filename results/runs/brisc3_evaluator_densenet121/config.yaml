@@ -1,0 +1,30 @@
+name: brisc3_evaluator_densenet121
+role: evaluator
+dataset: brisc3
+image_size: 128
+crop: head
+jpeg_quality: 75
+arch: densenet121
+pretrained: true
+seed: 1
+epochs: 30
+batch_size: 64
+lr: 0.001
+weight_decay: 0.0001
+warmup_epochs: 1
+class_weights: none
+augmentation:
+  max_rotation_deg: 10
+  max_shift_frac: 0.05
+  hflip: true
+device: mps
+n_train: 3312
+n_val: 585
+meta:
+  git_commit: 4e0a9a6bffe4f1d026a78e0aa2f6f920ccd26fd7
+  python: 3.11.18
+  torch: 2.15.0
+  torchvision: 0.29.2
+  numpy: 2.4.6
+  platform: macOS-15.5-arm64-arm-64bit
+  machine: arm64
