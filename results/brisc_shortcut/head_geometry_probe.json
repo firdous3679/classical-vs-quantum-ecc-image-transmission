@@ -1,6 +1,6 @@
 {
   "meta": {
-    "git_commit": "ac7da75b8b944abd633915bb40d8e62fc0e078ed-dirty",
+    "git_commit": "d34ecdfc30b2c98d19c89982e165d04c4c7fa0f4-dirty",
     "python": "3.11.18",
     "torch": "2.15.0",
     "torchvision": "0.29.2",
@@ -244,6 +244,23 @@
       "format": "other",
       "size": 15,
       "median": 1.0084033613445378
+    }
+  ],
+  "files_216x369_by_fold_and_class": [
+    {
+      "fold": "test",
+      "tumor_label": "no_tumor",
+      "n": 77
+    },
+    {
+      "fold": "train",
+      "tumor_label": "no_tumor",
+      "n": 235
+    },
+    {
+      "fold": "val",
+      "tumor_label": "no_tumor",
+      "n": 42
     }
   ]
 }

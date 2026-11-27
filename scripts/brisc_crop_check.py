@@ -77,6 +77,9 @@ def main():
     df["head_aspect"] = g[:, 2]
     tab = df.groupby(["tumor_label", "plane_label", "format"]).head_aspect.agg(["size", "median"]).reset_index()
     res["head_aspect_by_class_plane_format"] = tab.to_dict("records")
+    sq = (arrs["head"]["orig_w"] == 216) & (arrs["head"]["orig_h"] == 369)
+    res["files_216x369_by_fold_and_class"] = (idx[sq].groupby(["fold", "tumor_label"]).size()
+                                              .rename("n").reset_index().to_dict("records"))
     save_json(res, OUT / "head_geometry_probe.json")
 
     L = ["# Head-geometry probe: pad-only vs crop-to-head\n",
@@ -97,6 +100,10 @@ def main():
     L.append("| Class | Plane | Original format | n | Median aspect |\n|---|---|---|---|---|")
     for r in res["head_aspect_by_class_plane_format"]:
         L.append(f"| {r['tumor_label']} | {r['plane_label']} | {r['format']} | {r['size']} | {r['median']:.3f} |")
+    L.append("\n## Files with original size 216x369, by fold and class\n")
+    L.append("| Fold | Class | n |\n|---|---|---|")
+    for r in res["files_216x369_by_fold_and_class"]:
+        L.append(f"| {r['fold']} | {r['tumor_label']} | {r['n']} |")
     (OUT / "head_geometry_probe.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
