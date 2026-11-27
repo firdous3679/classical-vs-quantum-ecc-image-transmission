@@ -203,7 +203,7 @@ def main():
              "and 0.0 for the other, so class-balanced agreement = 0.5 and AUC = 0.5.")
     rlc = res["flat_floor"]["reference_label_counts"]
     L.append("Reference labels (evaluator on clean JPEG-75 test images): " +
-             "; ".join(f"{sub}: no_opacity {d['no_opacity']}, opacity {d['opacity']}" for sub, d in rc.items()) + ".\n")
+             "; ".join(f"{sub}: no_opacity {d['no_opacity']}, opacity {d['opacity']}" for sub, d in rlc.items()) + ".\n")
     L += ["## 4a. Capture, top-k blocks (share of an image's box blocks selected; opacity images)\n",
           "| Budget | Source | All | AP | PA |\n|---|---|---|---|---|"]
     for key, d in res["capture_topk"].items():
