@@ -383,6 +383,35 @@ Commands: `scripts/run_stage6.sh` (each step is one command). Tables: results/rs
 - Top 10% of blocks: Grad-CAM 0.336, variance 0.028, random 0.102, expert boxes 0.709.
 - Qubit budget ρ = 0.1: Grad-CAM 0.330, variance 0.012, random 0.100, expert boxes 0.695. Variance protects fewer blocks (15.4 vs about 26), because the high-variance blocks cost more bits.
 
+### Stage 7 — ideal-code pilot on three datasets: rules fixed BEFORE running (27 Nov 2026)
+Label on every output: **"IDEAL CODE, PILOT ONLY"**.
+
+**Pipeline** (decision 13): per-block JPEG-75 with restart markers; protected blocks arrive error-free; unprotected payload bits flip with p_u = 0.5(1 − sqrt(1 − γ)); syntax-only detection; edge-interpolation fill. The same bit flips (seeded by dataset, image, γ, run) are used for every scheme and ρ.
+
+**Images.** 200 test images per dataset, seed 0, sampled without replacement and balanced on the ground-truth label:
+- PneumoniaMNIST (64 px): 100 normal, 100 pneumonia.
+- BRISC 3-class (128 px): 67 glioma, 67 meningioma, 66 pituitary.
+- RSNA (128 px): 50 in each of AP/no opacity, AP/opacity, PA/no opacity, PA/opacity.
+
+**Grid.** γ = 0.01, 0.02, 0.04, 0.08; ρ = 0.1, 0.2, 0.3; 10 channel runs.
+**Schemes.** none, random, spread, variance, Grad-CAM, expert region (BRISC mask; RSNA boxes). On RSNA no-opacity images the expert map is empty, so the expert scheme there picks blocks by the fixed tie-break order (like a fixed random pick).
+**Evaluators.** pn_evaluator_densenet121_jpeg75, brisc3_evaluator_densenet121, rsna_evaluator_densenet121_128.
+
+**Metrics** (all with 95% bootstrap CIs: 2000 resamples of images, seed 12345; the same resamples for every scheme, so differences are paired):
+- Reference label = evaluator label on the error-free JPEG-75 image (our own decode).
+- Per-image agreement = share of the 10 runs whose label equals the reference.
+- Per-class agreement = mean per-image agreement over images of that reference class. Class-balanced agreement = mean of the per-class agreements.
+- AUC on received images = AUC of the evaluator's probability against the **ground-truth** label, computed per run and averaged over the 10 runs. BRISC: macro one-vs-rest AUC. The clean JPEG-75 AUC on the same images is reported as the ceiling.
+- Flat-image floor: evaluator on flat grey images, levels 0, 32, 64, 96, 128, 160, 192, 224, 255. For each level: predicted class, per-class agreement (1 for that class, 0 for others), class-balanced agreement = 1/K, AUC = 0.5.
+- Concealed-block share = concealed blocks / all blocks, mean over runs, then mean over images.
+- PSNR against the error-free JPEG-75 image, inside the expert region (BRISC: all images; RSNA: opacity images) and on the whole image. Median over images of the per-image PSNR (MSE averaged over runs).
+- RSNA: every result for all, AP only and PA only.
+
+**Go/no-go rule** (from Firdous, fixed now):
+- A dataset passes if, at ρ = 0.2 and for **each** of γ = 0.01, 0.02 and 0.04, Grad-CAM minus variance has a paired 95% CI entirely above zero for **both** class-balanced agreement and AUC (6 conditions).
+- RSNA is judged on all images (AP/PA shown but not used by the rule).
+- **GO** if RSNA passes and at least one of PneumoniaMNIST and BRISC passes. Otherwise **NO-GO**: stop and report.
+
 ## Open questions
 - PneumoniaMNIST saliency has no ground truth. The hit-rate check waits for VinDr-CXR access.
 - BRISC 3-class: both models meet the "context-reliant" rule (tumour erasure changes < 50% of predictions), almost entirely because pituitary and glioma predictions survive erasure. Decide how this is stated in the paper and whether it changes the use of BRISC in E1–E7.
