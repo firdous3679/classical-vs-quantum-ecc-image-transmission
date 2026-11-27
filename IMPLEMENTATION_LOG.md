@@ -286,8 +286,15 @@ Decision (26 Nov 2026): train the 3-class models anyway, and test context relian
   - Edge interpolation (run C) recovers most of it.
   - Likely reason (not tested): most corrupted blocks carry only a few flipped detail bits and look nearly right, so replacing them with a flat patch removes more than it repairs.
 
+## Decisions recorded on 26 Nov 2026, after the Stage 5 pilot and before any re-run
+11. Headline metrics: **class-balanced diagnosis agreement** and **AUC on received images**, both with 95% CIs.
+    - Class-balanced agreement = the mean over reference classes of the per-class agreement. The reference class is the evaluator's label on the error-free JPEG-75 image.
+    - Always reported next to them: per-class agreement, and the **destroyed-image floor**. The floor is the agreement and AUC a featureless image would score. It is computed from the evaluator's predictions on flat grey images, at a set of grey levels to be fixed in the experiment script before it runs.
+12. No "non-diagnostic" threshold. Instead, report the share of concealed blocks per image.
+13. Main pipeline: syntax-only detection (a block is lost only if it fails to decode), edge-interpolation fill, no checksum. Runs A (syntax, mean fill) and B (checksum, mean fill) of the Stage 5 pilot stay in this log as a documented ablation.
+14. BRISC agreement uses all three tumour classes. Meningioma is still reported separately as the main classification test, with glioma and pituitary labelled context-reliant (decision 10).
+
 ## Open questions
-- **The diagnosis-agreement metric must be fixed before any main experiment** (evaluator default-class fallback). Options are given in the chat of 26 Nov 2026.
 - PneumoniaMNIST saliency has no ground truth. The hit-rate check waits for VinDr-CXR access.
 - BRISC 3-class: both models meet the "context-reliant" rule (tumour erasure changes < 50% of predictions), almost entirely because pituitary and glioma predictions survive erasure. Decide how this is stated in the paper and whether it changes the use of BRISC in E1–E7.
 - PneumoniaMNIST: test specificity (about 0.83) is much lower than validation performance (val AUC 0.999). The official test set seems to come from a different mix than train/val. The models were selected on val only and the test set was not used for tuning.
