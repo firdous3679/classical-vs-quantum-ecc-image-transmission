@@ -129,6 +129,26 @@ def test_brisc_arrays(bidx):
     assert (a["masks"][a["has_mask"]].reshape(a["has_mask"].sum(), -1).sum(1) > 0).all()
 
 
+@pytest.mark.parametrize("crop", ["head", "none"])
+def test_brisc_crop_keeps_every_tumour_pixel(bidx, crop):
+    idx, _ = bidx
+    a = brisc.load_arrays(idx, 128, crop=crop)
+    assert (a["mask_px_lost"] == 0).all()
+    assert (a["box_side"] > 0).all()
+
+
+def test_head_box_on_synthetic_head():
+    from qmit.data.transforms import crop_square, head_box
+    img = np.zeros((300, 200), np.uint8)
+    yy, xx = np.mgrid[:300, :200]
+    img[((yy - 150) / 120) ** 2 + ((xx - 100) / 70) ** 2 <= 1] = 120   # ellipse "head"
+    cy, cx, side = head_box(img)
+    assert abs(cy - 150) <= 2 and abs(cx - 100) <= 2
+    assert 240 <= side <= 270          # head height 240 plus a small margin
+    c = crop_square(img, cy, cx, side)
+    assert c.shape == (side, side) and c.sum() == img.sum()   # nothing of the head is cut
+
+
 # ------------------------------------------------------------ transforms
 
 def test_pad_keeps_aspect_and_centres():

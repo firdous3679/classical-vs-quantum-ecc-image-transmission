@@ -12,7 +12,7 @@ from PIL import Image
 from . import brisc, pneumonia
 
 
-def load_split_arrays(dataset: str, size: int) -> dict:
+def load_split_arrays(dataset: str, size: int, crop: str | None = None) -> dict:
     """Return {fold: (images uint8 (N,H,W), labels int64 (N,))} plus class names."""
     if dataset == "pneumoniamnist":
         d = pneumonia.load_pneumonia(size)
@@ -20,7 +20,7 @@ def load_split_arrays(dataset: str, size: int) -> dict:
         return {"folds": folds, "classes": pneumonia.CLASSES, "report": d.report}
     if dataset == "brisc":
         idx, rep = brisc.build_classification_index()
-        arr = brisc.load_arrays(idx, size)
+        arr = brisc.load_arrays(idx, size, crop or brisc.DEFAULT_CROP)
         folds = {}
         for f in ["train", "val", "test"]:
             sel = (idx.fold == f).to_numpy()

@@ -53,7 +53,7 @@ def main(argv=None):
     set_seed(cfg["seed"])
     dev = get_device(a.device)
 
-    data = load_split_arrays(cfg["dataset"], cfg["image_size"])
+    data = load_split_arrays(cfg["dataset"], cfg["image_size"], cfg.get("crop"))
     classes = data["classes"]
     xtr, ytr = data["folds"]["train"]
     xva, yva = data["folds"]["val"]

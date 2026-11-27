@@ -1,0 +1,249 @@
+{
+  "meta": {
+    "git_commit": "ac7da75b8b944abd633915bb40d8e62fc0e078ed-dirty",
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.4.6",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "features": [
+    "head_height",
+    "head_width",
+    "head_aspect",
+    "head_area_frac"
+  ],
+  "seed": 0,
+  "model": "DecisionTreeClassifier, depth chosen on val (1..6), class_weight=balanced",
+  "chance_balanced_accuracy": 0.5,
+  "none": {
+    "depth": 5,
+    "no_tumour_recall": 0.7285714285714285,
+    "tumour_recall": 0.9081395348837209,
+    "balanced_accuracy": 0.8183554817275747,
+    "test_median_features_by_class": {
+      "glioma": {
+        "head_height": 0.859375,
+        "head_width": 0.71875,
+        "head_aspect": 0.8585714285714285,
+        "head_area_frac": 0.496612548828125
+      },
+      "meningioma": {
+        "head_height": 0.8984375,
+        "head_width": 0.7578125,
+        "head_aspect": 0.8858277047043488,
+        "head_area_frac": 0.538055419921875
+      },
+      "no_tumor": {
+        "head_height": 0.86328125,
+        "head_width": 0.5390625,
+        "head_aspect": 0.6634304207119741,
+        "head_area_frac": 0.392486572265625
+      },
+      "pituitary": {
+        "head_height": 0.9453125,
+        "head_width": 0.84375,
+        "head_aspect": 0.9123106796116505,
+        "head_area_frac": 0.655487060546875
+      }
+    },
+    "tumour_pixels_lost_by_crop": 0
+  },
+  "head": {
+    "depth": 4,
+    "no_tumour_recall": 0.6928571428571428,
+    "tumour_recall": 0.9255813953488372,
+    "balanced_accuracy": 0.80921926910299,
+    "test_median_features_by_class": {
+      "glioma": {
+        "head_height": 0.921875,
+        "head_width": 0.7890625,
+        "head_aspect": 0.8565375302663438,
+        "head_area_frac": 0.566009521484375
+      },
+      "meningioma": {
+        "head_height": 0.921875,
+        "head_width": 0.8125,
+        "head_aspect": 0.8813559322033898,
+        "head_area_frac": 0.57513427734375
+      },
+      "no_tumor": {
+        "head_height": 0.921875,
+        "head_width": 0.609375,
+        "head_aspect": 0.6610169491525424,
+        "head_area_frac": 0.44488525390625
+      },
+      "pituitary": {
+        "head_height": 0.921875,
+        "head_width": 0.84375,
+        "head_aspect": 0.9117937853107345,
+        "head_area_frac": 0.611602783203125
+      }
+    },
+    "tumour_pixels_lost_by_crop": 0
+  },
+  "head_aspect_by_class_plane_format": [
+    {
+      "tumor_label": "glioma",
+      "plane_label": "axial",
+      "format": "512x512",
+      "size": 479,
+      "median": 0.864406779661017
+    },
+    {
+      "tumor_label": "glioma",
+      "plane_label": "coronal",
+      "format": "512x512",
+      "size": 511,
+      "median": 0.7796610169491526
+    },
+    {
+      "tumor_label": "glioma",
+      "plane_label": "sagittal",
+      "format": "512x512",
+      "size": 411,
+      "median": 0.8983050847457628
+    },
+    {
+      "tumor_label": "meningioma",
+      "plane_label": "axial",
+      "format": "512x512",
+      "size": 403,
+      "median": 0.905982905982906
+    },
+    {
+      "tumor_label": "meningioma",
+      "plane_label": "axial",
+      "format": "other",
+      "size": 151,
+      "median": 0.8347107438016529
+    },
+    {
+      "tumor_label": "meningioma",
+      "plane_label": "coronal",
+      "format": "512x512",
+      "size": 452,
+      "median": 0.7796610169491526
+    },
+    {
+      "tumor_label": "meningioma",
+      "plane_label": "coronal",
+      "format": "other",
+      "size": 53,
+      "median": 0.8983050847457628
+    },
+    {
+      "tumor_label": "meningioma",
+      "plane_label": "sagittal",
+      "format": "512x512",
+      "size": 521,
+      "median": 0.9067796610169492
+    },
+    {
+      "tumor_label": "meningioma",
+      "plane_label": "sagittal",
+      "format": "other",
+      "size": 36,
+      "median": 1.0085470085470085
+    },
+    {
+      "tumor_label": "no_tumor",
+      "plane_label": "axial",
+      "format": "216x369",
+      "size": 97,
+      "median": 0.6271186440677966
+    },
+    {
+      "tumor_label": "no_tumor",
+      "plane_label": "axial",
+      "format": "512x512",
+      "size": 307,
+      "median": 0.8861788617886179
+    },
+    {
+      "tumor_label": "no_tumor",
+      "plane_label": "coronal",
+      "format": "216x369",
+      "size": 257,
+      "median": 0.5462184873949579
+    },
+    {
+      "tumor_label": "no_tumor",
+      "plane_label": "coronal",
+      "format": "512x512",
+      "size": 31,
+      "median": 0.847457627118644
+    },
+    {
+      "tumor_label": "no_tumor",
+      "plane_label": "coronal",
+      "format": "other",
+      "size": 70,
+      "median": 0.5983193277310924
+    },
+    {
+      "tumor_label": "no_tumor",
+      "plane_label": "sagittal",
+      "format": "369x369",
+      "size": 363,
+      "median": 1.0530973451327434
+    },
+    {
+      "tumor_label": "no_tumor",
+      "plane_label": "sagittal",
+      "format": "512x512",
+      "size": 39,
+      "median": 0.957983193277311
+    },
+    {
+      "tumor_label": "no_tumor",
+      "plane_label": "sagittal",
+      "format": "other",
+      "size": 34,
+      "median": 0.9915966386554622
+    },
+    {
+      "tumor_label": "pituitary",
+      "plane_label": "axial",
+      "format": "512x512",
+      "size": 540,
+      "median": 0.8983050847457628
+    },
+    {
+      "tumor_label": "pituitary",
+      "plane_label": "axial",
+      "format": "other",
+      "size": 8,
+      "median": 0.978813559322034
+    },
+    {
+      "tumor_label": "pituitary",
+      "plane_label": "coronal",
+      "format": "512x512",
+      "size": 572,
+      "median": 0.8403361344537815
+    },
+    {
+      "tumor_label": "pituitary",
+      "plane_label": "coronal",
+      "format": "other",
+      "size": 20,
+      "median": 0.9322033898305084
+    },
+    {
+      "tumor_label": "pituitary",
+      "plane_label": "sagittal",
+      "format": "512x512",
+      "size": 585,
+      "median": 1.0084033613445378
+    },
+    {
+      "tumor_label": "pituitary",
+      "plane_label": "sagittal",
+      "format": "other",
+      "size": 15,
+      "median": 1.0084033613445378
+    }
+  ]
+}

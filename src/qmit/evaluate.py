@@ -24,7 +24,7 @@ def load_run(run: str, ckpt: str = "best", device=None):
     dev = device or get_device()
     ck = torch.load(OUTPUTS / "runs" / run / f"{ckpt}.pt", map_location="cpu")
     cfg = ck["config"]
-    data = load_split_arrays(cfg["dataset"], cfg["image_size"])
+    data = load_split_arrays(cfg["dataset"], cfg["image_size"], cfg.get("crop"))
     model = build_model(cfg["arch"], len(data["classes"]), pretrained=False)
     model.load_state_dict(ck["state_dict"])
     return model.to(dev).eval(), cfg, data, ck["epoch"]

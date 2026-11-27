@@ -47,7 +47,7 @@ def group_acc(y, pred, is512):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     idx, _ = brisc.build_classification_index()
-    arr = brisc.load_arrays(idx, SIZE)
+    arr = brisc.load_arrays(idx, SIZE, crop="none")  # Stage 3a: the original pad-only pipeline
     y = idx.label.to_numpy()
     fold = idx.fold.to_numpy()
     is512 = (arr["orig_w"] == 512) & (arr["orig_h"] == 512)

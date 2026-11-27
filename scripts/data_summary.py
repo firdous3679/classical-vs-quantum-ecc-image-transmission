@@ -20,7 +20,7 @@ def main():
     pn = pneumonia.load_pneumonia(a.pn_size)
     idx, brep = brisc.build_classification_index()
     _, srep = brisc.build_segmentation_index()
-    arr = brisc.load_arrays(idx, a.brisc_size)
+    arr = brisc.load_arrays(idx, a.brisc_size, crop="none")  # Stage 1 record: pad-only pipeline
 
     # BRISC image properties by class (all folds)
     df = idx[["fold", "tumor_label"]].copy()

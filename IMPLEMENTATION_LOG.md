@@ -78,7 +78,19 @@ All numbers below come from scripts; their outputs are saved under `results/`.
   - What does stand out: padded no-tumour heads are narrow and fill only the middle of the frame, and many are low axial slices showing the eyes.
 - Verdict: the shortcut is real. Full BRISC training is on hold until a fix is approved.
 
+### Stage 3b — crop-to-head fix and its check (26 Nov 2026)
+- Code:
+  - `transforms.head_box` / `crop_square`. The threshold is max(15, 15% of the 99th percentile) on a lightly blurred image. The box covers every bright region at least 5% as large as the largest one, plus a 4% margin.
+  - `brisc.load_pair` applies the same box to the image and the mask.
+  - `crop="head"` is now the default. `crop="none"` keeps the Stage 1 pipeline, so the Stage 1 and 3a outputs still reproduce exactly.
+- Tests: 21 pass. No tumour pixel is cut by the crop in any of the 5,955 images.
+- Check: `python scripts/brisc_crop_check.py`. Outputs are in `results/brisc_shortcut/head_geometry_probe.{md,json}` and `cropped_examples.png`.
+  - The head-geometry probe (head height, width, aspect and area in the final 128 px image) separates no tumour from tumour with balanced accuracy 0.818 pad-only and 0.809 after the crop. Chance is 0.5.
+  - The remaining cue is head aspect. The 216x369 no-tumour files have narrow heads (median width/height: axial 0.627, coronal 0.546). No-tumour files that are 512x512 do not (axial 0.886, coronal 0.847). Same class and plane, so the narrowness looks like a horizontal squash in the source files, not anatomy.
+- Verdict: the crop removes the frame and padding cue but not the shape cue. BRISC training is on hold pending a decision.
+
 ## Open questions
+- BRISC: how to neutralise the squashed 216x369 no-tumour files (354 files across folds; most of the no-tumour test set). Options are given in the chat of 26 Nov 2026.
 - PneumoniaMNIST: test specificity (about 0.83) is much lower than validation performance (val AUC 0.999). The official test set seems to come from a different mix than train/val. The models were selected on val only and the test set was not used for tuning.
 - JPEG-75 alone lowers specificity (sender 0.838 -> 0.726) and changes 26 sender / 16 evaluator test labels. Decide whether the paper's "clean" reference is JPEG-75, and whether the evaluator should be fine-tuned on JPEG-75 images.
 - The handoff document still says BRISC is not downloaded; it is (datasets/brisc2025/brisc2025). Not edited.

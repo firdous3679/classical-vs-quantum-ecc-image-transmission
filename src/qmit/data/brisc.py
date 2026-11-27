@@ -10,8 +10,10 @@ Cleaning (classification):
   2. Keep one copy of each remaining train-only duplicate group.
   3. Split 15% of the cleaned train set into validation, stratified by class.
 
-Preprocessing: greyscale -> pad to square (black, centred) -> resize (bilinear).
-Masks: threshold 128 -> pad -> resize (nearest). Masks are taken from the
+Preprocessing (default crop="head"): greyscale -> square crop around the head
+(background removed by threshold; see transforms.head_box) -> resize (bilinear).
+crop="none" gives the Stage 1 behaviour: pad the whole image to a square.
+Masks: threshold 128 -> same crop as the image -> resize (nearest). Masks are taken from the
 segmentation task and matched to classification images by sha256 (same file
 name and split preferred).
 """
@@ -27,7 +29,8 @@ from PIL import Image
 from sklearn.model_selection import train_test_split
 
 from ..utils import DATASETS, OUTPUTS
-from .transforms import binarise_mask, pad_to_square, resize_image, resize_mask, to_grey
+from .transforms import (binarise_mask, crop_square, head_box, pad_to_square, resize_image,
+                         resize_mask, to_grey)
 
 BRISC_ROOT = DATASETS / "brisc2025" / "brisc2025"
 CLASSES = ["glioma", "meningioma", "no_tumor", "pituitary"]
@@ -130,51 +133,72 @@ def build_segmentation_index(root: Path = BRISC_ROOT) -> tuple[pd.DataFrame, dic
 
 # ---------------------------------------------------------------- pixel loading
 
-def load_image(path: str, size: int, root: Path = BRISC_ROOT) -> tuple[np.ndarray, dict]:
+CROP_MODES = ("head", "none")
+DEFAULT_CROP = "head"   # approved 26 Nov 2026: crop to the head to remove the padding/field-of-view shortcut
+
+
+def _read_grey(path: str, root: Path) -> tuple[np.ndarray, dict]:
     with Image.open(root / path) as im:
         mode, (w, h) = im.mode, im.size
         a, colour = to_grey(im)
-    info = {"orig_w": w, "orig_h": h, "mode": mode, "has_colour": colour}
-    return resize_image(pad_to_square(a), size), info
+    return a, {"orig_w": w, "orig_h": h, "mode": mode, "has_colour": colour}
 
 
-def load_mask(path: str, size: int, root: Path = BRISC_ROOT) -> np.ndarray:
+def _read_mask(path: str, root: Path) -> np.ndarray:
     with Image.open(root / path) as im:
-        a = np.asarray(im.convert("L"), dtype=np.uint8)
-    return resize_mask(pad_to_square(binarise_mask(a)), size)
+        return binarise_mask(np.asarray(im.convert("L"), dtype=np.uint8))
 
 
-def _cache_key(idx: pd.DataFrame, size: int) -> str:
+def load_pair(img_path: str, mask_path: str, size: int, crop: str = DEFAULT_CROP,
+              root: Path = BRISC_ROOT) -> tuple[np.ndarray, np.ndarray, dict]:
+    """Image and mask at `size`, prepared with the same geometry.
+
+    crop="head": square box around the head (see transforms.head_box), then resize.
+    crop="none": pad the whole image to a square (black, centred), then resize.
+    The mask is binarised at 128 first and resized with nearest neighbour.
+    """
+    assert crop in CROP_MODES, crop
+    a, info = _read_grey(img_path, root)
+    m = _read_mask(mask_path, root) if mask_path else np.zeros_like(a)
+    if m.shape != a.shape:
+        raise ValueError(f"mask/image size mismatch: {img_path}")
+    if crop == "head":
+        cy, cx, side = head_box(a)
+        a2, m2 = crop_square(a, cy, cx, side), crop_square(m, cy, cx, side)
+        info.update(box_cy=cy, box_cx=cx, box_side=side)
+    else:
+        a2, m2 = pad_to_square(a), pad_to_square(m)
+        info.update(box_cy=a.shape[0] // 2, box_cx=a.shape[1] // 2, box_side=max(a.shape))
+    info["mask_px_lost"] = int(m.sum() - m2.sum())   # tumour pixels outside the crop
+    return resize_image(a2, size), resize_mask(m2, size), info
+
+
+def _cache_key(idx: pd.DataFrame, size: int, crop: str) -> str:
     h = hashlib.sha256()
-    h.update(str(size).encode())
+    h.update(f"{size}|{crop}|v2".encode())
     h.update("|".join(idx.path + ":" + idx.mask_path).encode())
     return h.hexdigest()[:12]
 
 
-def load_arrays(idx: pd.DataFrame, size: int = DEFAULT_SIZE, root: Path = BRISC_ROOT,
-                cache: bool = True, workers: int = 8) -> dict:
+def load_arrays(idx: pd.DataFrame, size: int = DEFAULT_SIZE, crop: str = DEFAULT_CROP,
+                root: Path = BRISC_ROOT, cache: bool = True, workers: int = 8) -> dict:
     """Decode every image (and mask) in `idx` at `size`. Cached under outputs/cache/."""
-    key = _cache_key(idx, size)
-    cpath = OUTPUTS / "cache" / f"brisc_{size}_{key}.npz"
+    key = _cache_key(idx, size, crop)
+    cpath = OUTPUTS / "cache" / f"brisc_{size}_{crop}_{key}.npz"
     if cache and cpath.exists():
         z = np.load(cpath)
         return {k: z[k] for k in z.files}
 
-    def one(r):
-        img, info = load_image(r.path, size, root)
-        msk = load_mask(r.mask_path, size, root) if r.mask_path else np.zeros((size, size), np.uint8)
-        return img, msk, info
-
     with ThreadPoolExecutor(workers) as ex:
-        res = list(ex.map(one, idx.itertuples()))
+        res = list(ex.map(lambda r: load_pair(r.path, r.mask_path, size, crop, root), idx.itertuples()))
+    info = pd.DataFrame([r[2] for r in res])
     out = {
         "images": np.stack([r[0] for r in res]),
         "masks": np.stack([r[1] for r in res]),
         "has_mask": np.array([bool(p) for p in idx.mask_path]),
-        "orig_w": np.array([r[2]["orig_w"] for r in res]),
-        "orig_h": np.array([r[2]["orig_h"] for r in res]),
-        "saved_rgb": np.array([r[2]["mode"] != "L" for r in res]),
-        "has_colour": np.array([r[2]["has_colour"] for r in res]),
+        "saved_rgb": (info["mode"] != "L").to_numpy(),
+        **{k: info[k].to_numpy() for k in ["orig_w", "orig_h", "has_colour", "box_cy", "box_cx",
+                                           "box_side", "mask_px_lost"]},
     }
     if cache:
         cpath.parent.mkdir(parents=True, exist_ok=True)
