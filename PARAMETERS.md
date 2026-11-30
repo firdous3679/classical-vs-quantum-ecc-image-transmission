@@ -29,6 +29,7 @@ Status tags: **[fixed]** in use and logged; **[planned]** set by the brief, not 
 | Bootstrap confidence intervals (2000 resamples) | 12345 |
 | Codeword pools | default_rng([2026, round(1000·gamma), round(1000·lambda)]), errors drawn in chunks of 100,000 |
 | Decoder sensitivity check | default_rng([2027, round(1000·gamma), 0]) |
+| Phase 2 channel summary | default_rng([2028, round(1000·gamma), image, run, full]); corruption check default_rng(11) |
 | Channel runs on images | [Phase 4] |
 | Pilot image sample | [Phase 4] |
 
@@ -65,12 +66,15 @@ Grad-CAM: predicted class, layer4, bilinear upsampling to 64x64, divided by its 
 |---|---|
 | Encoder | Pillow baseline JPEG, greyscale, quality 75, standard luminance quantisation and Huffman tables |
 | Block isolation | restart marker after every 8x8 block (`restart_marker_blocks=1`), so DC prediction restarts in every block |
-| Decoder | own parser and Huffman decoder (`qmit.jpegblocks`); matches libjpeg within 1 grey level |
+| Decoder | own parser and Huffman decoder (`qmit.jpegblocks`); IDCT = libjpeg-turbo integer islow as in this Pillow (arm64), D25; error-free decode equals Pillow's pixels exactly (624 / 624 test images) |
 | B_i | Huffman-coded bits of block i (DC + AC + end-of-block); excludes byte padding, byte stuffing and the 16-bit restart marker |
 | Blocks per image | 64 (8x8 grid) |
 | Detection of a lost block | syntax only: a block is lost if it fails to decode |
 | Concealment | edge interpolation (main, D4); neighbour mean (option) |
-| Side channel (error-free, counted as overhead) | selection mask (64 bits per image) and block lengths B_i [bits per B_i: Phase 2] |
+| Side channel (error-free, counted as overhead) | selection mask 64 bits + block lengths 64 × 11 bits = 768 bits per image (mean 14.2% of payload); JPEG header not sent (D26) |
+| B_i on PneumoniaMNIST test (64 blocks/image) | median 87, mean 86.8, range 16–195 bits; Σ B_i per image mean 5,557 |
+| Protected block transport | m_i = ceil(B_i/12) codewords drawn uniformly with replacement from the Phase 1 pool; bit j of codeword g → block bit 12g + j; padding flips dropped (D27) |
+| Unprotected block transport | each bit flips independently with p_u |
 
 ## Quantum code [fixed, Phase 1]
 

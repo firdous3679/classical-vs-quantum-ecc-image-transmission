@@ -580,7 +580,19 @@ Observations:
 - Shuffle capture at ρ = 0.1 (every γ): BRISC 0.102 [0.094, 0.110], RSNA 0.100 [0.096, 0.104]. All 144 earlier Table 7 entries unchanged; 36 shuffle entries added.
 - Recorded for Phase 4 (D23): every source under both rules in the pilot; the paper's main rule is chosen from the pilot, and Section 6.3 is not edited until then.
 
+### Phase 2 — image pipeline (30 Nov 2026)
+Reproduce: `bash scripts/run_phase2.sh` (about 1 min). Outputs: `results/codec/summary.md`, `figures/phase2_concealment.png`. Code: `src/qmit/jpegblocks.py` (codec, kept from Stage 5 per D3), `src/qmit/transmit.py` (new), `src/qmit/conceal.py` (unchanged). Tests: `tests/test_jpegblocks.py`, `tests/test_transmit.py`.
+- **Decoder made exact (D25).** The brief's test (no noise → decoded image equals the reference JPEG decode) failed by up to 1 grey level with the old floating-point IDCT. Pillow here is libjpeg-turbo (`features.check_feature("libjpeg_turbo")`). Implemented its integer islow IDCT; then matched its behaviour on corrupted blocks by rebuilding valid JPEG files from flipped bits and decoding them with Pillow. The portable C version wrapped outputs modulo 1024 and differed on 17 of 2,321 synthetic corrupted blocks; testing variants showed the arm64 build keeps intermediate values in 16 bits (wrapping) and clamps the output. Final: 624 / 624 clean test images identical; corrupted PneumoniaMNIST blocks at p = 0.005 / 0.02 / 0.05: 0, 0 and 1 of 37,238 / 31,939 / 27,292 accepted blocks differ (portable C: 22, 74, 148).
+- No current result changes: Table 7 and the importance maps never used our decoder's pixels (only B_i, or Pillow's decode); the superseded pilots did.
+- **Block sizes (PneumoniaMNIST test):** B_i median 87 bits (16–195); m_i median 8 codewords; c_i median 1,058 qubits; protecting a whole image costs on average 65,341 extra qubits; c_i / B_i = 11.84 on average.
+- **Side channel (D26):** 64-bit mask + 64 × 11-bit lengths = 768 bits per image, 14.2% of the payload on average.
+- **Channel effect on blocks** (5 runs × 624 images × 64 blocks per γ):
+  - No protection: 35% (γ = 0.02) to 91% (γ = 0.12) of blocks are corrupted. Only 19–28% of corrupted blocks fail to decode (lost, concealed); the rest are **silent**: they decode with wrong pixels (28% to 65% of all blocks).
+  - Full protection: corrupted share 0 (γ = 0.02) to 1.2e−2 (γ = 0.12), matching what P_L predicts (1.19e−2 at γ = 0.12).
+- Figure: two test images at γ = 0.04 and 0.12 without protection; silent blocks show as stripes and dark patches that concealment cannot touch.
+
 ## Open questions
+- Phase 2: with syntax-only detection, 72–81% of corrupted unprotected blocks are silent (decode with wrong pixels). The checksum ablation (Stage 5 run B) would catch them but showed worse agreement with flat fill. Decide whether Phase 4 also runs a checksum + interpolation variant as an ablation.
 - Resolved 30 Nov 2026: Table 7 recomputed with the new cost and the gain-per-qubit rule; the paper's Section 6.3 numbers change (see the Table 7 results entry). The paper text has not been edited.
 - PneumoniaMNIST saliency has no ground truth. The hit-rate check waits for VinDr-CXR access.
 - BRISC 3-class: both models meet the "context-reliant" rule (tumour erasure changes < 50% of predictions), almost entirely because pituitary and glioma predictions survive erasure. Decide how this is stated in the paper and whether it changes the use of BRISC in E1–E7.

@@ -1,0 +1,177 @@
+{
+  "meta": {
+    "git_commit": "01f686f80a95364ea5b6d63a0bce5790e80aae10-dirty",
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.4.6",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "dataset": "pneumoniamnist test, 64x64",
+  "n_images": 624,
+  "block_bits": {
+    "B_i": {
+      "min": 16.0,
+      "p5": 45.0,
+      "median": 87.0,
+      "mean": 86.83463541666667,
+      "p95": 130.0,
+      "max": 195.0
+    },
+    "sum_B_per_image": {
+      "min": 3405.0,
+      "p5": 4137.3,
+      "median": 5525.0,
+      "mean": 5557.416666666667,
+      "p95": 6959.4,
+      "max": 7640.0
+    },
+    "codewords_m_i": {
+      "min": 2.0,
+      "p5": 4.0,
+      "median": 8.0,
+      "mean": 7.692958733974359,
+      "p95": 11.0,
+      "max": 17.0
+    },
+    "cost_c_i": {
+      "min": 264.0,
+      "p5": 533.0,
+      "median": 1058.0,
+      "mean": 1020.951422275641,
+      "p95": 1462.0,
+      "max": 2253.0
+    },
+    "full_protection_cost_per_image": {
+      "min": 41667.0,
+      "p5": 49698.0,
+      "median": 65017.0,
+      "mean": 65340.89102564102,
+      "p95": 80699.40000000001,
+      "max": 87832.0
+    },
+    "c_i_over_B_i_mean": 11.84264213256105
+  },
+  "side_channel": {
+    "mask_bits": 64,
+    "length_field_bits": 11,
+    "length_bits": 704,
+    "total": 768,
+    "max_block_bits_bound": 1684,
+    "share_of_payload_mean": 0.14181033302062787
+  },
+  "exact_clean": {
+    "images_equal": 624,
+    "images": 624
+  },
+  "exact_corrupted": {
+    "0.005": {
+      "accepted_blocks": 37238,
+      "differ_islow_default": 0,
+      "differ_islow_c": 22
+    },
+    "0.02": {
+      "accepted_blocks": 31939,
+      "differ_islow_default": 0,
+      "differ_islow_c": 74
+    },
+    "0.05": {
+      "accepted_blocks": 27292,
+      "differ_islow_default": 1,
+      "differ_islow_c": 148
+    }
+  },
+  "channel": {
+    "gamma=0.02/none": {
+      "blocks": 199680,
+      "corrupted_share": 0.34892327724358974,
+      "lost_share": 0.06735276442307692,
+      "silent_share": 0.2815705128205128,
+      "caught_share_of_corrupted": 0.19303029868098115
+    },
+    "gamma=0.02/full": {
+      "blocks": 199680,
+      "corrupted_share": 0.0,
+      "lost_share": 0.0,
+      "silent_share": 0.0,
+      "caught_share_of_corrupted": null,
+      "expected_from_P_L_at_most": 0.0
+    },
+    "gamma=0.04/none": {
+      "blocks": 199680,
+      "corrupted_share": 0.5703926282051283,
+      "lost_share": 0.1211738782051282,
+      "silent_share": 0.44921875,
+      "caught_share_of_corrupted": 0.21243941841680128
+    },
+    "gamma=0.04/full": {
+      "blocks": 199680,
+      "corrupted_share": 5.0080128205128203e-05,
+      "lost_share": 2.5040064102564102e-05,
+      "silent_share": 2.5040064102564102e-05,
+      "caught_share_of_corrupted": 0.5,
+      "expected_from_P_L_at_most": 3.077138556628154e-05
+    },
+    "gamma=0.06/none": {
+      "blocks": 199680,
+      "corrupted_share": 0.7133363381410256,
+      "lost_share": 0.16397736378205127,
+      "silent_share": 0.5493589743589744,
+      "caught_share_of_corrupted": 0.22987384073182204
+    },
+    "gamma=0.06/full": {
+      "blocks": 199680,
+      "corrupted_share": 0.00011017628205128205,
+      "lost_share": 3.0048076923076925e-05,
+      "silent_share": 8.012820512820513e-05,
+      "caught_share_of_corrupted": 0.2727272727272727,
+      "expected_from_P_L_at_most": 0.00010769591762390819
+    },
+    "gamma=0.08/none": {
+      "blocks": 199680,
+      "corrupted_share": 0.8095352564102564,
+      "lost_share": 0.20194310897435896,
+      "silent_share": 0.6075921474358974,
+      "caught_share_of_corrupted": 0.24945560724537266
+    },
+    "gamma=0.08/full": {
+      "blocks": 199680,
+      "corrupted_share": 0.0008663862179487179,
+      "lost_share": 0.00019030448717948718,
+      "silent_share": 0.0006760817307692308,
+      "caught_share_of_corrupted": 0.21965317919075145,
+      "expected_from_P_L_at_most": 0.0008151381301238802
+    },
+    "gamma=0.1/none": {
+      "blocks": 199680,
+      "corrupted_share": 0.871103766025641,
+      "lost_share": 0.23163060897435897,
+      "silent_share": 0.639473157051282,
+      "caught_share_of_corrupted": 0.26590472686297734
+    },
+    "gamma=0.1/full": {
+      "blocks": 199680,
+      "corrupted_share": 0.003931290064102564,
+      "lost_share": 0.0009715544871794872,
+      "silent_share": 0.002959735576923077,
+      "caught_share_of_corrupted": 0.24713375796178344,
+      "expected_from_P_L_at_most": 0.003724485866949374
+    },
+    "gamma=0.12/none": {
+      "blocks": 199680,
+      "corrupted_share": 0.9098758012820513,
+      "lost_share": 0.25787259615384617,
+      "silent_share": 0.6520032051282051,
+      "caught_share_of_corrupted": 0.2834151603883666
+    },
+    "gamma=0.12/full": {
+      "blocks": 199680,
+      "corrupted_share": 0.011598557692307693,
+      "lost_share": 0.0028295272435897435,
+      "silent_share": 0.008769030448717949,
+      "caught_share_of_corrupted": 0.24395509499136442,
+      "expected_from_P_L_at_most": 0.01191009330439254
+    }
+  }
+}
