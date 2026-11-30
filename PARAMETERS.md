@@ -35,9 +35,11 @@ Status tags: **[fixed]** in use and logged; **[planned]** set by the brief, not 
 
 PneumoniaMNIST, `datasets/pneumoniamnist/pneumoniamnist_64.npz` (64x64, greyscale). 0 = normal, 1 = pneumonia.
 
+Why 10 train rows for 8 pictures: 8 distinct pictures (byte-identical pixels) are in both the official train and val splits; 6 occur once in train and 2 occur twice, so 10 train rows are removed. Val and test are the official splits, unchanged. Checked with sha256 of the pixel arrays (`qmit.data.pneumonia.load_pneumonia`).
+
 | Split | Images | Normal | Pneumonia |
 |---|---|---|---|
-| train | 4,698 (official 4,708, minus 10 rows duplicated in val; D10) | 1,214 | 3,484 |
+| train | 4,698 (official 4,708 minus 10 rows; D10) | 1,214 | 3,484 |
 | val | 524 (official) | 135 | 389 |
 | test | 624 (official) | 234 | 390 |
 

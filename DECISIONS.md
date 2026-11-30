@@ -20,6 +20,6 @@ Each entry: the decision, then one sentence on why. Earlier decisions (Stages 0â
 
 ## Carried over from earlier stages (they apply to this brief too)
 
-- **D10. PneumoniaMNIST splits: the official train/val/test splits, with 10 train rows removed** (8 images that also appear in val). This prevents train/val leakage; it was logged in Stage 1, and val and test are unchanged.
+- **D10. PneumoniaMNIST splits: the official train/val/test splits, with 10 train rows removed; final training set 4,698 images (1,214 normal, 3,484 pneumonia).** Eight distinct pictures appear in both the official train and val splits (byte-identical pixels); six of them occur once in train and two occur twice, so removing every train copy removes 10 rows (4,708 âˆ’ 10 = 4,698). This prevents train/val leakage; val (524) and test (624) are unchanged, and Firdous confirmed on 30 Nov 2026 to keep it.
 - **D11. Models: reuse the existing PneumoniaMNIST sender (ResNet-18, block-aligned stem, seed 0) and evaluator (DenseNet-121, seed 1), both fine-tuned on JPEG-75 images.** They were trained under the same rules the brief sets (separate seeds, evaluator never builds maps), and the block-aligned stem gives one Grad-CAM cell per 8x8 block.
 - **D12. The clean reference image is the error-free JPEG-75 decode.** This was fixed in Stage 2 and matches the brief.

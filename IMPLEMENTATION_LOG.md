@@ -500,6 +500,24 @@ From here the work follows the brief of 30 Nov 2026 (QLDPC code, decoder, pilot)
 - Earlier pilots (Stage 5, 7, 7b) marked SUPERSEDED (D6).
 - Added: DECISIONS.md, PARAMETERS.md, requirements.txt, figures/.
 
+### Phase 1 — rules fixed BEFORE the sensitivity check and the pools (30 Nov 2026)
+Code in `src/qmit/qldpc.py`; tests in `tests/test_qldpc.py` (12 pass: code parameters, logical operators, stabiliser residual, channel formulas against a numerical twirl, simulated flip rate against p_u, decoder corrects every weight-1 and 500 random weight-2 errors, decoding independent of how shots are split).
+- **Logical operators:** Lx = basis of ker(Hz) modulo the X stabilisers, Lz = basis of ker(Hx) modulo the Z stabilisers, both chosen greedily in a fixed order and paired by symplectic Gram–Schmidt so that Lx Lzᵀ = I. No randomness.
+- **Sampling:** every qubit gets I, X, Y or Z independently with the twirled probabilities. e_z = Z or Y, e_x = X or Y. The same samples feed the Z-type decoding (Hx, Lx: the data bits) and the X-type decoding (Hz, Lz: for completeness).
+- **Decoder prior:** error_rate = pZ + pY for Z-type, pX + pY for X-type.
+- **Failure:** a codeword fails if any of its 12 logical bits flips. Also reported: mean number of flipped bits per codeword and the per-bit flip rate.
+- **Confidence intervals:** exact Clopper–Pearson 95%. With zero failures: one-sided 95% upper bound 1 − 0.05^(1/N) (about 3/N).
+- **Reference:** an unprotected group of 12 bits fails with 1 − (1 − p_u)^12 (formula).
+- **Pool size: 1,000,000 shots per (γ, λ)** instead of the brief's starting 200,000. Measured decoding cost is at most 0.3 ms per shot, so a pool takes minutes, and five times more shots gives a five times lower zero-failure bound.
+- **Seeds:** pool rng = numpy default_rng([2026, round(1000·γ), round(1000·λ)]); sensitivity rng = default_rng([2027, round(1000·γ), 0]).
+
+**Sensitivity check rule** (fixed now):
+- γ = 0.08 and 0.12 (where failures are frequent), λ = 0, 100,000 shots, the same error samples for every setting (paired).
+- Baseline = the brief: min-sum, 100 iterations, OSD_CS order 10, scaling factor 1.0 (library default), parallel schedule.
+- One knob changed at a time: scaling factor 0.625 and 0.9; product-sum BP; max iterations 50, 200 and 1,000; OSD order 0, 5 and 15; OSD_E order 10; serial schedule.
+- Paired comparison on shots where exactly one setting fails: exact two-sided binomial (McNemar) test.
+- **A knob changes from the brief's value only if the variant lowers P_L at both γ, by at least 10% relative, with p < 0.05 at both.** If several values of one knob qualify, take the one with the larger mean reduction. If knobs change, the combination is checked once more (paired against the baseline) before use. Time per shot is reported but does not decide.
+
 ## Open questions
 - The paper's capture table (`results/final/capture_budget.md`, Table 7) uses c_i = B_i, the cost now superseded by D2. It is not a pilot, so it was not marked superseded. Decide whether it is recomputed with c_i = 144·ceil(B_i/12) − B_i.
 - PneumoniaMNIST saliency has no ground truth. The hit-rate check waits for VinDr-CXR access.
