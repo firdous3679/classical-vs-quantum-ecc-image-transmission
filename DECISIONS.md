@@ -36,7 +36,7 @@ Each entry: the decision, then one sentence on why. Earlier decisions (Stages 0â
 ## Table 7 with the new cost (30 Nov 2026)
 
 - **D19. Table 7 uses the gain-per-qubit rule (Firdous), with the weight-only rule as a comparison; main table at gamma = 0.04 and 0.12, all six gamma in a supplementary file.** It is the rule the transmission experiments use.
-- **D20. In the gain rule, P_L is the Phase 1 point estimate at each gamma, and P_L = 0 at gamma = 0.02 (no failure in 1,000,000 codewords).** eps_p is then at most about 2e-2 while eps_u is 0.2â€“1, so using the upper bound instead would barely move the ranking.
+- **D20. In the gain rule, P_L is the Phase 1 point estimate at each gamma, and P_L = 0 at gamma = 0.02 (no failure in 1,000,000 codewords).** Using the one-sided upper bound (3.0e-6) instead would give eps_p at most 6.9e-5 for any block, against eps_u of at least 0.044 (shortest block, 9 bits), so it could barely move the ranking (checked on all BRISC and RSNA test blocks).
 - **D21. The greedy walk skips a block that does not fit and keeps going, as in Stage 5.** "Until the budget is used" in the brief does not say what to do with a block that is too big, and skipping keeps the budget usable and the rule unchanged from earlier tables.
 - **D22. The old table is kept, renamed `results/final/capture_budget_SUPERSEDED_cost_Bi.{md,json}` and stamped SUPERSEDED; RSNA section 4b gets a SUPERSEDED note.** Firdous asked to keep the old file, and the script that makes it still checks it against Stage 5 / 6b.
 
