@@ -40,3 +40,11 @@ Each entry: the decision, then one sentence on why. Earlier decisions (Stages 0�
 - **D21. The greedy walk skips a block that does not fit and keeps going, as in Stage 5.** "Until the budget is used" in the brief does not say what to do with a block that is too big, and skipping keeps the budget usable and the rule unchanged from earlier tables.
 - **D22. The old table is kept, renamed `results/final/capture_budget_SUPERSEDED_cost_Bi.{md,json}` and stamped SUPERSEDED; RSNA section 4b gets a SUPERSEDED note.** Firdous asked to keep the old file, and the script that makes it still checks it against Stage 5 / 6b.
 
+## Instructions for later phases (Firdous, 30 Nov 2026)
+
+- **D23. The Phase 4 pilot runs every importance source (Grad-CAM, variance, random, lesion only, plus the shuffle baseline of D24) under both selection rules, gain per qubit and weight ranking, and reports diagnosis agreement for every source × rule pair.** Firdous chooses the paper's main rule from those pilot results, not from Table 7; until then Section 6.3 of the paper is not edited.
+- **D24. Two random baselines, both reported.**
+  - "random" = each block gets a uniform random weight u_i (seed 1), which then goes through the same rule as every other source. Under the weight rule this ranks the blocks in a uniformly random order; under the gain rule the score is u_i(eps_u_i − eps_p_i)/c_i, which depends on gamma (it favours short, cheap blocks at high gamma). That is why BRISC random capture under the gain rule fell from 0.093 (gamma 0.04) to 0.056 (gamma 0.12).
+  - "shuffle" = the true random baseline: the blocks of each image are put in a uniformly random order (the order of the same seed-1 numbers, largest first) and protected in that order, skipping a block that does not fit (D21), until the budget is used. It uses the new cost but no weight, no gamma and no rule, so it does not depend on noise; by construction it selects exactly what "random" selects under the weight rule.
+  - Table 7 shows both: "random" (weights through each rule) and "shuffle" (the noise-free baseline, the one to compare against).
+

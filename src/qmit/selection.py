@@ -98,3 +98,25 @@ def select_qubit_budget_rows(W: np.ndarray, B: np.ndarray, rho: float, rows, tie
         sel[i] = select_qubit_budget(W[i].ravel(), B[i], rho, tie, rule, p_u, P_L)
     return sel
 
+
+def select_in_order(order: np.ndarray, cost: np.ndarray, budget: float) -> np.ndarray:
+    """Protect blocks in the given order, skipping a block that does not fit, until the budget is used."""
+    sel = np.zeros(len(cost), bool)
+    left = budget
+    for i in order:
+        if cost[i] <= left:
+            sel[i] = True
+            left -= cost[i]
+    return sel
+
+
+def select_shuffle_rows(U: np.ndarray, B: np.ndarray, rho: float, rows) -> np.ndarray:
+    """True random baseline ("shuffle", D24): for each image the blocks are taken in a uniformly random order
+    (the order of the uniform numbers U[i], largest first) under the new cost and budget rho * sum c_i.
+    Depends on neither weights, gamma nor a selection rule."""
+    sel = np.zeros(B.shape, bool)
+    for i in rows:
+        c = qubit_cost(B[i])
+        sel[i] = select_in_order(np.argsort(-U[i].ravel(), kind="stable"), c, rho * c.sum())
+    return sel
+

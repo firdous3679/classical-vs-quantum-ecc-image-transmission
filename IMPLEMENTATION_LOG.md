@@ -574,6 +574,12 @@ Observations:
 - The gain rule moves towards cheap blocks as γ grows: at high γ a long block is almost surely damaged anyway (eps_u near 1) but costs more, so short blocks give more gain per qubit. More blocks get protected, with fewer bits each.
 - This costs BRISC Grad-CAM lesion capture at γ = 0.12 (ρ = 0.1: −0.108 [−0.121, −0.096] paired against the old table) but not RSNA (+0.003). Blocks differing between the two rules at ρ = 0.1, Grad-CAM: BRISC 5.5 (γ = 0.04) and 11.0 (γ = 0.12) per image; RSNA 3.7 and 6.9.
 
+### Table 7: random baselines (30 Nov 2026)
+- Firdous noticed BRISC random capture under the gain rule changes with γ (0.093 → 0.056). Cause: "random" = uniform weights (seed 1) sent through the gain rule, whose score u_i(eps_u_i − eps_p_i)/c_i favours short, cheap blocks at high γ.
+- Added "shuffle" (D24): blocks protected in a uniformly random order (the same seed-1 numbers), new cost, skip what does not fit, no rule, no γ. Asserted equal to "random" under the weight rule. Table 7 now shows both; shuffle is the baseline to compare against.
+- Shuffle capture at ρ = 0.1 (every γ): BRISC 0.102 [0.094, 0.110], RSNA 0.100 [0.096, 0.104]. All 144 earlier Table 7 entries unchanged; 36 shuffle entries added.
+- Recorded for Phase 4 (D23): every source under both rules in the pilot; the paper's main rule is chosen from the pilot, and Section 6.3 is not edited until then.
+
 ## Open questions
 - Resolved 30 Nov 2026: Table 7 recomputed with the new cost and the gain-per-qubit rule; the paper's Section 6.3 numbers change (see the Table 7 results entry). The paper text has not been edited.
 - PneumoniaMNIST saliency has no ground truth. The hit-rate check waits for VinDr-CXR access.

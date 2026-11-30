@@ -122,6 +122,7 @@ Z-type error probability per qubit = pZ + pY. Unprotected bit flip p_u = (1/2)(1
 | P_L used | Phase 1 point estimate at each gamma (lambda = 0): 0, 4.0e−6, 1.4e−5, 1.06e−4, 4.85e−4, 1.56e−3 for gamma 0.02…0.12 (D20) |
 | Main rule | gain per qubit: rank by g_i/c_i, g_i = w_i(eps_u_i − eps_p_i) (D19) |
 | Comparison rules | weight only (rank by w_i, same cost); top-K by w_i (brief) |
+| Random baselines (D24) | "random": uniform weights u_i (seed 1) through each rule; "shuffle": blocks in the random order of u_i, protected until the budget is used, no rule, no gamma |
 | Greedy walk | protect if it still fits, otherwise skip and keep walking (D21) |
 | Ties | one generator, seed 0, per (gamma, rho, source, rule), shared over images in test order |
 | Table 7 | rho = 0.1, 0.2, 0.3; main gamma 0.04 and 0.12; supplementary all six gamma; `scripts/final_capture_qubit.py` |
