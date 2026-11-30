@@ -23,3 +23,13 @@ Each entry: the decision, then one sentence on why. Earlier decisions (Stages 0�
 - **D10. PneumoniaMNIST splits: the official train/val/test splits, with 10 train rows removed; final training set 4,698 images (1,214 normal, 3,484 pneumonia).** Eight distinct pictures appear in both the official train and val splits (byte-identical pixels); six of them occur once in train and two occur twice, so removing every train copy removes 10 rows (4,708 − 10 = 4,698). This prevents train/val leakage; val (524) and test (624) are unchanged, and Firdous confirmed on 30 Nov 2026 to keep it.
 - **D11. Models: reuse the existing PneumoniaMNIST sender (ResNet-18, block-aligned stem, seed 0) and evaluator (DenseNet-121, seed 1), both fine-tuned on JPEG-75 images.** They were trained under the same rules the brief sets (separate seeds, evaluator never builds maps), and the block-aligned stem gives one Grad-CAM cell per 8x8 block.
 - **D12. The clean reference image is the error-free JPEG-75 decode.** This was fixed in Stage 2 and matches the brief.
+
+## Phase 1 (code and decoder)
+
+- **D13. Logical operators: Lx and Lz are chosen by a fixed, deterministic procedure (greedy bases modulo the stabilisers, then paired so that Lx Lzᵀ = I).** Any 12 independent X logicals define valid data bits; pairing them with Lz makes "bit j" and the X-type failure check unambiguous.
+- **D14. The same Pauli samples feed the Z-type (data) and X-type (completeness) decoding.** This keeps the correlation of Y errors, which count as both types.
+- **D15. Pool size: 1,000,000 codewords per (gamma, lambda), not the brief's starting 200,000.** Measured decoding cost is at most 0.3 ms per codeword, and five times more shots gives a five times lower bound when no failure is seen.
+- **D16. Decoder settings chosen by a rule fixed before the sensitivity check: min-sum BP, scaling factor 0.9, 1,000 iterations, serial schedule, OSD_CS order 10.** Each change lowered P_L at both test points by at least 10% with p < 0.05, and the combination cut P_L about 9-fold at gamma = 0.08 and 2.6-fold at 0.12 on the same samples.
+- **D17. Confidence intervals for P_L: exact Clopper–Pearson 95%; with zero failures, a one-sided 95% upper bound 1 − 0.05^(1/N).** Exact intervals stay valid for the very small counts expected at low gamma.
+- **D18. Fixed seeds: pools default_rng([2026, round(1000·gamma), round(1000·lambda)]); sensitivity check default_rng([2027, round(1000·gamma), 0]); errors sampled in chunks of 100,000.** A pool can then be rebuilt exactly and on its own.
+

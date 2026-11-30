@@ -518,6 +518,30 @@ Code in `src/qmit/qldpc.py`; tests in `tests/test_qldpc.py` (12 pass: code param
 - Paired comparison on shots where exactly one setting fails: exact two-sided binomial (McNemar) test.
 - **A knob changes from the brief's value only if the variant lowers P_L at both γ, by at least 10% relative, with p < 0.05 at both.** If several values of one knob qualify, take the one with the larger mean reduction. If knobs change, the combination is checked once more (paired against the baseline) before use. Time per shot is reported but does not decide.
 
+### Phase 1 — results (30 Nov 2026)
+Reproduce: `bash scripts/run_phase1.sh` (about 10 min). Outputs: `results/qldpc/decoder_sensitivity.md`, `results/qldpc/pl_curve.md`, `figures/pl_curve.png`; pools in `outputs/qldpc/` (git-ignored, rebuilt exactly from the seeds).
+
+**Decoder sensitivity** (100,000 paired shots at γ = 0.08 and 0.12; rule fixed before running):
+- Qualified and adopted: scaling factor 0.9, 1,000 iterations, serial schedule. Final settings: min-sum, scaling 0.9, 1,000 iterations, serial, OSD_CS order 10 (D16).
+- Combination against the brief's settings: P_L 54 → 6 failures at γ = 0.08, 429 → 168 at γ = 0.12 (McNemar p 3e−12 and 4e−48).
+- Did not qualify: scaling 0.625 (worse at 0.08), product-sum, 50 iterations, OSD order 0/5/15, OSD_E, and 200 iterations (qualified, but 1,000 was better).
+- Checked an odd row: 50 iterations gave P_L 0.18 at γ = 0.12. Cause: with the brief's settings BP had not converged on 1,215 of 4,949 noisy codewords after 50 iterations (86 after 100). When BP does not converge, OSD gets poor soft information and returns a valid but heavy guess (mean weight 16 against a true weight of 4.5). Every guess matched its syndrome (asserted on every shot). Not a bug.
+
+**Logical failure rate P_L** (1,000,000 codewords per γ, λ = 0; data bits = Z-type):
+
+| γ | p_u | P_L (data bits) [95% CI] | 12 unprotected bits | P_L, X-type |
+|---|---|---|---|---|
+| 0.02 | 0.00503 | 0 failures, < 3.0e−6 | 0.0587 | 1.0e−6 |
+| 0.04 | 0.01010 | 4.0e−6 [1.1e−6, 1.0e−5] | 0.1147 | 9.0e−5 |
+| 0.06 | 0.01523 | 1.4e−5 [7.7e−6, 2.4e−5] | 0.1682 | 1.27e−3 |
+| 0.08 | 0.02042 | 1.06e−4 [8.7e−5, 1.28e−4] | 0.2193 | 7.93e−3 |
+| 0.10 | 0.02566 | 4.85e−4 [4.43e−4, 5.30e−4] | 0.2680 | 3.05e−2 |
+| 0.12 | 0.03096 | 1.56e−3 [1.48e−3, 1.64e−3] | 0.3143 | 8.17e−2 |
+
+- The code lowers the chance that a 12-bit group is damaged by a factor of about 200 at γ = 0.12 and by more than 10,000 at γ ≤ 0.06.
+- X-type failures are 20–90 times more frequent (X-type probability per qubit is γ/2, about twice the Z-type), but they do not touch the data bits in this encoding.
+- BP converged on at least 99.93% of codewords at every γ.
+
 ## Open questions
 - The paper's capture table (`results/final/capture_budget.md`, Table 7) uses c_i = B_i, the cost now superseded by D2. It is not a pilot, so it was not marked superseded. Decide whether it is recomputed with c_i = 144·ceil(B_i/12) − B_i.
 - PneumoniaMNIST saliency has no ground truth. The hit-rate check waits for VinDr-CXR access.

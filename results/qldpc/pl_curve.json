@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "git_commit": "e71ac5ba787f79c8b1bed9af015ea5c1ab0ef990",
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.4.6",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "code": "[[144,12,12]] bivariate bicycle (l=12, m=6)",
+  "decoder": {
+    "bp_method": "minimum_sum",
+    "max_iter": 1000,
+    "ms_scaling_factor": 0.9,
+    "schedule": "serial",
+    "osd_method": "OSD_CS",
+    "osd_order": 10
+  },
+  "shots": 1000000,
+  "pool_seed_rule": "default_rng([2026, round(1000*gamma), round(1000*lambda)])",
+  "sample_chunk": 100000,
+  "results": {
+    "gamma=0.02/lambda=0.0": {
+      "gamma": 0.02,
+      "lambda": 0.0,
+      "p_z_type_per_qubit": 0.005025253169416706,
+      "p_x_type_per_qubit": 0.01,
+      "p_u": 0.00502525316941671,
+      "P_L_z": {
+        "value": 0.0,
+        "failures": 0,
+        "shots": 1000000,
+        "ci95_low": 0.0,
+        "ci95_high": 2.9957277863923437e-06,
+        "zero_failures_one_sided_upper_bound": true
+      },
+      "P_L_x": {
+        "value": 1e-06,
+        "failures": 1,
+        "shots": 1000000,
+        "ci95_low": 2.5317805139113815e-08,
+        "ci95_high": 5.571630655512304e-06,
+        "zero_failures_one_sided_upper_bound": false
+      },
+      "per_bit_flip_rate_z": 0.0,
+      "mean_flipped_bits_given_failure_z": null,
+      "bp_converged_share_z": 1.0,
+      "unprotected_12_bit_group_failure": 0.05866393448746854,
+      "seconds": 36.680301904678345
+    },
+    "gamma=0.04/lambda=0.0": {
+      "gamma": 0.04,
+      "lambda": 0.0,
+      "p_z_type_per_qubit": 0.010102051443364393,
+      "p_x_type_per_qubit": 0.02,
+      "p_u": 0.010102051443364402,
+      "P_L_z": {
+        "value": 4e-06,
+        "failures": 4,
+        "shots": 1000000,
+        "ci95_low": 1.0898664146216354e-06,
+        "ci95_high": 1.0241556713663056e-05,
+        "zero_failures_one_sided_upper_bound": false
+      },
+      "P_L_x": {
+        "value": 9e-05,
+        "failures": 90,
+        "shots": 1000000,
+        "ci95_low": 7.237123022700463e-05,
+        "ci95_high": 0.00011062413893483276,
+        "zero_failures_one_sided_upper_bound": false
+      },
+      "per_bit_flip_rate_z": 1.5e-06,
+      "mean_flipped_bits_given_failure_z": 4.5,
+      "bp_converged_share_z": 1.0,
+      "unprotected_12_bit_group_failure": 0.11471095359800021,
+      "seconds": 38.46853995323181
+    },
+    "gamma=0.06/lambda=0.0": {
+      "gamma": 0.06,
+      "lambda": 0.0,
+      "p_z_type_per_qubit": 0.015232014258367108,
+      "p_x_type_per_qubit": 0.03,
+      "p_u": 0.015232014258367121,
+      "P_L_z": {
+        "value": 1.4e-05,
+        "failures": 14,
+        "shots": 1000000,
+        "ci95_low": 7.653950699560794e-06,
+        "ci95_high": 2.348950966781064e-05,
+        "zero_failures_one_sided_upper_bound": false
+      },
+      "P_L_x": {
+        "value": 0.001273,
+        "failures": 1273,
+        "shots": 1000000,
+        "ci95_low": 0.0012040630547828029,
+        "ci95_high": 0.0013448511820133673,
+        "zero_failures_one_sided_upper_bound": false
+      },
+      "per_bit_flip_rate_z": 5.666666666666667e-06,
+      "mean_flipped_bits_given_failure_z": 4.857142857142857,
+      "bp_converged_share_z": 0.999997,
+      "unprotected_12_bit_group_failure": 0.16822271168971847,
+      "seconds": 40.2236909866333
+    },
+    "gamma=0.08/lambda=0.0": {
+      "gamma": 0.08,
+      "lambda": 0.0,
+      "p_z_type_per_qubit": 0.020416847668728016,
+      "p_x_type_per_qubit": 0.04,
+      "p_u": 0.020416847668728033,
+      "P_L_z": {
+        "value": 0.000106,
+        "failures": 106,
+        "shots": 1000000,
+        "ci95_low": 8.678490521671909e-05,
+        "ci95_high": 0.00012820252318501436,
+        "zero_failures_one_sided_upper_bound": false
+      },
+      "P_L_x": {
+        "value": 0.007932,
+        "failures": 7932,
+        "shots": 1000000,
+        "ci95_low": 0.007759062161114512,
+        "ci95_high": 0.008107797080134739,
+        "zero_failures_one_sided_upper_bound": false
+      },
+      "per_bit_flip_rate_z": 4.491666666666667e-05,
+      "mean_flipped_bits_given_failure_z": 5.084905660377358,
+      "bp_converged_share_z": 0.999972,
+      "unprotected_12_bit_group_failure": 0.21927931507200038,
+      "seconds": 45.09049391746521
+    },
+    "gamma=0.1/lambda=0.0": {
+      "gamma": 0.1,
+      "lambda": 0.0,
+      "p_z_type_per_qubit": 0.025658350974743095,
+      "p_x_type_per_qubit": 0.05,
+      "p_u": 0.025658350974743116,
+      "P_L_z": {
+        "value": 0.000485,
+        "failures": 485,
+        "shots": 1000000,
+        "ci95_low": 0.0004428002130283148,
+        "ci95_high": 0.0005301354520257419,
+        "zero_failures_one_sided_upper_bound": false
+      },
+      "P_L_x": {
+        "value": 0.03047,
+        "failures": 30470,
+        "shots": 1000000,
+        "ci95_low": 0.030133988391323925,
+        "ci95_high": 0.030808734881388918,
+        "zero_failures_one_sided_upper_bound": false
+      },
+      "per_bit_flip_rate_z": 0.00020291666666666667,
+      "mean_flipped_bits_given_failure_z": 5.020618556701031,
+      "bp_converged_share_z": 0.999812,
+      "unprotected_12_bit_group_failure": 0.2679593354492189,
+      "seconds": 60.13815379142761
+    },
+    "gamma=0.12/lambda=0.0": {
+      "gamma": 0.12,
+      "lambda": 0.0,
+      "p_z_type_per_qubit": 0.030958424017657,
+      "p_x_type_per_qubit": 0.06,
+      "p_u": 0.030958424017657027,
+      "P_L_z": {
+        "value": 0.001557,
+        "failures": 1557,
+        "shots": 1000000,
+        "ci95_low": 0.0014806693947099472,
+        "ci95_high": 0.0016362405811258334,
+        "zero_failures_one_sided_upper_bound": false
+      },
+      "P_L_x": {
+        "value": 0.081716,
+        "failures": 81716,
+        "shots": 1000000,
+        "ci95_low": 0.08117981599774884,
+        "ci95_high": 0.08225460827394554,
+        "zero_failures_one_sided_upper_bound": false
+      },
+      "per_bit_flip_rate_z": 0.0006775,
+      "mean_flipped_bits_given_failure_z": 5.2215799614643545,
+      "bp_converged_share_z": 0.999254,
+      "unprotected_12_bit_group_failure": 0.31433982334199984,
+      "seconds": 92.19289922714233
+    }
+  }
+}

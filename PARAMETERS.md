@@ -27,7 +27,8 @@ Status tags: **[fixed]** in use and logged; **[planned]** set by the brief, not 
 | Tie-break between equal block weights | 0 |
 | Random importance source | 1 |
 | Bootstrap confidence intervals (2000 resamples) | 12345 |
-| Codeword pools (one per gamma, lambda) | [Phase 1] |
+| Codeword pools | default_rng([2026, round(1000·gamma), round(1000·lambda)]), errors drawn in chunks of 100,000 |
+| Decoder sensitivity check | default_rng([2027, round(1000·gamma), 0]) |
 | Channel runs on images | [Phase 4] |
 | Pilot image sample | [Phase 4] |
 
@@ -71,7 +72,7 @@ Grad-CAM: predicted class, layer4, bilinear upsampling to 64x64, divided by its 
 | Concealment | edge interpolation (main, D4); neighbour mean (option) |
 | Side channel (error-free, counted as overhead) | selection mask (64 bits per image) and block lengths B_i [bits per B_i: Phase 2] |
 
-## Quantum code [planned, Phase 1]
+## Quantum code [fixed, Phase 1]
 
 | Item | Value |
 |---|---|
@@ -80,9 +81,10 @@ Grad-CAM: predicted class, layer4, bilinear upsampling to 64x64, divided by its 
 | Checked (Phase 0, numerically) | n = 144; Hx Hzᵀ = 0 mod 2; rank Hx = rank Hz = 66; k = 12; every check has weight 6 |
 | Distance | 12 (from the literature, not computed) |
 | Mapping | 12 bits per codeword (last group zero-padded); each bit in the Hadamard (X) basis of one logical qubit |
-| Logical X operators Lx_j | [Phase 1] |
+| Logical operators | Lx: basis of ker(Hz) modulo the X stabilisers; Lz: basis of ker(Hx) modulo the Z stabilisers; fixed greedy order, paired so Lx Lzᵀ = I (D13) |
+| Codeword failure | any of the 12 logical bits flips (residual r with r·Lx_j = 1 for some j) |
 
-## Channel [planned, Phase 1]
+## Channel [fixed, Phase 1]
 
 Amplitude damping (gamma) plus phase damping (lambda), Pauli-twirled:
 pX = pY = gamma/4; pZ = 1/2 − gamma/4 − (1/2)·sqrt((1−gamma)(1−lambda)).
@@ -94,19 +96,21 @@ Z-type error probability per qubit = pZ + pY. Unprotected bit flip p_u = (1/2)(1
 | gamma grid | 0.02, 0.04, 0.06, 0.08, 0.10, 0.12 |
 | lambda | 0 |
 | Syndrome | noiseless (assumption from the brief: all 144 qubits measured in the X basis) |
-| Codeword pool | 200,000 shots per (gamma, lambda) to start [final size: Phase 1] |
+| Codeword pool | 1,000,000 codewords per (gamma, lambda) (D15); the same Pauli samples for Z- and X-type (D14) |
+| Confidence interval for P_L | Clopper–Pearson 95%; zero failures: one-sided 95% upper bound 1 − 0.05^(1/N) (D17) |
 
-## Decoder [planned, Phase 1]
+## Decoder [fixed, Phase 1]
 
 | Item | Starting value (brief) | Final |
 |---|---|---|
 | Class | `ldpc.BpOsdDecoder` (ldpc 2.4.1) | |
-| BP method | `minimum_sum` | [Phase 1] |
-| Min-sum scaling factor | library default 1.0 (not set by the brief) | [Phase 1 sensitivity check] |
-| Schedule | `parallel` (library default) | [Phase 1] |
-| Max iterations | 100 | [Phase 1] |
-| OSD method / order | `OSD_CS` / 10 | [Phase 1] |
-| Prior error rate given to the decoder | Z-type probability pZ + pY at each gamma | [Phase 1] |
+| BP method | `minimum_sum` | `minimum_sum` |
+| Min-sum scaling factor | library default 1.0 (not set by the brief) | **0.9** (D16) |
+| Schedule | `parallel` (library default) | **`serial`** (D16) |
+| Max iterations | 100 | **1,000** (D16) |
+| OSD method / order | `OSD_CS` / 10 | `OSD_CS` / 10 |
+| Prior error rate given to the decoder | Z-type probability pZ + pY at each gamma | pZ + pY (Z-type); pX + pY (X-type) |
+| How chosen | | rule fixed before running; `results/qldpc/decoder_sensitivity.md` (100,000 paired shots at gamma = 0.08 and 0.12) |
 
 ## Selection and budget [planned, Phase 4]
 
