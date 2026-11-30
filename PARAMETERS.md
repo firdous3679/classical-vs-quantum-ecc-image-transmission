@@ -1,0 +1,117 @@
+# Parameters
+
+Every setting a reviewer could ask for. Kept up to date at each phase.
+Status tags: **[fixed]** in use and logged; **[planned]** set by the brief, not yet run; **[Phase n]** decided in that phase.
+
+## Hardware and software [fixed]
+
+| Item | Value |
+|---|---|
+| Machine | Apple M4 Max, 36 GiB memory (38,654,705,664 bytes), macOS 15.5 |
+| Training device | PyTorch MPS (Apple GPU); CPU fallback |
+| Python | 3.11.18 (conda env `qmit`) |
+| numpy / scipy | 2.4.6 / 1.17.1 |
+| torch / torchvision | 2.15.0 / 0.29.2 |
+| scikit-learn / scikit-image | 1.9.1 / 0.26.0 |
+| ldpc (BP+OSD decoder) | 2.4.1 |
+| Pillow (JPEG encoder) | 13.0.0 |
+| matplotlib / pandas / PyYAML / pytest | 3.11.2 / 3.1.1 / 6.0.4 / 9.2.0 |
+| Full freeze | `requirements-lock.txt`; direct dependencies: `requirements.txt` |
+
+## Random seeds [fixed unless tagged]
+
+| Use | Seed |
+|---|---|
+| Sender training (ResNet-18) | 0 |
+| Evaluator training (DenseNet-121) | 1 |
+| Tie-break between equal block weights | 0 |
+| Random importance source | 1 |
+| Bootstrap confidence intervals (2000 resamples) | 12345 |
+| Codeword pools (one per gamma, lambda) | [Phase 1] |
+| Channel runs on images | [Phase 4] |
+| Pilot image sample | [Phase 4] |
+
+## Data [fixed]
+
+PneumoniaMNIST, `datasets/pneumoniamnist/pneumoniamnist_64.npz` (64x64, greyscale). 0 = normal, 1 = pneumonia.
+
+| Split | Images | Normal | Pneumonia |
+|---|---|---|---|
+| train | 4,698 (official 4,708, minus 10 rows duplicated in val; D10) | 1,214 | 3,484 |
+| val | 524 (official) | 135 | 389 |
+| test | 624 (official) | 234 | 390 |
+
+## Classifiers [fixed]
+
+Both: ImageNet weights, first conv summed to 1 channel, input scaled to [0, 1] and standardised with mean 0.449, std 0.226; AdamW, weight decay 1e-4, batch 64; inverse-frequency class weights; augmentation rotation ±10°, shift ±5%, no flip; best epoch chosen on validation AUC.
+
+| | Sender | Evaluator |
+|---|---|---|
+| Architecture | ResNet-18, conv1 stride 1, no max-pool (layer4 grid = 8x8 = one cell per block) | DenseNet-121 (standard) |
+| Seed | 0 | 1 |
+| Stage 2 training (original images) | 30 epochs, lr 1e-3, 1 warm-up epoch then cosine | same |
+| JPEG-75 fine-tuning | 10 epochs, lr 1e-4, no warm-up, cosine; best epoch 2 (val AUC 0.998) | same; best epoch 2 (val AUC 0.998) |
+| Run name | `pn_sender_resnet18_jpeg75` | `pn_evaluator_densenet121_jpeg75` |
+| Role | Grad-CAM importance maps (sender only) | diagnosis agreement only; never builds a map |
+
+Grad-CAM: predicted class, layer4, bilinear upsampling to 64x64, divided by its maximum. Block weight w_i = mean of the map over block i (max kept as an option).
+
+## Image codec [fixed]
+
+| Item | Value |
+|---|---|
+| Encoder | Pillow baseline JPEG, greyscale, quality 75, standard luminance quantisation and Huffman tables |
+| Block isolation | restart marker after every 8x8 block (`restart_marker_blocks=1`), so DC prediction restarts in every block |
+| Decoder | own parser and Huffman decoder (`qmit.jpegblocks`); matches libjpeg within 1 grey level |
+| B_i | Huffman-coded bits of block i (DC + AC + end-of-block); excludes byte padding, byte stuffing and the 16-bit restart marker |
+| Blocks per image | 64 (8x8 grid) |
+| Detection of a lost block | syntax only: a block is lost if it fails to decode |
+| Concealment | edge interpolation (main, D4); neighbour mean (option) |
+| Side channel (error-free, counted as overhead) | selection mask (64 bits per image) and block lengths B_i [bits per B_i: Phase 2] |
+
+## Quantum code [planned, Phase 1]
+
+| Item | Value |
+|---|---|
+| Code | bivariate bicycle [[144, 12, 12]] (Bravyi et al., Nature 627, 778, 2024); rate 1/12 |
+| Construction | l = 12, m = 6; x = S_l ⊗ I_m, y = I_l ⊗ S_m; A = x³ + y + y²; B = y³ + x + x²; Hx = [A ∣ B], Hz = [Bᵀ ∣ Aᵀ] |
+| Checked (Phase 0, numerically) | n = 144; Hx Hzᵀ = 0 mod 2; rank Hx = rank Hz = 66; k = 12; every check has weight 6 |
+| Distance | 12 (from the literature, not computed) |
+| Mapping | 12 bits per codeword (last group zero-padded); each bit in the Hadamard (X) basis of one logical qubit |
+| Logical X operators Lx_j | [Phase 1] |
+
+## Channel [planned, Phase 1]
+
+Amplitude damping (gamma) plus phase damping (lambda), Pauli-twirled:
+pX = pY = gamma/4; pZ = 1/2 − gamma/4 − (1/2)·sqrt((1−gamma)(1−lambda)).
+Z-type error probability per qubit = pZ + pY. Unprotected bit flip p_u = (1/2)(1 − sqrt((1−gamma)(1−lambda))) = pZ + pY.
+(Checked in Phase 0 by twirling the Kraus operators numerically: largest difference 6e−17.)
+
+| Item | Value |
+|---|---|
+| gamma grid | 0.02, 0.04, 0.06, 0.08, 0.10, 0.12 |
+| lambda | 0 |
+| Syndrome | noiseless (assumption from the brief: all 144 qubits measured in the X basis) |
+| Codeword pool | 200,000 shots per (gamma, lambda) to start [final size: Phase 1] |
+
+## Decoder [planned, Phase 1]
+
+| Item | Starting value (brief) | Final |
+|---|---|---|
+| Class | `ldpc.BpOsdDecoder` (ldpc 2.4.1) | |
+| BP method | `minimum_sum` | [Phase 1] |
+| Min-sum scaling factor | library default 1.0 (not set by the brief) | [Phase 1 sensitivity check] |
+| Schedule | `parallel` (library default) | [Phase 1] |
+| Max iterations | 100 | [Phase 1] |
+| OSD method / order | `OSD_CS` / 10 | [Phase 1] |
+| Prior error rate given to the decoder | Z-type probability pZ + pY at each gamma | [Phase 1] |
+
+## Selection and budget [planned, Phase 4]
+
+c_i = 144·ceil(B_i/12) − B_i; C(rho) = rho·Σ c_i; eps_u_i = 1 − (1 − p_u)^B_i; eps_p_i = 1 − (1 − P_L)^m_i, m_i = ceil(B_i/12);
+g_i = w_i (eps_u_i − eps_p_i); greedy by g_i / c_i until the budget is used (also top-K by w_i).
+
+## Pilot [planned, Phase 4]
+
+50 test images balanced across the two classes; 20 channel runs each; gamma 0.02–0.12, lambda 0; rho = 0.25 and 0.5; schemes: none, full, random, variance, saliency.
+Metrics: class-balanced agreement, per-class agreement, flat-image floor (headline, D5); plain agreement with McNemar's test (saliency vs variance); AUC; PSNR and SSIM against the original and the clean JPEG decode; 95% bootstrap CIs over images (2000 resamples, seed 12345).

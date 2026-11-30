@@ -9,6 +9,7 @@ All numbers below come from scripts; their outputs are saved under `results/`.
 
 - Conda env `qmit` (Python 3.11). Exact versions: `environment.yml`, `requirements-lock.txt`.
 - Recreate: `conda env create -f environment.yml`
+- 30 Nov 2026: added ldpc 2.4.1 (BP+OSD decoder) and scikit-image 0.26.0; `requirements.txt` (direct dependencies) added.
 - Device: Apple GPU (MPS) when available, else CPU (`src/qmit/utils.py:get_device`).
 - Hardware: MacBook Pro, Apple M4 Max.
 
@@ -200,6 +201,9 @@ Decision (26 Nov 2026): train the 3-class models anyway, and test context relian
   - With no region labels for PneumoniaMNIST, its saliency cannot be checked until VinDr-CXR (E6).
 
 ### Stage 5 — rules fixed BEFORE running (26 Nov 2026). Everything in Stage 5 is "ideal code, pilot only, not for the paper".
+
+> **SUPERSEDED (30 Nov 2026).** This pilot used an ideal code with cost c_i = B_i (rate 1/2). From 30 Nov 2026 the cost is c_i = 144·ceil(B_i/12) − B_i with the [[144,12,12]] code and BP+OSD (DECISIONS.md, D2 and D6). It will be rerun with the new cost; its numbers must not be used.
+
 **1. Per-block JPEG and B_i**
 - Encoding: each test image (already at its training size and crop) is encoded with Pillow (libjpeg) as baseline greyscale JPEG, quality 75, with `restart_marker_blocks=1`. A restart marker therefore follows every 8x8 block. Restart markers do not change the decoded pixels, and this was checked to be identical to the plain JPEG-75 image the models were trained on.
 - B_i: our own reader parses the file, cuts the entropy-coded data at each restart marker, removes JPEG byte stuffing, and Huffman-decodes the block with the file's own tables.
@@ -384,6 +388,9 @@ Commands: `scripts/run_stage6.sh` (each step is one command). Tables: results/rs
 - Qubit budget ρ = 0.1: Grad-CAM 0.330, variance 0.012, random 0.100, expert boxes 0.695. Variance protects fewer blocks (15.4 vs about 26), because the high-variance blocks cost more bits.
 
 ### Stage 7 — ideal-code pilot on three datasets: rules fixed BEFORE running (27 Nov 2026)
+
+> **SUPERSEDED (30 Nov 2026).** This pilot used an ideal code with cost c_i = B_i (rate 1/2). From 30 Nov 2026 the cost is c_i = 144·ceil(B_i/12) − B_i with the [[144,12,12]] code and BP+OSD (DECISIONS.md, D2 and D6). It will be rerun with the new cost; its numbers must not be used.
+
 Label on every output: **"IDEAL CODE, PILOT ONLY"**.
 
 **Pipeline** (decision 13): per-block JPEG-75 with restart markers; protected blocks arrive error-free; unprotected payload bits flip with p_u = 0.5(1 − sqrt(1 − γ)); syntax-only detection; edge-interpolation fill. The same bit flips (seeded by dataset, image, γ, run) are used for every scheme and ρ.
@@ -430,6 +437,9 @@ Reproduce: `bash scripts/run_stage7.sh` (simulation about 5 min on the M4 Max; a
 - RSNA clean AUC on the 200 view-balanced images is 0.818, lower than within AP (0.849) or PA (0.855), because balancing the views removes the view cue.
 
 ### Stage 7b — rules fixed BEFORE running (27 Nov 2026). IDEAL CODE, PILOT ONLY
+
+> **SUPERSEDED (30 Nov 2026).** This pilot used an ideal code with cost c_i = B_i (rate 1/2). From 30 Nov 2026 the cost is c_i = 144·ceil(B_i/12) − B_i with the [[144,12,12]] code and BP+OSD (DECISIONS.md, D2 and D6). It will be rerun with the new cost; its numbers must not be used.
+
 Same 200-image samples, seeds, channel, detection (syntax), fill (interp), γ, ρ, runs and bootstrap as Stage 7.
 
 **1. Expert schemes** (BRISC and RSNA; PneumoniaMNIST has no lesion annotation).
@@ -476,7 +486,22 @@ Purpose: the paper's capture table (Table 7, Section 6.3) must not cite a pilot 
 - New values not in the old files (no old value to compare): RSNA protected-blocks CI and RSNA mean B_i of protected blocks (ρ = 0.1: variance 103.7, Grad-CAM 61.9, lesion only 62.0, random 60.8).
 - Reproduce: `bash scripts/run_final.sh`.
 
+## New brief (30 Nov 2026): QLDPC simulation, Phases 0–4
+From here the work follows the brief of 30 Nov 2026 (QLDPC code, decoder, pilot). Rules for how it fits the earlier work, as set by Firdous: DECISIONS.md (D1–D6). Every setting: PARAMETERS.md.
+
+### Phase 0 — setup (30 Nov 2026)
+- Extended the existing project (D1); same conda env `qmit` (D7). Installed ldpc 2.4.1 and scikit-image 0.26.0. Legacy `bposd` not installed (D8).
+- Decoder API checked from the installed docstring: `ldpc.BpOsdDecoder(pcm, error_rate, max_iter, bp_method, ms_scaling_factor, schedule, osd_method, osd_order)` (D9). Library default ms_scaling_factor = 1.0; the brief does not set it, so it goes into the Phase 1 sensitivity check.
+- Transmission model checked numerically before any code is written:
+  - Twirling the amplitude-damping + phase-damping Kraus operators reproduces pX = pY = γ/4 and pZ = 1/2 − γ/4 − (1/2)√((1−γ)(1−λ)), and pZ + pY = p_u, for γ ∈ {0.02, 0.06, 0.12, 0.3}, λ ∈ {0, 0.05, 0.2}: largest difference 6e−17.
+  - The [[144,12,12]] matrices: n = 144, Hx Hzᵀ = 0, rank Hx = rank Hz = 66, k = 12, every check weight 6 (every qubit in 3 checks of each type).
+  - Logic checked: Z errors flip X-basis bits; they are detected by Hx; one X-basis measurement of all qubits gives both the bits and a noiseless syndrome. No error found in the model.
+- One live decode with `BpOsdDecoder` on Hx succeeded (syndrome matched).
+- Earlier pilots (Stage 5, 7, 7b) marked SUPERSEDED (D6).
+- Added: DECISIONS.md, PARAMETERS.md, requirements.txt, figures/.
+
 ## Open questions
+- The paper's capture table (`results/final/capture_budget.md`, Table 7) uses c_i = B_i, the cost now superseded by D2. It is not a pilot, so it was not marked superseded. Decide whether it is recomputed with c_i = 144·ceil(B_i/12) − B_i.
 - PneumoniaMNIST saliency has no ground truth. The hit-rate check waits for VinDr-CXR access.
 - BRISC 3-class: both models meet the "context-reliant" rule (tumour erasure changes < 50% of predictions), almost entirely because pituitary and glioma predictions survive erasure. Decide how this is stated in the paper and whether it changes the use of BRISC in E1–E7.
 - PneumoniaMNIST: test specificity (about 0.83) is much lower than validation performance (val AUC 0.999). The official test set seems to come from a different mix than train/val. The models were selected on val only and the test set was not used for tuning.
