@@ -542,6 +542,25 @@ Reproduce: `bash scripts/run_phase1.sh` (about 10 min). Outputs: `results/qldpc/
 - X-type failures are 20–90 times more frequent (X-type probability per qubit is γ/2, about twice the Z-type), but they do not touch the data bits in this encoding.
 - BP converged on at least 99.93% of codewords at every γ.
 
+### Phase 1 — two checks before Phase 2 (30 Nov 2026)
+1. **Seeds.** Pools use default_rng([2026, round(1000·γ), round(1000·λ)]) (stored in each pool file); the sensitivity check uses default_rng([2027, round(1000·γ), 0]). Different streams, so no regeneration needed. Measured: of the first 100,000 shots at γ = 0.08, 290 are identical at the same position (271 error-free in both, 19 matching tiny errors), about what independence predicts (about 260 and 17); at γ = 0.12, 8.
+2. **The 50-iteration row, measured** (`python scripts/phase1_iteration_check.py` → `results/qldpc/iteration_check.md`; starting settings, γ = 0.08, the 100,000 sensitivity samples):
+   - BP converged on 93.07% of shots at 25 and at 50 iterations (identical counts), 99.04% at 75, 99.66% at 100, 99.97% at 200.
+   - Failure rate: 0.0467 (25), 0.0466 (50), 0.0020 (75), 0.00054 (100), 0.00008 (200).
+   - When BP converged, failures were 0–2 shots out of about 90,000; when it did not, 15–67% failed. 96–100% of all failures came from shots where BP did not converge (25–100 iterations).
+   - Guess weight when BP did not converge: 14.0 against a true weight of 6.1 at 25–50 iterations.
+   - Iteration at which BP converged (max 200): with the starting settings none of the 94,842 nonzero-syndrome shots converged in iterations 26–50 and 5 in 51–60, then 5,966 in 61–75 (most common: 66). With scaling 0.9 or a serial schedule this gap disappears (284 and 1,952 converge in 26–50). Why plain min-sum with a parallel schedule stalls until about iteration 60 is not tested here.
+
+### Table 7 recomputed with the new cost — rules fixed BEFORE running (30 Nov 2026)
+Firdous, 30 Nov 2026: use gain per qubit; main table at γ = 0.04 and 0.12, all six γ in a supplementary file; weight-only rule as a comparison; count the blocks that differ between the two rules; recompute RSNA section 4b the same way; pilots wait for Phase 4.
+- **Gain-per-qubit rule (main):** c_i = 144·ceil(B_i/12) − B_i; budget C(ρ) = ρ·Σc_i; eps_u_i = 1 − (1 − p_u)^B_i; eps_p_i = 1 − (1 − P_L)^m_i with m_i = ceil(B_i/12) and P_L the Phase 1 point estimate at that γ (λ = 0; P_L = 0 at γ = 0.02, where no failure was seen); g_i = w_i·(eps_u_i − eps_p_i); blocks ranked by g_i/c_i, largest first.
+- **Weight-only rule (comparison):** blocks ranked by w_i; same new cost and budget. It does not depend on γ.
+- Both rules: walk down the ranking, protect a block if its cost still fits, otherwise skip it and keep walking (as in Stage 5). Ties: one generator with seed 0 per (γ, ρ, source, rule), shared over the images in test order. Random source weights: seed 1, as before.
+- Images, lesion blocks, sources (variance, Grad-CAM, lesion only, random), weights and bootstrap (2000, seed 12345): unchanged from the old Table 7.
+- γ = 0.02, 0.04, 0.06, 0.08, 0.10, 0.12; ρ = 0.1, 0.2, 0.3.
+- Reported: capture [95% CI] under both rules; protected blocks per image [CI]; mean B_i of protected blocks; blocks that differ between the two rules (per image, size of the symmetric difference of the two selections) [CI] and the share of images with any difference; change against the old Table 7 (gain rule minus old value, paired over images, [CI]). RSNA also AP and PA.
+- Old files kept, renamed and marked SUPERSEDED: `results/final/capture_budget_SUPERSEDED_cost_Bi.{md,json}`; RSNA section 4b in `results/rsna/context_capture_128.md` gets a SUPERSEDED note pointing to the new file.
+
 ## Open questions
 - The paper's capture table (`results/final/capture_budget.md`, Table 7) uses c_i = B_i, the cost now superseded by D2. It is not a pilot, so it was not marked superseded. Decide whether it is recomputed with c_i = 144·ceil(B_i/12) − B_i.
 - PneumoniaMNIST saliency has no ground truth. The hit-rate check waits for VinDr-CXR access.

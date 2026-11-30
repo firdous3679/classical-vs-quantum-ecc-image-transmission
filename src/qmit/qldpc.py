@@ -164,24 +164,30 @@ def _decode_chunk(args):
     dec = BpOsdDecoder(H, error_rate=float(prior), **settings)
     flips = np.zeros(len(E), np.uint16)
     conv = np.ones(len(E), bool)
+    weight = np.zeros(len(E), np.int16)                # weight of the decoder's guess (0 for a zero syndrome)
+    iters = np.zeros(len(E), np.int16)                 # BP iterations used when BP converged, else -1
     syn = (E.astype(np.int64) @ H.T.astype(np.int64)) % 2
     w = (1 << np.arange(L.shape[0])).astype(np.uint16)
     for i in np.flatnonzero(syn.any(1)):
         guess = dec.decode(syn[i].astype(np.uint8))
         conv[i] = bool(dec.converge)
+        weight[i] = int(guess.sum())
+        iters[i] = int(dec.iter) if dec.converge else -1
         r = (E[i] ^ guess).astype(np.int64)
         assert not ((H.astype(np.int64) @ r) % 2).any(), "decoder output must match the syndrome"
         flips[i] = int(((L.astype(np.int64) @ r) % 2) @ w)
     for i in np.flatnonzero(~syn.any(1)):          # zero syndrome: the decoder guesses no error
         flips[i] = int(((L.astype(np.int64) @ E[i].astype(np.int64)) % 2) @ w)
-    return flips, conv
+    return flips, conv, weight, iters
 
 
 def decode_flips(H: np.ndarray, L: np.ndarray, E: np.ndarray, prior: float, settings: dict | None = None,
-                 workers: int = 1, chunk: int = 20000):
+                 workers: int = 1, chunk: int = 20000, details: bool = False):
     """Decode every row of E (errors of the type H detects). Returns (flips, bp_converged):
     flips[i] = bit mask over the logical operators L that the residual r = e + guess anticommutes with
-    (bit j set <=> logical bit j flipped). Deterministic: the result does not depend on workers or chunk."""
+    (bit j set <=> logical bit j flipped). Deterministic: the result does not depend on workers or chunk.
+    bp_converged is True for a zero syndrome (nothing to decode). details=True also returns the weight
+    of every guess and the BP iterations used (-1 if BP did not converge; 0 for a zero syndrome)."""
     settings = {**DEFAULT_DECODER, **(settings or {})}
     jobs = [(H, L, E[i:i + chunk], prior, settings) for i in range(0, len(E), chunk)]
     if workers == 1:
@@ -189,7 +195,8 @@ def decode_flips(H: np.ndarray, L: np.ndarray, E: np.ndarray, prior: float, sett
     else:
         with ProcessPoolExecutor(workers) as ex:
             out = list(ex.map(_decode_chunk, jobs))
-    return np.concatenate([o[0] for o in out]), np.concatenate([o[1] for o in out])
+    res = tuple(np.concatenate([o[k] for o in out]) for k in range(4))
+    return res if details else res[:2]
 
 
 def popcount16(x: np.ndarray) -> np.ndarray:
