@@ -209,7 +209,7 @@ def main():
     for key, d in res["capture_topk"].items():
         b, s = key.split("/")
         L.append(f"| {b} | {s} | {f(d['all'])} | {f(d['AP'])} | {f(d['PA'])} |")
-    L += ["\n## 4b. Capture, qubit budget C(rho) = rho x sum B_i, c_i = B_i (opacity images)\n",
+    L += ["\n## 4b. Capture, qubit budget C(rho) = rho x sum B_i, c_i = B_i (opacity images) — SUPERSEDED\n", "**SUPERSEDED (30 Nov 2026):** this section uses the old cost c_i = B_i. Current values (cost c_i = 144·ceil(B_i/12) − B_i, gain-per-qubit and weight rules, all gamma, all / AP / PA): `results/rsna/capture_budget_qubit_128.md`.\n",
           "| rho | Source | All | AP | PA | Protected blocks |\n|---|---|---|---|---|---|"]
     for key, d in res["capture_budget"].items():
         r, s = key.split("/")

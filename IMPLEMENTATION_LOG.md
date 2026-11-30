@@ -561,8 +561,21 @@ Firdous, 30 Nov 2026: use gain per qubit; main table at γ = 0.04 and 0.12, all 
 - Reported: capture [95% CI] under both rules; protected blocks per image [CI]; mean B_i of protected blocks; blocks that differ between the two rules (per image, size of the symmetric difference of the two selections) [CI] and the share of images with any difference; change against the old Table 7 (gain rule minus old value, paired over images, [CI]). RSNA also AP and PA.
 - Old files kept, renamed and marked SUPERSEDED: `results/final/capture_budget_SUPERSEDED_cost_Bi.{md,json}`; RSNA section 4b in `results/rsna/context_capture_128.md` gets a SUPERSEDED note pointing to the new file.
 
+### Table 7 recomputed with the new cost — results (30 Nov 2026)
+Reproduce: `bash scripts/run_final.sh` (about 1 min). Files: `results/final/capture_budget.md` (main: γ = 0.04, 0.12), `results/final/capture_budget_all_gamma.md` (all six γ), `results/final/capture_budget.json`, `results/rsna/capture_budget_qubit_128.md` (RSNA section 4b, all γ, all / AP / PA). Old: `results/final/capture_budget_SUPERSEDED_cost_Bi.*` (only the title and a SUPERSEDED banner changed; still checked against Stage 5 / 6b, 300 values, 0 differ). Test: `tests/test_final_capture_qubit.py`; all 57 tests pass.
+
+Section 6.3 numbers at ρ = 0.1, old (c_i = B_i, weight rule) → new gain rule at γ = 0.04 / γ = 0.12:
+- BRISC capture: Grad-CAM 0.747 → 0.712 / 0.639; variance 0.024 → 0.024 / 0.023; random 0.102 → 0.093 / 0.056; lesion only 0.979 → 0.981 / 0.981.
+- BRISC protected blocks: variance 14.4 → 15.3 / 15.8; Grad-CAM 24.2 → 26.0 / 28.7. Mean B_i of protected blocks: variance 142.0 → 137.9 / 133.7; Grad-CAM 84.3 → 78.9 / 70.8.
+- RSNA capture: Grad-CAM 0.330 → 0.333 / 0.333; variance 0.012 → 0.013 / 0.014; random 0.100 → 0.120 / 0.121; lesion only 0.695 → 0.705 / 0.713.
+
+Observations:
+- With the new cost but the weight rule, capture is almost the old value (c_i ≈ 11·B_i, so the old ranking and budget share are nearly kept; e.g. BRISC Grad-CAM 0.749 vs 0.747).
+- The gain rule moves towards cheap blocks as γ grows: at high γ a long block is almost surely damaged anyway (eps_u near 1) but costs more, so short blocks give more gain per qubit. More blocks get protected, with fewer bits each.
+- This costs BRISC Grad-CAM lesion capture at γ = 0.12 (ρ = 0.1: −0.108 [−0.121, −0.096] paired against the old table) but not RSNA (+0.003). Blocks differing between the two rules at ρ = 0.1, Grad-CAM: BRISC 5.5 (γ = 0.04) and 11.0 (γ = 0.12) per image; RSNA 3.7 and 6.9.
+
 ## Open questions
-- The paper's capture table (`results/final/capture_budget.md`, Table 7) uses c_i = B_i, the cost now superseded by D2. It is not a pilot, so it was not marked superseded. Decide whether it is recomputed with c_i = 144·ceil(B_i/12) − B_i.
+- Resolved 30 Nov 2026: Table 7 recomputed with the new cost and the gain-per-qubit rule; the paper's Section 6.3 numbers change (see the Table 7 results entry). The paper text has not been edited.
 - PneumoniaMNIST saliency has no ground truth. The hit-rate check waits for VinDr-CXR access.
 - BRISC 3-class: both models meet the "context-reliant" rule (tumour erasure changes < 50% of predictions), almost entirely because pituitary and glioma predictions survive erasure. Decide how this is stated in the paper and whether it changes the use of BRISC in E1–E7.
 - PneumoniaMNIST: test specificity (about 0.83) is much lower than validation performance (val AUC 0.999). The official test set seems to come from a different mix than train/val. The models were selected on val only and the test set was not used for tuning.

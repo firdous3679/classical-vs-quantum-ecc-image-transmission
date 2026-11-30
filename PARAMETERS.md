@@ -112,10 +112,19 @@ Z-type error probability per qubit = pZ + pY. Unprotected bit flip p_u = (1/2)(1
 | Prior error rate given to the decoder | Z-type probability pZ + pY at each gamma | pZ + pY (Z-type); pX + pY (X-type) |
 | How chosen | | rule fixed before running; `results/qldpc/decoder_sensitivity.md` (100,000 paired shots at gamma = 0.08 and 0.12) |
 
-## Selection and budget [planned, Phase 4]
+## Selection and budget [fixed, 30 Nov 2026]
 
-c_i = 144·ceil(B_i/12) − B_i; C(rho) = rho·Σ c_i; eps_u_i = 1 − (1 − p_u)^B_i; eps_p_i = 1 − (1 − P_L)^m_i, m_i = ceil(B_i/12);
-g_i = w_i (eps_u_i − eps_p_i); greedy by g_i / c_i until the budget is used (also top-K by w_i).
+| Item | Value |
+|---|---|
+| Cost of protecting block i | c_i = 144·ceil(B_i/12) − B_i extra qubits (`qmit.selection.qubit_cost`) |
+| Budget | C(rho) = rho·Σ c_i |
+| Corruption probabilities | eps_u_i = 1 − (1 − p_u)^B_i; eps_p_i = 1 − (1 − P_L)^m_i, m_i = ceil(B_i/12) |
+| P_L used | Phase 1 point estimate at each gamma (lambda = 0): 0, 4.0e−6, 1.4e−5, 1.06e−4, 4.85e−4, 1.56e−3 for gamma 0.02…0.12 (D20) |
+| Main rule | gain per qubit: rank by g_i/c_i, g_i = w_i(eps_u_i − eps_p_i) (D19) |
+| Comparison rules | weight only (rank by w_i, same cost); top-K by w_i (brief) |
+| Greedy walk | protect if it still fits, otherwise skip and keep walking (D21) |
+| Ties | one generator, seed 0, per (gamma, rho, source, rule), shared over images in test order |
+| Table 7 | rho = 0.1, 0.2, 0.3; main gamma 0.04 and 0.12; supplementary all six gamma; `scripts/final_capture_qubit.py` |
 
 ## Pilot [planned, Phase 4]
 

@@ -61,7 +61,9 @@ Reference labels (evaluator on clean JPEG-75 test images): all: no_opacity 2938,
 | 30% | expert_boxes | 0.968 [0.962, 0.973] (n=1024) | 0.960 [0.952, 0.967] (n=796) | 0.995 [0.991, 0.999] (n=228) |
 | 30% | random | 0.303 [0.297, 0.308] (n=1024) | 0.305 [0.299, 0.311] (n=796) | 0.296 [0.281, 0.309] (n=228) |
 
-## 4b. Capture, qubit budget C(rho) = rho x sum B_i, c_i = B_i (opacity images)
+## 4b. Capture, qubit budget C(rho) = rho x sum B_i, c_i = B_i (opacity images) — SUPERSEDED
+
+**SUPERSEDED (30 Nov 2026):** this section uses the old cost c_i = B_i. Current values (cost c_i = 144·ceil(B_i/12) − B_i, gain-per-qubit and weight rules, all gamma, all / AP / PA): `results/rsna/capture_budget_qubit_128.md`.
 
 | rho | Source | All | AP | PA | Protected blocks |
 |---|---|---|---|---|---|

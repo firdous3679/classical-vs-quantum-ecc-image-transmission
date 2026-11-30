@@ -33,3 +33,10 @@ Each entry: the decision, then one sentence on why. Earlier decisions (Stages 0�
 - **D17. Confidence intervals for P_L: exact Clopper–Pearson 95%; with zero failures, a one-sided 95% upper bound 1 − 0.05^(1/N).** Exact intervals stay valid for the very small counts expected at low gamma.
 - **D18. Fixed seeds: pools default_rng([2026, round(1000·gamma), round(1000·lambda)]); sensitivity check default_rng([2027, round(1000·gamma), 0]); errors sampled in chunks of 100,000.** A pool can then be rebuilt exactly and on its own.
 
+## Table 7 with the new cost (30 Nov 2026)
+
+- **D19. Table 7 uses the gain-per-qubit rule (Firdous), with the weight-only rule as a comparison; main table at gamma = 0.04 and 0.12, all six gamma in a supplementary file.** It is the rule the transmission experiments use.
+- **D20. In the gain rule, P_L is the Phase 1 point estimate at each gamma, and P_L = 0 at gamma = 0.02 (no failure in 1,000,000 codewords).** eps_p is then at most about 2e-2 while eps_u is 0.2–1, so using the upper bound instead would barely move the ranking.
+- **D21. The greedy walk skips a block that does not fit and keeps going, as in Stage 5.** "Until the budget is used" in the brief does not say what to do with a block that is too big, and skipping keeps the budget usable and the rule unchanged from earlier tables.
+- **D22. The old table is kept, renamed `results/final/capture_budget_SUPERSEDED_cost_Bi.{md,json}` and stamped SUPERSEDED; RSNA section 4b gets a SUPERSEDED note.** Firdous asked to keep the old file, and the script that makes it still checks it against Stage 5 / 6b.
+
