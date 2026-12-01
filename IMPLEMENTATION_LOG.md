@@ -602,6 +602,20 @@ Reproduce: `bash scripts/run_phase3.sh` (about 30 s). Outputs: `results/phase3/s
 - Variance vs Grad-CAM: Spearman rank correlation per image, mean −0.225 [−0.240, −0.209] (normal −0.121, pneumonia −0.287). Top-10% block sets overlap (Jaccard) 0.024 between variance and Grad-CAM, lower than random vs Grad-CAM (0.057): the two rules pick almost opposite blocks. In the six example images, variance picks blocks on sharp edges (image border, rib edges, body outline); Grad-CAM concentrates on the central lung fields.
 - Grad-CAM max vs mean top-10% sets: Jaccard 0.830. Measured directly: the two top-6 sets share 5.38 of 6 blocks on average and are identical in 48% of test images.
 
+### Phase 4 pilot — rules fixed BEFORE running (30 Nov 2026)
+Settings: DECISIONS.md D35–D46 (50 validation images, 25 normal + 25 pneumonia; γ = 0.005–0.12; ρ = 0.25, 0.5; 20 runs; shared random numbers across schemes).
+
+**Decision rules (Firdous), applied separately to each selection rule R ∈ {gain per qubit, weight}, main pipeline, headline metric = class-balanced agreement:**
+- Points: every (γ, ρ), 8 × 2 = 16.
+- **a. Works at all.** A point passes if the 95% CI of Grad-CAM_R lies entirely above the 95% CI of no protection (lower bound of Grad-CAM above upper bound of none) and entirely above the flat-image floor (class-balanced 0.5; lower bound above it). Rule a passes if at least one point passes. A = the set of passing points.
+- **Primary point p\*** = the point in A with the largest Grad-CAM_R minus no-protection agreement (point estimates); ties broken by smaller ρ, then smaller γ.
+- **b. Beats the baselines.** At p\*: the paired 95% CI of Grad-CAM_R − variance_R and of Grad-CAM_R − shuffle both lie entirely above zero.
+- **c. Reads the image.** At p\*: the paired 95% CI of Grad-CAM_R − fixed map_R lies entirely above zero.
+- If a fails, b and c are reported at the point with the largest Grad-CAM_R − none difference and marked "not applicable".
+- Also reported, not used for the verdict: b and c at every point in A.
+
+Nothing in the pilot changes these rules after the results are seen.
+
 ## Open questions
 - Resolved 30 Nov 2026: Phase 4 adds a checksum + interpolation variant (D29), gamma 0.005 and 0.01 (D30) and the intact / concealed / silent block shares (D31).
 - Resolved 30 Nov 2026: Table 7 recomputed with the new cost and the gain-per-qubit rule; the paper's Section 6.3 numbers change (see the Table 7 results entry). The paper text has not been edited.
