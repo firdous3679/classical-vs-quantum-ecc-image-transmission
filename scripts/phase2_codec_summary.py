@@ -35,7 +35,7 @@ def q5(x):
 
 
 def pool(g):
-    return np.load(OUTPUTS / "qldpc" / f"pool_g{g:.2f}_l0.00.npz")["flips_z"]
+    return q.load_pool(g)
 
 
 def channel_job(args):

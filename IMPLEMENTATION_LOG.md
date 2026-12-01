@@ -616,7 +616,28 @@ Settings: DECISIONS.md D35–D46 (50 validation images, 25 normal + 25 pneumonia
 
 Nothing in the pilot changes these rules after the results are seen.
 
+### Phase 4 pilot — results (30 Nov 2026). PILOT, validation images
+Reproduce: `bash scripts/run_phase4.sh` (about 5 min). Outputs: `results/phase4/pilot_report.md` (verdicts, headline tables), `tables_main.md`, `tables_checksum.md`, `quality.md`, `summary.json`; figures `figures/phase4_agreement.png`, `phase4_per_class.png`, `phase4_block_fate.png`. Raw: `outputs/phase4/pilot_sim.npz`.
+- Smoke test first (2 images, 2 γ, 2 runs). Budgets checked: qubits used never exceed the budget; the checksum pipeline pays its 1,024 qubits from the budget.
+- Reference labels on the 50 images equal the ground truth (25 / 25). Flat-image floor: every flat image is called pneumonia, so class-balanced floor 0.50.
+- New pools: γ = 0.005 and 0.01, 0 failures in 1,000,000 codewords each (P_L < 3.0e−6).
+
+**Decision rules (main pipeline):**
+- Gain rule: a PASS (12 of 16 points); primary point γ = 0.12, ρ = 0.5: Grad-CAM 0.996 [0.992, 0.999] vs none 0.699 [0.657, 0.742]. b PASS: − variance +0.116 [+0.083, +0.151], − shuffle +0.096 [+0.064, +0.129]. c PASS: − fixed map +0.018 [+0.006, +0.034]. Across the 12 points passing a: b holds at 11, c at 6.
+- Weight rule: a PASS (12 of 16); same primary point: Grad-CAM 0.997 [0.993, 1.000]. b PASS: +0.105 [+0.074, +0.136] and +0.097 [+0.063, +0.132]. c PASS: +0.018 [+0.003, +0.037]. b at 11, c at 8 of the 12 points.
+- The 4 points failing a are γ ≤ 0.01 (and similar): no protection already agrees 0.99 there.
+
+**Other results:**
+- Gain vs weight rule, same source: no difference for Grad-CAM (every paired CI includes 0 at γ = 0.04–0.12). The fixed map does worse under the gain rule at ρ = 0.25 (−0.022 at γ = 0.08, −0.034 at γ = 0.12).
+- The fixed map gets most of the way: it reaches 69–85% of Grad-CAM's gain over no protection at ρ = 0.25 (γ = 0.04–0.12), and 94–96% at ρ = 0.5. The image-specific part of Grad-CAM is clearest at ρ = 0.25, γ = 0.12: +0.075 [+0.042, +0.109] (gain rule).
+- Variance is no better than shuffle (ρ = 0.25, γ = 0.12: variance/gain 0.75, shuffle 0.76).
+- Damage falls almost entirely on normal images (flat or damaged images look like pneumonia to the evaluator): with no protection at γ = 0.12, normal 0.43, pneumonia 0.96.
+- McNemar (secondary; image × run pairs), Grad-CAM vs variance at ρ = 0.25, gain rule: 63 vs 3 discordant pairs at γ = 0.04, 159 vs 11 at 0.08, 201 vs 16 at 0.12 (p < 1e−14).
+- **Checksum variant is worse than the main pipeline** at every γ ≥ 0.04 (ρ = 0.25, Grad-CAM gain: 0.921 vs 0.989 at γ = 0.04; 0.675 vs 0.939 at γ = 0.12). It removes silent blocks completely (missed damage 0) but conceals many more blocks, including good ones: false-alarm rate 3–39% (the 16 checksum bits are themselves damaged). No-checksum stays the main pipeline (D29).
+
 ## Open questions
+- Phase 4 pilot: choose the paper's main selection rule (D23). Pilot: gain and weight rules are statistically the same for Grad-CAM; the fixed map does worse under the gain rule at ρ = 0.25.
+- Phase 4 pilot: the fixed-map control reaches most of Grad-CAM's gain; decide how the paper states what is image-specific.
 - Resolved 30 Nov 2026: Phase 4 adds a checksum + interpolation variant (D29), gamma 0.005 and 0.01 (D30) and the intact / concealed / silent block shares (D31).
 - Resolved 30 Nov 2026: Table 7 recomputed with the new cost and the gain-per-qubit rule; the paper's Section 6.3 numbers change (see the Table 7 results entry). The paper text has not been edited.
 - PneumoniaMNIST saliency has no ground truth. The hit-rate check waits for VinDr-CXR access.

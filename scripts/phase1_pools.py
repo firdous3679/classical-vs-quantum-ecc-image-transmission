@@ -6,8 +6,9 @@ decode Z-type errors with Hx (data bits) and X-type errors with Hz (for complete
 Decoder settings come from results/qldpc/decoder_sensitivity.json (final_settings).
 
 Usage: python scripts/phase1_pools.py [--shots N] [--workers W] [--smoke]
-Writes outputs/qldpc/pool_g<gamma>_l<lambda>.npz (git-ignored), results/qldpc/pl_curve.{md,json},
-figures/pl_curve.png
+       python scripts/phase1_pools.py --gammas 0.005 0.01 --tag low_gamma      # extra pools for the pilot (D30)
+Writes outputs/qldpc/pool_g<gamma>_l<lambda>.npz (three decimals, git-ignored), results/qldpc/pl_curve[_<tag>].{md,json},
+figures/pl_curve[_<tag>].png
 """
 import argparse
 import json
@@ -59,10 +60,12 @@ def main():
     ap.add_argument("--shots", type=int, default=1_000_000)
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--gammas", type=float, nargs="+", default=None)
+    ap.add_argument("--tag", default="")
     a = ap.parse_args()
-    gammas = GAMMAS[-1:] if a.smoke else GAMMAS
+    gammas = a.gammas or (GAMMAS[-1:] if a.smoke else GAMMAS)
     shots = 2_000 if a.smoke else a.shots
-    sfx = "_smoke" if a.smoke else ""
+    sfx = (f"_{a.tag}" if a.tag else "") + ("_smoke" if a.smoke else "")
     sens = json.load(open(RESULTS / "qldpc" / "decoder_sensitivity.json"))
     settings = sens["final_settings"]
     Hx, Hz = q.bb_code()
@@ -75,7 +78,7 @@ def main():
         for g in gammas:
             t = time.time()
             fz, fx, cz = pool(Hx, Hz, Lx, Lz, g, lam, shots, settings, a.workers)
-            np.savez_compressed(OUTPUTS / "qldpc" / f"pool_g{g:.2f}_l{lam:.2f}{sfx}.npz", flips_z=fz, flips_x=fx,
+            np.savez_compressed(q.pool_path(g, lam, "_smoke" if a.smoke else ""), flips_z=fz, flips_x=fx,
                                 bp_converged_z=cz, gamma=g, lam=lam, shots=shots, seed=[POOL_SEED, round(1000 * g),
                                 round(1000 * lam)], settings=json.dumps(settings), git_commit=git_commit())
             nbits = q.popcount16(fz)
@@ -104,7 +107,7 @@ def main():
          "| gamma | p_u = Z-type prob. per qubit | P_L, Z-type (data bits) | Per-bit flip rate | Unprotected 12-bit group "
          "| X-type prob. per qubit | P_L, X-type | BP converged |", "|---|---|---|---|---|---|---|---|"]
     for e in res["results"].values():
-        L.append(f"| {e['gamma']:.2f} | {e['p_u']:.5f} | {fmt(e['P_L_z'])} | {e['per_bit_flip_rate_z']:.2e} | "
+        L.append(f"| {e['gamma']:g} | {e['p_u']:.5f} | {fmt(e['P_L_z'])} | {e['per_bit_flip_rate_z']:.2e} | "
                  f"{e['unprotected_12_bit_group_failure']:.4f} | {e['p_x_type_per_qubit']:.3f} | {fmt(e['P_L_x'])} | "
                  f"{e['bp_converged_share_z']:.4f} |")
     (out / f"pl_curve{sfx}.md").write_text("\n".join(L) + "\n")

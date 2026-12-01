@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "git_commit": "2dedb402677999a3e805a6729671c768c26a6346-dirty",
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.4.6",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "code": "[[144,12,12]] bivariate bicycle (l=12, m=6)",
+  "decoder": {
+    "bp_method": "minimum_sum",
+    "max_iter": 1000,
+    "ms_scaling_factor": 0.9,
+    "schedule": "serial",
+    "osd_method": "OSD_CS",
+    "osd_order": 10
+  },
+  "shots": 1000000,
+  "pool_seed_rule": "default_rng([2026, round(1000*gamma), round(1000*lambda)])",
+  "sample_chunk": 100000,
+  "results": {
+    "gamma=0.005/lambda=0.0": {
+      "gamma": 0.005,
+      "lambda": 0.0,
+      "p_z_type_per_qubit": 0.0012515664184999653,
+      "p_x_type_per_qubit": 0.0025,
+      "p_u": 0.0012515664184999387,
+      "P_L_z": {
+        "value": 0.0,
+        "failures": 0,
+        "shots": 1000000,
+        "ci95_low": 0.0,
+        "ci95_high": 2.9957277863923437e-06,
+        "zero_failures_one_sided_upper_bound": true
+      },
+      "P_L_x": {
+        "value": 0.0,
+        "failures": 0,
+        "shots": 1000000,
+        "ci95_low": 0.0,
+        "ci95_high": 2.9957277863923437e-06,
+        "zero_failures_one_sided_upper_bound": true
+      },
+      "per_bit_flip_rate_z": 0.0,
+      "mean_flipped_bits_given_failure_z": null,
+      "bp_converged_share_z": 1.0,
+      "unprotected_12_bit_group_failure": 0.01491584349376307,
+      "seconds": 34.19135522842407
+    },
+    "gamma=0.01/lambda=0.0": {
+      "gamma": 0.01,
+      "lambda": 0.0,
+      "p_z_type_per_qubit": 0.0025062814466900152,
+      "p_x_type_per_qubit": 0.005,
+      "p_u": 0.0025062814466900174,
+      "P_L_z": {
+        "value": 0.0,
+        "failures": 0,
+        "shots": 1000000,
+        "ci95_low": 0.0,
+        "ci95_high": 2.9957277863923437e-06,
+        "zero_failures_one_sided_upper_bound": true
+      },
+      "P_L_x": {
+        "value": 0.0,
+        "failures": 0,
+        "shots": 1000000,
+        "ci95_low": 0.0,
+        "ci95_high": 2.9957277863923437e-06,
+        "zero_failures_one_sided_upper_bound": true
+      },
+      "per_bit_flip_rate_z": 0.0,
+      "mean_flipped_bits_given_failure_z": null,
+      "bp_converged_share_z": 1.0,
+      "unprotected_12_bit_group_failure": 0.029664245901953268,
+      "seconds": 35.742013931274414
+    }
+  }
+}

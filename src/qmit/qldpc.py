@@ -202,3 +202,15 @@ def decode_flips(H: np.ndarray, L: np.ndarray, E: np.ndarray, prior: float, sett
 def popcount16(x: np.ndarray) -> np.ndarray:
     x = np.asarray(x, np.uint16)
     return np.unpackbits(x.view(np.uint8).reshape(-1, 2), axis=1).sum(1)
+
+
+def pool_path(gamma: float, lam: float = 0.0, suffix: str = ""):
+    """File of the codeword pool for (gamma, lambda); three decimals so 0.005 and 0.01 cannot collide (D46)."""
+    from .utils import OUTPUTS
+    return OUTPUTS / "qldpc" / f"pool_g{gamma:.3f}_l{lam:.3f}{suffix}.npz"
+
+
+def load_pool(gamma: float, lam: float = 0.0) -> np.ndarray:
+    """12-bit flip patterns (uint16) of the 1,000,000 Z-type codewords for (gamma, lambda)."""
+    return np.load(pool_path(gamma, lam))["flips_z"]
+

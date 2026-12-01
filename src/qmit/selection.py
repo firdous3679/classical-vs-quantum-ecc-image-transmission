@@ -120,3 +120,16 @@ def select_shuffle_rows(U: np.ndarray, B: np.ndarray, rho: float, rows) -> np.nd
         sel[i] = select_in_order(np.argsort(-U[i].ravel(), kind="stable"), c, rho * c.sum())
     return sel
 
+
+def select_topk(w: np.ndarray, cost: np.ndarray, budget: float, tie_rng: np.random.Generator) -> np.ndarray:
+    """Top-K by weight (brief): protect the highest-weight blocks in order and stop at the first block that no
+    longer fits (unlike the greedy walk, which skips it and keeps going). Implemented, not used in the pilot (D45)."""
+    sel = np.zeros(len(w), bool)
+    left = budget
+    for i in ranking(w, tie_rng):
+        if cost[i] > left:
+            break
+        sel[i] = True
+        left -= cost[i]
+    return sel
+

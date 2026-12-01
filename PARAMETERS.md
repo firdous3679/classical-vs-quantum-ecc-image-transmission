@@ -138,7 +138,17 @@ Z-type error probability per qubit = pZ + pY. Unprotected bit flip p_u = (1/2)(1
 | Ties | one generator, seed 0, per (gamma, rho, source, rule), shared over images in test order |
 | Table 7 | rho = 0.1, 0.2, 0.3; main gamma 0.04 and 0.12; supplementary all six gamma; `scripts/final_capture_qubit.py` |
 
-## Pilot [planned, Phase 4]
+## Pilot [fixed and run, Phase 4]
 
-50 test images balanced across the two classes; 20 channel runs each; gamma 0.02–0.12, lambda 0; rho = 0.25 and 0.5; schemes: none, full, random, variance, saliency.
-Metrics: class-balanced agreement, per-class agreement, flat-image floor (headline, D5); plain agreement with McNemar's test (saliency vs variance); AUC; PSNR and SSIM against the original and the clean JPEG decode; 95% bootstrap CIs over images (2000 resamples, seed 12345).
+| Item | Value |
+|---|---|
+| Images | 50 PneumoniaMNIST **validation** images, 25 normal + 25 pneumonia (seed 0); test set untouched (D35) |
+| Noise | gamma 0.005, 0.01, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12; lambda 0; P_L from 1,000,000-codeword pools (P_L = 0 at gamma ≤ 0.02) |
+| Budgets | rho = 0.25, 0.5 of Σ c_i; none (rho 0) and full (rho 1) as references |
+| Runs | 20 per (image, gamma), shared random numbers across schemes and pipelines: default_rng([2029, validation index, round(10000·gamma), run]) (D41) |
+| Sources × rules | Grad-CAM, variance, random (seed 1), fixed map (training-set mean Grad-CAM, D36) × gain / weight; shuffle (rule-free) |
+| Pipelines | main: syntax-only detection + edge interpolation; checksum: CRC-16/CCITT-FALSE on the quantum channel + edge interpolation (D40) |
+| Checksum cost | 16 qubits per block paid from the protection budget (budget rho·Σc_i − 1,024); c'_i = 144·ceil((B_i+16)/12) − (B_i+16) |
+| Grad-CAM map | 8x8 before upsampling (D38) |
+| Metrics | D44; bootstrap 2000 resamples of images, seed 12345, paired across schemes |
+| Decision rules | a, b, c in IMPLEMENTATION_LOG.md (Phase 4), fixed before running |

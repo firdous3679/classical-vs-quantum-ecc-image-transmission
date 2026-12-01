@@ -20,6 +20,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from .conceal import conceal
+from .crc import WIDTH as CRC_BITS, crc16_bits
 from .jpegblocks import EncodedImage, decode_image
 from .selection import CODE_K, codewords
 
@@ -75,3 +76,84 @@ def transmit(enc: EncodedImage, protect: np.ndarray, p_u: float, pool_flips: np.
         rx.append(bits ^ flips)
     img, ok = decode_image(enc, rx)
     return Received(conceal(img, ok, fill), ok, corrupted, np.asarray(protect, bool).copy())
+
+
+# ---------------------------------------------------------------- shared random numbers (Phase 4, D41)
+
+
+@dataclass
+class ChannelDraw:
+    """One draw of the channel for one image: for every block, the flips its bits would suffer if unprotected
+    (enough for payload + checksum) and the pool indices of the codewords it would use if protected
+    (enough for payload + checksum). Every scheme uses the same draw, so schemes differ only in what they protect."""
+    unprotected_flips: list      # per block: uint8 array, length B_i + 16
+    codeword_index: list         # per block: int array, length ceil((B_i + 16) / 12)
+
+
+def draw_channel(enc: EncodedImage, p_u: float, pool_size: int, rng: np.random.Generator) -> ChannelDraw:
+    fl, cw = [], []
+    for bits in enc.block_bits:
+        n = len(bits) + CRC_BITS
+        fl.append((rng.random(n) < p_u).astype(np.uint8))
+        cw.append(rng.integers(0, pool_size, -(-n // CODE_K)))
+    return ChannelDraw(fl, cw)
+
+
+def _codeword_flips(n_bits: int, idx: np.ndarray, pool_flips: np.ndarray) -> np.ndarray:
+    m = -(-n_bits // CODE_K)
+    pat = pool_flips[idx[:m]].astype(np.uint16)
+    return ((pat[:, None] >> np.arange(CODE_K, dtype=np.uint16)) & 1).astype(np.uint8).ravel()[:n_bits]
+
+
+@dataclass
+class Delivered:
+    image: np.ndarray            # what the classifier sees
+    accepted: np.ndarray         # blocks the receiver keeps (not concealed)
+    payload_damaged: np.ndarray  # at least one payload bit flipped
+    check_damaged: np.ndarray    # at least one checksum bit flipped (checksum pipeline only)
+
+    @property
+    def intact(self):
+        return self.accepted & ~self.payload_damaged
+
+    @property
+    def concealed(self):
+        return ~self.accepted
+
+    @property
+    def silent(self):
+        return self.accepted & self.payload_damaged
+
+
+def _sent_crc(enc: EncodedImage, i: int) -> np.ndarray:
+    """CRC of block i as sent (cached on the encoded image)."""
+    if not hasattr(enc, "_crc"):
+        enc._crc = [crc16_bits(b) for b in enc.block_bits]
+    return enc._crc[i]
+
+
+def deliver(enc: EncodedImage, protect: np.ndarray, draw: ChannelDraw, pool_flips: np.ndarray,
+            checksum: bool = False, fill: str = "interp") -> Delivered:
+    """Send one image with a given protection mask and channel draw.
+    checksum=False: main pipeline, a block is concealed only if it fails to decode.
+    checksum=True : each block carries its 16-bit CRC on the quantum channel (inside its codewords when protected);
+                    a block is concealed if it fails to decode or the received CRC does not match the received payload."""
+    nb = len(enc.block_bits)
+    rx, pdam, cdam, crc_ok = [], np.zeros(nb, bool), np.zeros(nb, bool), np.ones(nb, bool)
+    for i, bits in enumerate(enc.block_bits):
+        B = len(bits)
+        n = B + (CRC_BITS if checksum else 0)
+        f = _codeword_flips(n, draw.codeword_index[i], pool_flips) if protect[i] else draw.unprotected_flips[i][:n]
+        payload = bits ^ f[:B]
+        pdam[i] = bool(f[:B].any())
+        if checksum:
+            cdam[i] = bool(f[B:].any())
+            if pdam[i]:      # payload changed: recompute its CRC and compare with the received CRC bits
+                crc_ok[i] = np.array_equal(crc16_bits(payload), _sent_crc(enc, i) ^ f[B:])
+            else:            # payload intact: its CRC equals the sent one, so it matches iff no CRC bit flipped
+                crc_ok[i] = not cdam[i]
+        rx.append(payload)
+    img, ok = decode_image(enc, rx)
+    accepted = ok & crc_ok
+    return Delivered(conceal(img, accepted, fill), accepted, pdam, cdam)
+
