@@ -635,8 +635,46 @@ Reproduce: `bash scripts/run_phase4.sh` (about 5 min). Outputs: `results/phase4/
 - McNemar (secondary; image × run pairs), Grad-CAM vs variance at ρ = 0.25, gain rule: 63 vs 3 discordant pairs at γ = 0.04, 159 vs 11 at 0.08, 201 vs 16 at 0.12 (p < 1e−14).
 - **Checksum variant is worse than the main pipeline** at every γ ≥ 0.04 (ρ = 0.25, Grad-CAM gain: 0.921 vs 0.989 at γ = 0.04; 0.675 vs 0.939 at γ = 0.12). It removes silent blocks completely (missed damage 0) but conceals many more blocks, including good ones: false-alarm rate 3–39% (the 16 checksum bits are themselves damaged). No-checksum stays the main pipeline (D29).
 
+## PLAN for the full experiments (proposed 30 Nov 2026; waiting for Firdous's OK — nothing has run on the test set)
+Fixed by Firdous: weight rule = main rule, gain per qubit = comparison (D47); no-checksum = main pipeline, checksum = negative finding (D48).
+
+**1. Primary analysis (fixed in advance)**
+- Primary point: **γ = 0.12, ρ = 0.25**, weight rule, main pipeline, headline metric class-balanced agreement.
+- Primary comparisons at that point: Grad-CAM − variance, Grad-CAM − shuffle, Grad-CAM − fixed map (paired 95% CIs over images). Each reported whatever its outcome; a comparison "holds" if its CI lies above zero.
+- Secondary: ρ = 0.1 and 0.5 (0.5 near the ceiling), all γ = 0.005, 0.01, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12, the gain rule, per-class agreement, AUC, PSNR / SSIM (against the original and the JPEG decode), block fates (intact / concealed / silent).
+
+**2. Schemes** (every table): no protection, full protection, shuffle, variance, **fixed map (named baseline)**, Grad-CAM. Variance, fixed map and Grad-CAM under the weight rule (main) and the gain rule (comparison). 23 settings per (image, γ, run): none, full, shuffle × 3 ρ, 3 sources × 2 rules × 3 ρ.
+
+**3. Datasets**
+- PneumoniaMNIST: the 624 test images (234 normal, 390 pneumonia).
+- BRISC 3-class (glioma, meningioma, pituitary): the 860 test images, 128 px, head crop, 256 blocks per image. Already in this folder:
+  - Data: `datasets/brisc2025` (classification and segmentation tasks); cleaned index and 3-class split (train 3,312 / val 585 / test 860); a tumour mask for every image (Stage 3c).
+  - Models: sender `brisc3_sender_resnet18` (block-aligned ResNet-18, seed 0, Grad-CAM grid 16x16 = one cell per block); evaluator `brisc3_evaluator_densenet121` (seed 1); second evaluator `brisc3_evaluator2_efficientnet_b0` (seed 2, Stage 7b). All trained on JPEG-75 images.
+  - Block weights for the test images: Grad-CAM, variance, tumour mask (`outputs/importance/brisc3_test.npz`, Stage 4).
+  - Codeword pools: shared with PneumoniaMNIST (the channel does not depend on the image).
+- Missing for BRISC, to build before the test run:
+  - The fixed map (mean sender Grad-CAM over the 3,312 training images, 16x16 block weights).
+  - The pilot script generalised to 128 px, 256 blocks and 3 classes (block counts, side channel, class-balanced agreement over 3 classes, floor 1/3, a per-class column for each class).
+  - A short BRISC validation smoke run (about 30 validation images) to catch problems, since BRISC has had no real-code pilot. Nothing is tuned on it.
+- Known BRISC caveat (Stage 3d): both BRISC models rely partly on context outside the tumour (glioma and pituitary predictions survive tumour erasure). Meningioma is reported separately as before (decision 14).
+
+**4. Second evaluator:** EfficientNet-B0 (seed 2, Stage 7b) for both datasets, run on the same received images as DenseNet-121 (predictions only, no extra channel simulation). Clean test AUC: PneumoniaMNIST 0.975, BRISC 1.000 (DenseNet: 0.990, 0.999). Note: with the ideal-code pilot (Stage 7b) PneumoniaMNIST failed the go/no-go with this evaluator.
+
+**5. Statistics**
+- Confirmed in code (`scripts/stage7_summary.py`, class `Stats`, reused by `phase4_summary.py`): the bootstrap draws **images** with replacement (2000 resamples, seed 12345); each image's value is first averaged over its 20 runs, and AUC is computed per run and averaged before resampling. Image-runs are never resampled. The same resamples are used for every scheme, so differences are paired.
+- **McNemar's test: one outcome per image** = the image agrees in a strict majority of its runs (at least 11 of 20; exactly 10 of 20 counts as not agreeing). Exact binomial test on the discordant images. (The pilot's McNemar used image × run pairs; it will not be used again.)
+
+**6. Estimated run time** (from measurements on validation images; 12 worker processes on the M4 Max)
+- Measured: one transmission (decode, concealment, 2 SSIM) 5.2 ms (PneumoniaMNIST) and 19.3 ms (BRISC) on one core; the pilot achieved 0.83 ms per transmission in wall time with 12 workers, DenseNet predictions included. Prediction speed: BRISC DenseNet 1,461 images/s, BRISC EfficientNet 4,154 images/s, PneumoniaMNIST EfficientNet 13,982 images/s.
+- PneumoniaMNIST: 624 × 8 γ × 20 runs × 23 = 2.30 million transmissions ≈ 32 min, plus 3 min for the second evaluator ≈ **35 min**.
+- BRISC: 860 × 8 × 20 × 23 = 3.16 million transmissions ≈ 2.7 h, plus predictions (DenseNet ≈ 36 min, EfficientNet ≈ 13 min, partly overlapping) ≈ **3–3.5 h**.
+- BRISC fixed map and validation smoke run: about 15 min. **Total about 4–4.5 hours.**
+- Optional, not in the plan unless Firdous asks: lesion-only on BRISC as an upper-bound reference (6 more settings, about +50 min); confirming the checksum result on the test sets at ρ = 0.25 (about +8 min PneumoniaMNIST, +45 min BRISC).
+
+**7. Disclosure: test-set history.** The test sets are not untouched. The superseded ideal-code pilots drew images from them: Stage 5 (50 PneumoniaMNIST and 50 BRISC meningioma test images) and Stage 7 / 7b (200 test images per dataset). Clean classifier results, the Stage 3–4 checks and Table 7 (capture, no classifier) also use the test sets. Decisions 11–14 (headline metric, concealment rule, detection) were made after the Stage 5 test pilot; the selection rule (D47) was chosen on validation images only. Proposal: run as planned and state this history in the paper.
+
 ## Open questions
-- Phase 4 pilot: choose the paper's main selection rule (D23). Pilot: gain and weight rules are statistically the same for Grad-CAM; the fixed map does worse under the gain rule at ρ = 0.25.
+- Resolved 30 Nov 2026: main selection rule = weight rule (D47); checksum = negative finding (D48).
 - Phase 4 pilot: the fixed-map control reaches most of Grad-CAM's gain; decide how the paper states what is image-specific.
 - Resolved 30 Nov 2026: Phase 4 adds a checksum + interpolation variant (D29), gamma 0.005 and 0.01 (D30) and the intact / concealed / silent block shares (D31).
 - Resolved 30 Nov 2026: Table 7 recomputed with the new cost and the gain-per-qubit rule; the paper's Section 6.3 numbers change (see the Table 7 results entry). The paper text has not been edited.

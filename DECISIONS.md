@@ -82,3 +82,8 @@ Each entry: the decision, then one sentence on why. Earlier decisions (Stages 0â
 - **D45. Top-K by w_i (brief) is implemented and tested (protect the highest-weight blocks until the next one does not fit, then stop) but not run in the pilot, which uses the two rules of D23.**
 - **D46. P_L at gamma = 0.005 and 0.01 comes from their own 1,000,000-codeword pools (D30), built with the Phase 1 decoder settings and seed rule; pool files are named with three decimals (`pool_g0.005_l0.000.npz`) so 0.005 and 0.01 cannot collide.**
 
+## After the Phase 4 pilot (Firdous, 30 Nov 2026)
+
+- **D47. The paper's main selection rule is the weight rule (rank blocks by w_i, new cost c_i, greedy with skipping); gain per qubit is kept as a comparison.** In the pilot the two were statistically the same for Grad-CAM, and the weight rule is simpler.
+- **D48. No-checksum (syntax-only detection + edge interpolation) stays the main pipeline; the checksum variant is reported as a negative finding.** In the pilot it removed every silent block but concealed so many blocks, good ones included (false alarms 3â€“39%), that agreement fell at every gamma from 0.04.
+
