@@ -600,7 +600,7 @@ Reproduce: `bash scripts/run_phase3.sh` (about 30 s). Outputs: `results/phase3/s
 - Clean test results (JPEG-75): sender accuracy 0.939 [0.920, 0.957], AUC 0.986 [0.976, 0.993]; evaluator accuracy 0.944 [0.926, 0.962], AUC 0.990 [0.984, 0.995]. Specificity is the weak point for both (0.863). Same as Stage 2: 0 labels differ, probabilities within 3e−8.
 - Block weights equal to Stage 4 (largest difference 0).
 - Variance vs Grad-CAM: Spearman rank correlation per image, mean −0.225 [−0.240, −0.209] (normal −0.121, pneumonia −0.287). Top-10% block sets overlap (Jaccard) 0.024 between variance and Grad-CAM, lower than random vs Grad-CAM (0.057): the two rules pick almost opposite blocks. In the six example images, variance picks blocks on sharp edges (image border, rib edges, body outline); Grad-CAM concentrates on the central lung fields.
-- Grad-CAM max vs mean top-10% sets: Jaccard 0.830 (the "max" option would change about one block in six).
+- Grad-CAM max vs mean top-10% sets: Jaccard 0.830. Measured directly: the two top-6 sets share 5.38 of 6 blocks on average and are identical in 48% of test images.
 
 ## Open questions
 - Resolved 30 Nov 2026: Phase 4 adds a checksum + interpolation variant (D29), gamma 0.005 and 0.01 (D30) and the intact / concealed / silent block shares (D31).
