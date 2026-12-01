@@ -58,7 +58,14 @@ Both: ImageNet weights, first conv summed to 1 channel, input scaled to [0, 1] a
 | Run name | `pn_sender_resnet18_jpeg75` | `pn_evaluator_densenet121_jpeg75` |
 | Role | Grad-CAM importance maps (sender only) | diagnosis agreement only; never builds a map |
 
-Grad-CAM: predicted class, layer4, bilinear upsampling to 64x64, divided by its maximum. Block weight w_i = mean of the map over block i (max kept as an option).
+Grad-CAM: predicted class, layer4, bilinear upsampling to 64x64, divided by its maximum (D32). Block weight w_i = mean of the map over block i (max kept as an option). Variance: pixel variance of each block, divided by the image's largest block variance (mean = max per block). Random: uniform weights, seed 1, one per block (D34). Maps built on the noise-free Phase 2 decode of the test images (D33); file `outputs/importance/pneumoniamnist_phase3.npz`.
+
+Clean test results on JPEG-75 decoded test images (624; `results/phase3/summary.md`):
+
+| | Accuracy | AUC | Sensitivity (pneumonia) | Specificity (normal) |
+|---|---|---|---|---|
+| Sender | 0.939 [0.920, 0.957] | 0.986 [0.976, 0.993] | 0.985 [0.971, 0.995] | 0.863 [0.817, 0.908] |
+| Evaluator | 0.944 [0.926, 0.962] | 0.990 [0.984, 0.995] | 0.992 [0.983, 1.000] | 0.863 [0.818, 0.909] |
 
 ## Image codec [fixed]
 

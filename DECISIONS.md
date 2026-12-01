@@ -61,3 +61,9 @@ Each entry: the decision, then one sentence on why. Earlier decisions (Stages 0â
 - **D30. The pilot noise levels include gamma = 0.005 and 0.01, each with its own 1,000,000-codeword pool** (built with the Phase 1 seeds rule and decoder settings).
 - **D31. For every scheme, report the share of blocks that reach the classifier intact, concealed (lost and filled in) and silently wrong (damaged but decoded), next to the agreement numbers.**
 
+## Phase 3 (classifiers and importance maps)
+
+- **D32. Grad-CAM targets the sender's predicted class**, read from layer4 (one cell per 8x8 block), upsampled bilinearly and divided by its maximum (as in Stage 4). The sender does not know the true label at transmission time; the predicted class is what it can explain.
+- **D33. Phase 3 evaluates both models, and builds the maps, on test images passed through the Phase 2 codec with no noise.** These are exactly Pillow's JPEG-75 images (checked), so the Stage 2 results and Stage 4 weights are reproduced exactly; the new file `outputs/importance/pneumoniamnist_phase3.npz` (Grad-CAM mean and max, variance, random seed 1) is the input to Phase 4.
+- **D34. The random source stores one uniform weight per block (seed 1, array 624 x 8 x 8).** It is the same rule as in Table 7 (D24), so "random" and "shuffle" in Phase 4 use these numbers.
+
