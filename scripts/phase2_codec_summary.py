@@ -121,7 +121,12 @@ def main():
          f"| Codewords per block m_i = ceil(B_i/12) | {f(bb['codewords_m_i'])} |",
          f"| Cost to protect c_i = 144 m_i − B_i (qubits) | {f(bb['cost_c_i'])} |",
          f"| Cost to protect the whole image, Σ c_i | {f(bb['full_protection_cost_per_image'])} |",
-         f"\nMean c_i / B_i = {bb['c_i_over_B_i_mean']:.2f} (protecting a block costs about this many extra qubits per bit).\n",
+         f"\nMean c_i / B_i = {bb['c_i_over_B_i_mean']:.2f} (protecting a block costs about this many extra qubits per bit).",
+         f"\nThe medians above are medians of separate quantities. A block of median length ({bb['B_i']['median']:.0f} bits) "
+         f"needs {int(codewords(np.array([int(bb['B_i']['median'])]))[0])} codewords and costs "
+         f"{int(qubit_cost(np.array([int(bb['B_i']['median'])]))[0])} qubits; the median cost over all blocks is "
+         f"{bb['cost_c_i']['median']:.0f}. They differ because c_i is not monotone in B_i: inside each 12-bit step it falls "
+         "by one qubit per extra bit, then jumps by 143 when one more codeword is needed.\n",
          "## Side channel (error-free, classical; overhead per image)\n",
          f"- Protection mask: {sc['mask_bits']} bits. Block lengths: {sc['length_field_bits']} bits each (enough for any "
          f"block under these tables: B_i ≤ {res['side_channel']['max_block_bits_bound']}), {sc['length_bits']} bits.",

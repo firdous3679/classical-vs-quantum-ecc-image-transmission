@@ -591,8 +591,11 @@ Reproduce: `bash scripts/run_phase2.sh` (about 1 min). Outputs: `results/codec/s
   - Full protection: corrupted share 0 (γ = 0.02) to 1.2e−2 (γ = 0.12), matching what P_L predicts (1.19e−2 at γ = 0.12).
 - Figure: two test images at γ = 0.04 and 0.12 without protection; silent blocks show as stripes and dark patches that concealment cannot touch.
 
+### Phase 2 report correction (30 Nov 2026)
+- The Phase 2 chat report said "a median block has 87 bits and needs 1,058 extra qubits". Wrong pairing: a block of median length (87 bits) costs 8 × 144 − 87 = 1,065; 1,058 is the median of c_i over all 39,936 test blocks. They differ because c_i is not monotone in B_i (85 bits → 1,067, 96 bits → 1,056, 97 bits → 1,199). `results/codec/summary.md` now states both (script updated; all other numbers unchanged).
+
 ## Open questions
-- Phase 2: with syntax-only detection, 72–81% of corrupted unprotected blocks are silent (decode with wrong pixels). The checksum ablation (Stage 5 run B) would catch them but showed worse agreement with flat fill. Decide whether Phase 4 also runs a checksum + interpolation variant as an ablation.
+- Resolved 30 Nov 2026: Phase 4 adds a checksum + interpolation variant (D29), gamma 0.005 and 0.01 (D30) and the intact / concealed / silent block shares (D31).
 - Resolved 30 Nov 2026: Table 7 recomputed with the new cost and the gain-per-qubit rule; the paper's Section 6.3 numbers change (see the Table 7 results entry). The paper text has not been edited.
 - PneumoniaMNIST saliency has no ground truth. The hit-rate check waits for VinDr-CXR access.
 - BRISC 3-class: both models meet the "context-reliant" rule (tumour erasure changes < 50% of predictions), almost entirely because pituitary and glioma predictions survive erasure. Decide how this is stated in the paper and whether it changes the use of BRISC in E1–E7.

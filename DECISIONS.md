@@ -55,3 +55,9 @@ Each entry: the decision, then one sentence on why. Earlier decisions (Stages 0â
 - **D27. A protected block takes m_i = ceil(B_i/12) codewords drawn uniformly with replacement from the 1,000,000-codeword pool for that (gamma, lambda); bit j of codeword g flips block bit 12g + j; flips on padding bits are dropped.** The channel does not depend on the image (brief), so drawing from a large simulated pool is equivalent to simulating the code for every block, and much faster.
 - **D28. Detection stays syntax-only (D4): a block is concealed only if it fails to decode.** Measured in Phase 2: without protection this catches 19â€“28% of corrupted blocks; the rest decode with wrong pixels and are kept. This is reported, not changed, because Firdous fixed the main pipeline (decision 13 and D4).
 
+## Instructions for the Phase 4 pilot (Firdous, 30 Nov 2026)
+
+- **D29. Add a checksum + edge-interpolation variant as an extra comparison; the no-checksum pipeline stays the main one until Firdous has seen the results.** The checksum bits travel on the quantum channel with their block (not on the side channel), so they can be damaged too, and they are counted in the qubit cost. Report the false-alarm rate (block payload intact but checksum damaged, so a good block is concealed) and the missed-damage rate (payload damaged but checksum still matches). The exact checksum (a real CRC computed on the bits, so both rates are measured, not assumed) and the cost accounting are fixed in the Phase 4 rules before running.
+- **D30. The pilot noise levels include gamma = 0.005 and 0.01, each with its own 1,000,000-codeword pool** (built with the Phase 1 seeds rule and decoder settings).
+- **D31. For every scheme, report the share of blocks that reach the classifier intact, concealed (lost and filled in) and silently wrong (damaged but decoded), next to the agreement numbers.**
+
