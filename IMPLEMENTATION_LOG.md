@@ -715,6 +715,14 @@ Rules fixed after a test-set pilot had been seen (all still in force unless note
 - After the Phase 2 codec summary (test images, no classifier): D29–D31 (checksum variant, γ = 0.005 and 0.01, block-fate shares).
 - Chosen on validation images only: the selection rule (D47), the main pipeline confirmation (D48), the primary point (γ = 0.12, ρ = 0.25) and the fixed-map control (D36).
 
+### BRISC check on 30 validation images — result, before the test run (30 Nov 2026)
+`python scripts/full_run.py --dataset brisc3 --split val --n-per-class 10` (460 s), then `python scripts/full_check.py` → `results/full/brisc3_val_check.md`: **all nine tests C1–C9 PASS.** Code at commit 34dbbbd. Full protection: bad-block share 0 (γ ≤ 0.02) to 0.010 (γ = 0.12).
+Observations on the validation images, recorded before the BRISC test set was touched (nothing here is a machinery fault, so rule 2 says continue):
+- At γ = 0.12, ρ = 0.25, no protection is at the floor for DenseNet (class-balanced 0.337, floor 1/3): damaged brain images are called meningioma (meningioma agreement 0.97, glioma 0.00). This matches the BRISC default class found in Stage 5 and the Stage 7 ideal-code pilot (none 0.32 at γ = 0.12).
+- EfficientNet-B0 is much less affected (none 0.382, Grad-CAM 0.778), as in Stage 7b.
+- Grad-CAM and the fixed map are level on these 30 images (DenseNet 0.465 vs 0.463; EfficientNet 0.778 vs 0.783); lesion-only is below Grad-CAM (0.373 / 0.622), as in Stage 7 (context reliance, Stage 3d). These are results, not faults; nothing in the frozen configuration changes.
+The test runs start now with the frozen configuration (PneumoniaMNIST, then BRISC).
+
 ## Open questions
 - Resolved 30 Nov 2026: main selection rule = weight rule (D47); checksum = negative finding (D48).
 - Phase 4 pilot: the fixed-map control reaches most of Grad-CAM's gain; decide how the paper states what is image-specific.
