@@ -625,7 +625,7 @@ Reproduce: `bash scripts/run_phase4.sh` (about 5 min). Outputs: `results/phase4/
 **Decision rules (main pipeline):**
 - Gain rule: a PASS (12 of 16 points); primary point γ = 0.12, ρ = 0.5: Grad-CAM 0.996 [0.992, 0.999] vs none 0.699 [0.657, 0.742]. b PASS: − variance +0.116 [+0.083, +0.151], − shuffle +0.096 [+0.064, +0.129]. c PASS: − fixed map +0.018 [+0.006, +0.034]. Across the 12 points passing a: b holds at 11, c at 6.
 - Weight rule: a PASS (12 of 16); same primary point: Grad-CAM 0.997 [0.993, 1.000]. b PASS: +0.105 [+0.074, +0.136] and +0.097 [+0.063, +0.132]. c PASS: +0.018 [+0.003, +0.037]. b at 11, c at 8 of the 12 points.
-- The 4 points failing a are γ ≤ 0.01 (and similar): no protection already agrees 0.99 there.
+- The 4 points failing a are exactly γ = 0.005 and 0.01 at both ρ (both rules): no protection already agrees about 0.99 there.
 
 **Other results:**
 - Gain vs weight rule, same source: no difference for Grad-CAM (every paired CI includes 0 at γ = 0.04–0.12). The fixed map does worse under the gain rule at ρ = 0.25 (−0.022 at γ = 0.08, −0.034 at γ = 0.12).
