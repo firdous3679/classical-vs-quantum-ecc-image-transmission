@@ -673,6 +673,48 @@ Fixed by Firdous: weight rule = main rule, gain per qubit = comparison (D47); no
 
 **7. Disclosure: test-set history.** The test sets are not untouched. The superseded ideal-code pilots drew images from them: Stage 5 (50 PneumoniaMNIST and 50 BRISC meningioma test images) and Stage 7 / 7b (200 test images per dataset). Clean classifier results, the Stage 3–4 checks and Table 7 (capture, no classifier) also use the test sets. Decisions 11–14 (headline metric, concealment rule, detection) were made after the Stage 5 test pilot; the selection rule (D47) was chosen on validation images only. Proposal: run as planned and state this history in the paper.
 
+### Full experiments — approved and frozen BEFORE any test-set run (30 Nov 2026)
+**Approved by Firdous** (30 Nov 2026): the plan above, plus both optional extras: lesion-only on BRISC (upper-bound reference) and the checksum variant on both test sets.
+
+**Run rules (Firdous):**
+1. The second evaluator's results are reported whatever they show; they are not dropped or moved if they disagree with DenseNet-121.
+2. BRISC check on 30 validation images first. If it passes its tests (below), continue to the BRISC test run without asking. If anything looks unexpected, stop before touching the BRISC test set.
+3. The outcome of every image and every run is saved (both evaluators' probabilities, block fates, image quality, protection masks), so tables and figures can be remade without rerunning.
+4. Test-set history recorded (below).
+5. No setting changes after the run starts. If a bug is found, stop and report before rerunning.
+
+**Frozen configuration** (`scripts/full_run.py`, committed before the run; the commit hash is stored in every output):
+- γ = 0.005, 0.01, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12 (λ = 0); ρ = 0.1, 0.25, 0.5; 20 runs; primary point γ = 0.12, ρ = 0.25, weight rule, main pipeline, class-balanced agreement.
+- Main pipeline settings (23): none; full; shuffle × 3 ρ; variance, fixed map, Grad-CAM × weight / gain × 3 ρ. BRISC adds lesion-only × weight / gain × 3 ρ (6). Checksum pipeline (6): none, full, shuffle, variance, fixed map, Grad-CAM at ρ = 0.25, weight rule.
+- Images: all test images (PneumoniaMNIST 624, BRISC 860). BRISC check: 30 validation images, 10 per class, seed 0.
+- Evaluators: DenseNet-121 (seed 1) and EfficientNet-B0 (seed 2), each with its own reference labels (its label on the error-free JPEG-75 image) and its own flat-image floor.
+- Fixed map: mean sender Grad-CAM over the training images (PneumoniaMNIST 4,698; BRISC 3,312), block means. Random numbers for shuffle: uniform, seed 1, in sample order. Ties: seed 0 per (pipeline, γ, ρ, source, rule) walked over images in order.
+- Shared random numbers: default_rng([2030, dataset (0 PneumoniaMNIST, 1 BRISC), split (0 val, 1 test), image index, round(10000·γ), run]).
+- Statistics: bootstrap over images (2000, seed 12345, paired); McNemar on one outcome per image (agrees in at least 11 of 20 runs).
+
+**BRISC check tests (pass = all hold; fixed before the check runs; they test the machinery, not the comparison of schemes):**
+- C1. The run finishes; every probability, count and quality value is finite; every setting has a mask for every image.
+- C2. Error-free decode equals Pillow's decode for all 30 images; both evaluators label at least 25 of the 30 clean images correctly.
+- C3. No setting uses more qubits than its budget (main: ρ·Σc_i; checksum: ρ·Σc_i − 16·256).
+- C4. Block fates add up: intact + concealed + silent = 256 for every delivery.
+- C5. Full protection: concealed + silent share at most 0.05 of blocks at every γ, and class-balanced agreement at least that of no protection at every γ (both evaluators).
+- C6. No protection: class-balanced agreement at γ = 0.005 at least that at γ = 0.12 (both evaluators).
+- C7. Checksum pipeline: missed-damage rate at most 0.001.
+- C8. Lesion-only (weight rule) at ρ = 0.25: at least 95% of the protected blocks of each image lie in the lesion, or the image's lesion is fully protected.
+- C9. Grad-CAM, fixed-map and lesion weights are 16 x 16 per image and non-negative.
+
+### Test-set history (disclosure, Firdous asked for it to be recorded)
+The test sets are not untouched. Images from them were used before the full run:
+- Clean classifier results (Stages 2, 3, 6b, 7b, Phase 3); Stage 3 BRISC context checks; Stage 4 capture tests; Table 7 (capture, no classifier, BRISC and RSNA test images); Phase 2 codec summary (PneumoniaMNIST test images, no classifier).
+- Superseded ideal-code transmission pilots: Stage 5 (50 PneumoniaMNIST test images, 50 BRISC meningioma test images); Stage 7 and 7b (200 test images each from PneumoniaMNIST, BRISC and RSNA).
+
+Rules fixed after a test-set pilot had been seen (all still in force unless noted):
+- After Stage 5: decision 11 (headline = class-balanced agreement and AUC, with per-class agreement and the flat-image floor); decision 12 (no non-diagnostic threshold; report concealed-block share); decision 13 (main pipeline = syntax-only detection + edge interpolation); decision 14 (BRISC agreement over three classes, meningioma separately).
+- After Stage 7: the Stage 7b design (lesion + nearby scheme; EfficientNet-B0 second evaluator, the one used now).
+- After Table 7 (test images): D19–D22 (gain-per-qubit Table 7, P_L point estimates, skip-and-continue greedy) and D24 (shuffle baseline).
+- After the Phase 2 codec summary (test images, no classifier): D29–D31 (checksum variant, γ = 0.005 and 0.01, block-fate shares).
+- Chosen on validation images only: the selection rule (D47), the main pipeline confirmation (D48), the primary point (γ = 0.12, ρ = 0.25) and the fixed-map control (D36).
+
 ## Open questions
 - Resolved 30 Nov 2026: main selection rule = weight rule (D47); checksum = negative finding (D48).
 - Phase 4 pilot: the fixed-map control reaches most of Grad-CAM's gain; decide how the paper states what is image-specific.

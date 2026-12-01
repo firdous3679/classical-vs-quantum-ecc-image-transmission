@@ -86,4 +86,6 @@ Each entry: the decision, then one sentence on why. Earlier decisions (Stages 0�
 
 - **D47. The paper's main selection rule is the weight rule (rank blocks by w_i, new cost c_i, greedy with skipping); gain per qubit is kept as a comparison.** In the pilot the two were statistically the same for Grad-CAM, and the weight rule is simpler.
 - **D48. No-checksum (syntax-only detection + edge interpolation) stays the main pipeline; the checksum variant is reported as a negative finding.** In the pilot it removed every silent block but concealed so many blocks, good ones included (false alarms 3–39%), that agreement fell at every gamma from 0.04.
+- **D49. Full experiments approved (Firdous, 30 Nov 2026) with both extras: lesion-only on BRISC as an upper-bound reference, and the checksum variant (6 settings at rho = 0.25) on both test sets.** Configuration, run rules and BRISC check tests are frozen in IMPLEMENTATION_LOG.md ("Full experiments — approved and frozen").
+- **D50. McNemar's test uses one outcome per image: the image agrees if it agrees in at least 11 of its 20 runs (Firdous).** Runs of one image share the image, so they are not independent.
 
