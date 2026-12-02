@@ -782,8 +782,39 @@ Code at commit 5d6a012; no setting changed after the runs started; no rerun. `sc
 - **Decision B, BRISC: does not pass.** DenseNet damage − fixed map −0.075 [−0.112, −0.032] (fixed map better); EfficientNet −0.108 [−0.176, −0.036]. Damage map is also below Grad-CAM (DenseNet −0.079, EfficientNet −0.173).
 - Extra sender compute for the damage map: PneumoniaMNIST 512 decodes + 513 forward passes per image (0.5 s wall per image with 12 processes, about 80x Grad-CAM's 6.4 ms); BRISC 2,048 + 2,049 (70 CPU-s of decoding, 9.3 s wall per image, about 920x Grad-CAM's 10 ms).
 
+### Moving-region work package — accepted (1 Dec 2026)
+Firdous: Experiments A and B do not pass; all results are kept and reported as **negative findings**. D59 (logit-margin damage weight, amended after the smoke test) is approved as a documented amendment. The combined map goes to the open questions as future work and is not run.
+
+## PLAN for the RSNA Pneumonia transmission run (proposed 1 Dec 2026; waiting for Firdous's OK — nothing has run)
+
+**1. Design (same as PneumoniaMNIST and BRISC; frozen configuration of the full experiments, D47–D51)**
+- Settings: none; full; shuffle × rho; variance, fixed map, Grad-CAM × weight (main) / gain (comparison) × rho; expert-region reference × weight / gain × rho, using the opacity boxes. rho = 0.1, 0.25, 0.5; gamma = 0.005 … 0.12; 20 runs; main pipeline. 29 settings (23 + 6 expert-region).
+- Primary point gamma = 0.12, rho = 0.25, weight rule, class-balanced agreement, **DenseNet-121** (`rsna_evaluator_densenet121_128`, seed 1, epoch 15). Primary comparisons: Grad-CAM − variance, − shuffle, − fixed map (paired 95% CI over images; holds if the CI is above zero), McNemar on one outcome per image (>= 11 of 20 runs). Second evaluator EfficientNet-B0 (`rsna_evaluator2_efficientnet_b0_128`, seed 2), reported whatever it shows.
+- Statistics: bootstrap over images (2000, seed 12345, paired); for AP and PA, images are resampled within that view.
+- Shared random numbers: default_rng([2030, 2 (RSNA), split, image index, round(10000·gamma), run]).
+- Expert-region reference: block weight = share of the block inside the union of the opacity boxes (as Stage 4). On no-opacity images the map is empty, so its selection is the seed-0 tie order (a random pick); it is therefore reported on the ground-truth opacity images only.
+- Checksum variant: not included (it was an optional extra for the other two). Adding it costs about 3 h more (6 settings).
+
+**2. Assets**
+- Exist: sender `rsna_sender_resnet18_128` (seed 0, epoch 9); evaluators above; 128 px images, opacity boxes, view labels (cached arrays); Stage 4 block weights and B_i for all 4,496 test images (`outputs/importance/rsna_128_test.npz`, used as the cross-check, as for BRISC); codeword pools and P_L (shared, channel does not depend on the image).
+- Missing (built before the run, no test image used): (a) RSNA fixed map = mean sender Grad-CAM over the 20,563 training images (`full_run.py` builds it if absent; a few minutes); (b) an RSNA entry in `scripts/full_run.py` (dataset code 2, view saved per image, box masks as the expert region) — PneumoniaMNIST and BRISC code paths unchanged; (c) `scripts/full_summary.py`: AP / PA subsets, opacity call rate, expert-region reference on opacity images; (d) an RSNA check on validation images before the test run, as for BRISC: 40 validation images (10 per view x label), seed 0, tests C1–C9 adapted (C8 uses boxes; C9 16 x 16 weights). If the check passes, continue to the test run; if anything looks unexpected, stop before touching the test set.
+
+**3. Run time** (from the BRISC test run: 16.4 s per image wall time with 35 settings; RSNA has 29 settings and 0.81x the bits per image, 16,566 vs 20,502)
+- All 4,496 test images: about 12–13 s per image → **about 15–16 hours**, plus about 20 min for the fixed map, the validation check and the analysis. About 900 MB of saved outcomes. The Mac must stay plugged in and awake.
+- **Subset option, fixed now, before any result is seen** (used only if Firdous chooses it): 1,500 test images drawn without replacement, stratified by view x ground truth in proportion to the test set, cell sizes by largest remainder: AP / no opacity 408, AP / opacity 265, PA / no opacity 751, PA / opacity 76; numpy default_rng(0), cells drawn in the order AP-0, AP-1, PA-0, PA-1; about 5–5.5 hours. Caveat: only 76 PA opacity images, so PA opacity results would have wide CIs.
+
+**4. Reporting** (Stage 6b rule: every RSNA result for all images, AP only and PA only)
+- Class-balanced agreement and per-class agreement for all / AP / PA; AUC; **opacity call rate** = share of runs the evaluator calls opacity, on ground-truth opacity images (all 1,024; AP 796; PA 228), with the clean call rate as reference; false-call rate on no-opacity images as a secondary companion. Block fates, PSNR / SSIM, as before.
+- Test-set composition: AP 2,018 (796 opacity), PA 2,478 (228 opacity).
+
+**5. Earlier use of RSNA test images** (disclosure)
+- All 4,496: clean classifier results (Stage 6b, Stage 7b EfficientNet AUC), view-only baseline, Stage 4 importance maps (no classifier on received images).
+- The 1,024 opacity images: Stage 6b erase / context checks and Grad-CAM-in-box ratio; Table 7 capture (no classifier).
+- **200 test images (50 per view x label, seed 0): the superseded ideal-code pilots Stage 7, Stage 7b DenseNet and Stage 7b EfficientNet** (the same 200 images in all three; smoke runs used images 15 and 4494).
+- Rules fixed after those RSNA test pilots: the second evaluator (Stage 7b design), the opacity call rate for opacity subsets (Stage 7b open question), plus the general rules listed in the test-set history.
+
 ## Open questions
-- Moving-region package: on BRISC segmentation the per-image map wins at rho = 0.1 but loses at rho = 0.25 because unprotected background blocks create false tumour pixels. A combined map (per-image map plus the fixed map) was not tested; decide whether it is worth a pre-registered follow-up.
+- **Future work, not to be run (Firdous, 1 Dec 2026):** a combined map (per-image map plus the fixed map). Reason: on BRISC segmentation the per-image map wins at rho = 0.1 but loses at rho = 0.25, because unprotected background blocks create false tumour pixels; a combination might get both effects. Not tested.
 - Full run: the checksum variant helps on BRISC with DenseNet but hurts on PneumoniaMNIST. Decide how the paper states D48 (main pipeline unchanged; the run plan fixed it).
 - Full run: on BRISC with DenseNet, Grad-CAM's margin over the fixed map is small (+0.014) and reverses at ρ = 0.5; on PneumoniaMNIST with EfficientNet it does not hold. Decide how the paper states what the image-specific map adds.
 - Resolved 30 Nov 2026: main selection rule = weight rule (D47); checksum = negative finding (D48).
