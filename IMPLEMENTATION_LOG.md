@@ -723,7 +723,25 @@ Observations on the validation images, recorded before the BRISC test set was to
 - Grad-CAM and the fixed map are level on these 30 images (DenseNet 0.465 vs 0.463; EfficientNet 0.778 vs 0.783); lesion-only is below Grad-CAM (0.373 / 0.622), as in Stage 7 (context reliance, Stage 3d). These are results, not faults; nothing in the frozen configuration changes.
 The test runs start now with the frozen configuration (PneumoniaMNIST, then BRISC).
 
+### Full experiments — test-set results (1 Dec 2026)
+Runs: `scripts/full_run.py` at commit 34dbbbd, no setting changed after the start, no rerun. PneumoniaMNIST 624 images in 1,850 s; BRISC 860 images, 83,472 s of wall time. The Mac slept twice (overnight on battery, and in the evening), so the BRISC run took longer; every channel draw is seeded, so a pause cannot change results. Both runs: error-free decode equals Pillow for every image; Stage 4 weight cross-check difference 0.0 (Grad-CAM, variance, lesion). Analysis: `scripts/full_summary.py` → `results/full/report.md`, `<dataset>_{tables,checksum,quality}.md`, `<dataset>_summary.json`, `figures/full_<dataset>_{agreement,block_fate}.png`.
+
+**Primary point** (γ = 0.12, ρ = 0.25, weight rule, main pipeline, class-balanced agreement; Grad-CAM minus other, paired 95% CI):
+- PneumoniaMNIST, DenseNet-121: Grad-CAM 0.879; − variance +0.153, − shuffle +0.157, − fixed map +0.039: all three hold.
+- PneumoniaMNIST, EfficientNet-B0: Grad-CAM 0.809; − variance +0.073 and − shuffle +0.101 hold; − fixed map +0.013 [−0.002, +0.027] does **not** hold (McNemar 28/23, p = 0.58).
+- BRISC, DenseNet-121: Grad-CAM 0.435 (none 0.310, floor 0.333); − variance +0.110, − shuffle +0.106, − fixed map +0.014 [+0.007, +0.021]: all three hold by CI, but McNemar for the fixed map is not significant (24/19, p = 0.54).
+- BRISC, EfficientNet-B0: Grad-CAM 0.803; − variance +0.369, − shuffle +0.295, − fixed map +0.047: all three hold.
+
+Observations, recorded as results (nothing changed):
+- BRISC checksum variant (ρ = 0.25, γ = 0.12): **better** than the main pipeline for DenseNet (Grad-CAM +0.112 [+0.095, +0.128]) and level for EfficientNet (+0.004). On PneumoniaMNIST it is worse, as in the pilot (DenseNet −0.227, EfficientNet −0.304). D48 (checksum = negative finding) was chosen on PneumoniaMNIST validation images only; it does not hold on BRISC with DenseNet. Missed damage 0 throughout; false-alarm rate 0.09–0.40 at γ = 0.12 (full protection 0.002).
+- BRISC, DenseNet: no protection, variance and shuffle are at or below the flat-image floor at γ = 0.12 (0.310–0.328); damaged images are called meningioma (meningioma 0.87–0.93, glioma ≤ 0.01).
+- BRISC: the fixed map beats Grad-CAM for DenseNet at ρ = 0.5 (0.635 vs 0.612) and at γ ≤ 0.02 for ρ = 0.25. The gain rule beats the weight rule on BRISC at the primary point (DenseNet 0.466 vs 0.435; EfficientNet 0.827 vs 0.803); on PneumoniaMNIST the weight rule is level or ahead (0.879 vs 0.872; 0.809 vs 0.801).
+- BRISC lesion-only (upper-bound reference) is below Grad-CAM and the fixed map everywhere (primary point DenseNet 0.357, EfficientNet 0.606), as in Stage 7 and the validation check.
+- Image quality does not follow agreement: at the primary point, PSNR is 18.2–18.6 dB for every partial scheme on PneumoniaMNIST and 15.2–15.8 dB on BRISC (Grad-CAM not higher than shuffle).
+
 ## Open questions
+- Full run: the checksum variant helps on BRISC with DenseNet but hurts on PneumoniaMNIST. Decide how the paper states D48 (main pipeline unchanged; the run plan fixed it).
+- Full run: on BRISC with DenseNet, Grad-CAM's margin over the fixed map is small (+0.014) and reverses at ρ = 0.5; on PneumoniaMNIST with EfficientNet it does not hold. Decide how the paper states what the image-specific map adds.
 - Resolved 30 Nov 2026: main selection rule = weight rule (D47); checksum = negative finding (D48).
 - Phase 4 pilot: the fixed-map control reaches most of Grad-CAM's gain; decide how the paper states what is image-specific.
 - Resolved 30 Nov 2026: Phase 4 adds a checksum + interpolation variant (D29), gamma 0.005 and 0.01 (D30) and the intact / concealed / silent block shares (D31).
