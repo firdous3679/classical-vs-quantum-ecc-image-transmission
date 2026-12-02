@@ -6,10 +6,16 @@ Usage:
   python scripts/full_run.py --dataset brisc3 --split val --n-per-class 10      # BRISC check (30 validation images)
   python scripts/full_run.py --dataset pneumoniamnist --split test               # full test set
   python scripts/full_run.py --dataset brisc3 --split test
+  python scripts/full_run.py --dataset rsna --split val --n-per-class 10 --batch-size 10   # RSNA check (10 per view x label)
+  python scripts/full_run.py --dataset rsna --split test --batch-size 100                  # resumable run
   add --smoke for a 2-image, 2-gamma, 2-run code check (validation images only)
+--batch-size N (RSNA run, Firdous 1 Dec 2026): images are simulated in batches of N and each finished batch is saved under
+outputs/full/parts/; a restarted run loads finished batches and simulates only the rest. Every image is simulated
+independently (its own seeds, masks fixed before the loop), so a resumed run gives the same file as one uninterrupted run.
 Writes outputs/full/<dataset>_<split>[_smoke].npz and outputs/importance/<dataset>_fixed_map_train.npy
 """
 import argparse
+import hashlib
 import json
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -33,7 +39,10 @@ DS = {"pneumoniamnist": {"code": 0, "size": 64, "sender": "pn_sender_resnet18_jp
                          "lesion": False, "stage4": "pneumoniamnist_test.npz"},
       "brisc3": {"code": 1, "size": 128, "sender": "brisc3_sender_resnet18",
                  "evaluators": ["brisc3_evaluator_densenet121", "brisc3_evaluator2_efficientnet_b0"],
-                 "lesion": True, "stage4": "brisc3_test.npz"}}
+                 "lesion": True, "stage4": "brisc3_test.npz"},
+      "rsna": {"code": 2, "size": 128, "sender": "rsna_sender_resnet18_128",
+               "evaluators": ["rsna_evaluator_densenet121_128", "rsna_evaluator2_efficientnet_b0_128"],
+               "lesion": True, "stage4": "rsna_128_test.npz", "stage4_lesion_key": "w_expert_boxes", "views": True}}
 GAMMAS = [0.005, 0.01, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12]
 RHOS, RUNS, CHECKSUM_RHO = [0.1, 0.25, 0.5], 20, 0.25
 PICK_SEED, TIE_SEED, RANDOM_SEED, CHANNEL_SEED, CRC_BITS = 0, 0, 1, 2030, 16
@@ -132,6 +141,8 @@ def main():
     ap.add_argument("--n-per-class", type=int, default=0, help="0 = every image of the split")
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--workers", type=int, default=12)
+    ap.add_argument("--batch-size", type=int, default=0, help="0 = no batches; N = save every N images (resumable)")
+    ap.add_argument("--stop-after-batches", type=int, default=0, help="testing only: stop after simulating k new batches")
     a = ap.parse_args()
     if a.smoke:
         assert a.split == "val", "smoke runs use validation images only"
@@ -149,13 +160,18 @@ def main():
     K, size, g8 = len(classes), cfg["size"], cfg["size"] // 8
     xs, ys = data["folds"][a.split]
     masks_px = None
+    sel = (data["index"].fold == a.split).to_numpy() if (cfg["lesion"] or cfg.get("views")) else None
     if cfg["lesion"]:
-        sel = (data["index"].fold == a.split).to_numpy()
         masks_px = data["arrays"]["masks"][sel].astype(bool)
         assert len(masks_px) == len(ys)
+    views = data["arrays"]["view"][sel] if cfg.get("views") else np.array([])
 
     # sample
-    if a.n_per_class:
+    if a.n_per_class and cfg.get("views"):           # RSNA check: n per (view, ground truth) cell, cells AP-0, AP-1, PA-0, PA-1
+        rng = np.random.default_rng(PICK_SEED)
+        picks = np.sort(np.concatenate([rng.choice(np.flatnonzero((views == v) & (ys == c)), a.n_per_class, replace=False)
+                                        for v in ("AP", "PA") for c in range(K)]))
+    elif a.n_per_class:
         rng = np.random.default_rng(PICK_SEED)
         picks = np.sort(np.concatenate([rng.choice(np.flatnonzero(ys == c), a.n_per_class, replace=False)
                                         for c in range(K)]))
@@ -193,7 +209,7 @@ def main():
         check_stage4 = {"gradcam": float(np.abs(W["gradcam"] - s4["w_gradcam"]).max()),
                         "variance": float(np.abs(W["variance"] - s4["w_variance"]).max())}
         if cfg["lesion"]:
-            check_stage4["lesion"] = float(np.abs(W["lesion"] - s4["w_expert_mask"]).max())
+            check_stage4["lesion"] = float(np.abs(W["lesion"] - s4[cfg.get("stage4_lesion_key", "w_expert_mask")]).max())
 
     # references and floors, per evaluator
     ref_prob = np.stack([predict(m, to_tensor(refs).to(dev)) for _, m, _ in evs])
@@ -214,20 +230,44 @@ def main():
     cnt = np.empty((n, G, R, S, 7), np.int16)
     qual = np.empty((n, G, R, S, 4), np.float32)
     split_code = 0 if a.split == "val" else 1
-    jobs = [(j, cfg["code"], split_code, int(picks[j]), x[j], masks[:, :, j], gammas, runs, sets) for j in range(n)]
-    with ProcessPoolExecutor(a.workers) as ex:
-        for done, (j, ims, c, qu) in enumerate(ex.map(job, jobs, chunksize=1)):
-            flat_ims = to_tensor(ims.reshape(-1, size, size)).to(dev)
-            for e, (_, m, _) in enumerate(evs):
-                prob[e, j] = predict(m, flat_ims).reshape(G, R, S, K)
-            cnt[j], qual[j] = c, qu
-            if done % 10 == 0 or done == n - 1:
-                print(f"{done + 1}/{n} images, {time.time() - t0:.0f} s", flush=True)
+    tag = f"{a.dataset}_{a.split}{'_smoke' if a.smoke else ''}"
+    bs = a.batch_size or n
+    parts = OUTPUTS / "full" / "parts" / tag
+    fp = hashlib.sha256(np.packbits(masks).tobytes() + picks.tobytes() + "|".join(f"{p}|{s}" for p, s in sets).encode()
+                        + np.array(gammas).tobytes() + str(runs).encode()).hexdigest()[:16]   # configuration fingerprint
+    new_batches = 0
+    for b0 in range(0, n, bs):
+        idx = np.arange(b0, min(n, b0 + bs))
+        part = parts / f"batch_{b0:05d}.npz"
+        if a.batch_size and part.exists():
+            z = np.load(part)
+            assert str(z["fingerprint"]) == fp and np.array_equal(z["images"], idx), f"{part} is from another configuration"
+            prob[:, idx], cnt[idx], qual[idx] = z["prob"], z["counts"], z["quality"]
+            print(f"batch {b0}: loaded from {part.name}", flush=True)
+            continue
+        if a.stop_after_batches and new_batches >= a.stop_after_batches:
+            print(f"stopping after {new_batches} new batches (testing)", flush=True)
+            return
+        jobs = [(j, cfg["code"], split_code, int(picks[j]), x[j], masks[:, :, j], gammas, runs, sets) for j in idx]
+        with ProcessPoolExecutor(a.workers) as ex:
+            for j, ims, c, qu in ex.map(job, jobs, chunksize=1):
+                flat_ims = to_tensor(ims.reshape(-1, size, size)).to(dev)
+                for e, (_, m, _) in enumerate(evs):
+                    prob[e, j] = predict(m, flat_ims).reshape(G, R, S, K)
+                cnt[j], qual[j] = c, qu
+                if j % 10 == 0 or j == n - 1:
+                    print(f"{j + 1}/{n} images, {time.time() - t0:.0f} s", flush=True)
+        if a.batch_size:
+            parts.mkdir(parents=True, exist_ok=True)
+            tmp = parts / f"batch_{b0:05d}.tmp.npz"
+            np.savez(tmp, fingerprint=fp, images=idx, prob=prob[:, idx], counts=cnt[idx], quality=qual[idx])
+            tmp.rename(part)                      # atomic: a batch file is either complete or absent
+            new_batches += 1
 
     out = OUTPUTS / "full"
     out.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(
-        out / f"{a.dataset}_{a.split}{'_smoke' if a.smoke else ''}.npz",
+        out / f"{tag}.npz", views=views[picks] if len(views) else views, batch_size=a.batch_size, config_fingerprint=fp,
         git_commit=git_commit(), dataset=a.dataset, split=a.split, classes=np.array(classes),
         sender=cfg["sender"], sender_epoch=sep, evaluators=np.array([e[0] for e in evs]),
         evaluator_epochs=np.array([e[2] for e in evs]), picks=picks, y=y, gammas=np.array(gammas),

@@ -813,6 +813,24 @@ Firdous: Experiments A and B do not pass; all results are kept and reported as *
 - **200 test images (50 per view x label, seed 0): the superseded ideal-code pilots Stage 7, Stage 7b DenseNet and Stage 7b EfficientNet** (the same 200 images in all three; smoke runs used images 15 and 4494).
 - Rules fixed after those RSNA test pilots: the second evaluator (Stage 7b design), the opacity call rate for opacity subsets (Stage 7b open question), plus the general rules listed in the test-set history.
 
+### RSNA transmission run — approved and frozen BEFORE any RSNA run (1 Dec 2026)
+**Approved by Firdous:** the plan above on all 4,496 test images, **plus the checksum variant** as for the other two datasets (6 settings at rho = 0.25), so 35 settings, the same list as BRISC (23 main + 6 expert-region + 6 checksum). Estimated about 17–19 hours.
+
+**Run rules (Firdous):**
+1. Run under `caffeinate`; save progress in batches so the run resumes after an interruption without redoing finished images; a resumed run must give the same results as one uninterrupted run.
+2. The 40-image validation check first; if it passes, continue to the test run without asking; if anything looks unexpected, stop before touching the test set.
+3. No setting changes after the run starts; if a bug is found, stop and report before rerunning.
+4. Save the outcome of every image and every run.
+5. Report the second evaluator whatever it shows.
+
+**Resume mechanism** (`scripts/full_run.py --batch-size 100`): masks, weights and references for all images are computed before the simulation loop; images are then simulated in batches of 100, each saved atomically to `outputs/full/parts/rsna_test/` with a fingerprint of the configuration (masks, images, settings, gamma, runs); a restart loads finished batches (after checking the fingerprint) and simulates the rest. Each image uses only its own seeds. **Test before the run:** a validation smoke run stopped after one batch and resumed must give a file identical, array by array, to an uninterrupted run.
+
+**RSNA validation check tests** (40 validation images, 10 per view x ground truth, seed 0; pass = all hold; same as BRISC except C2, adapted because the RSNA models are far less accurate than the BRISC ones):
+- C1, C3–C9 as for BRISC (C8 with the opacity boxes; on images without opacity there are no lesion blocks, so C8 holds trivially there).
+- C2. Error-free decode equals Pillow for all 40 images; each evaluator labels at least 22 of the 40 clean images correctly (validation accuracy 0.78 DenseNet, 0.76 EfficientNet; about 28 of 40 expected on view-balanced images) and predicts each class at least 5 times.
+
+**Pre-run tests passed (1 Dec 2026):** (i) resume: an RSNA validation smoke run (2 images, batch size 1) stopped after the first batch and resumed gave a file identical, array by array, to an uninterrupted run (36 arrays; `budget` compared with NaN = NaN); (ii) the edited `full_run.py` gives identical smoke outputs to the committed version for PneumoniaMNIST and BRISC (33 arrays each). The RSNA fixed map (mean sender Grad-CAM over the 20,563 training images) was built by the first smoke run: `outputs/importance/rsna_fixed_map_train.npy`.
+
 ## Open questions
 - **Future work, not to be run (Firdous, 1 Dec 2026):** a combined map (per-image map plus the fixed map). Reason: on BRISC segmentation the per-image map wins at rho = 0.1 but loses at rho = 0.25, because unprotected background blocks create false tumour pixels; a combination might get both effects. Not tested.
 - Full run: the checksum variant helps on BRISC with DenseNet but hurts on PneumoniaMNIST. Decide how the paper states D48 (main pipeline unchanged; the run plan fixed it).
