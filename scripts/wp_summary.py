@@ -128,7 +128,7 @@ def report_A(res):
              f"{res['clean_area']['evaluator_clean_empty_images']} of {res['n_images']} clean pilot images.\n")
     dec = res["decision"]
     L += [f"## Decision rule A (gamma = {g0}, rho = {r0}, Dice vs clean, U-Net map − fixed map)\n",
-          f"Difference {fd(dec['difference'])}. CI excludes zero: {'yes' if dec['ci_excludes_zero'] else 'no'}. "
+          f"Difference {fd(dec['difference'])}. CI lower bound above zero: {'yes' if dec['ci_excludes_zero'] else 'no'}. "
           f"Gap >= {GAP}: {'yes' if dec['gap_at_least_0.05'] else 'no'}. "
           f"**{'PASSES: the U-Net map beats the fixed map.' if dec['passes'] else 'DOES NOT PASS.'}**\n"]
     for rho in res["rhos"]:
@@ -246,7 +246,7 @@ def report_B(res):
     for e, E in res["evaluators"].items():
         dec = E["decision"]
         tag = "decision" if e == "0" else "reported, not the decision"
-        L.append(f"- {evn[e]} ({tag}): {fd(dec['difference'])}; CI excludes zero: {'yes' if dec['ci_excludes_zero'] else 'no'}; "
+        L.append(f"- {evn[e]} ({tag}): {fd(dec['difference'])}; CI lower bound above zero: {'yes' if dec['ci_excludes_zero'] else 'no'}; "
                  f"gap >= {GAP}: {'yes' if dec['gap_at_least_0.05'] else 'no'}; McNemar {dec['mcnemar']['a_only']}/"
                  f"{dec['mcnemar']['b_only']} images, p = {dec['mcnemar']['p_exact']:.2g}. "
                  f"**{'PASSES' if dec['passes'] else 'DOES NOT PASS'}**")

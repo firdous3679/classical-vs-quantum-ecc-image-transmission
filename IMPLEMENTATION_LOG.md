@@ -771,7 +771,19 @@ Smoke tests (small subset, 1 epoch / 2 images, 2 gammas, 2 runs) run before ever
 
 **Amendment before the Experiment B pilot (1 Dec 2026, D59).** The smoke test (2 PneumoniaMNIST validation images; no scheme comparison was computed) showed the sender's clean softmax saturated (p >= 0.99999), so the total-variation change from damaging one block was about 1e-5, near float32 rounding. The damage weight is now the mean absolute change of the sender's logit margin (clean-image class minus the largest other logit), taken from the float32 logits. The total-variation values are still saved. Decision rule B is unchanged.
 
+### Moving-region work package — results (1 Dec 2026). Validation images only; no test set touched
+Code at commit 5d6a012; no setting changed after the runs started; no rerun. `scripts/wp_summary.py` → `results/wp_moving_region/{report,segA,damageB_pneumoniamnist,damageB_brisc3}.md`.
+- Step 0 (`results/wp_moving_region/step0_rho0.1.md`, saved test outcomes): at rho = 0.1, Grad-CAM − fixed map has its CI above zero at 24 of 32 points and never below zero; the largest gap is BRISC with EfficientNet-B0 at gamma = 0.12 (+0.101). On BRISC with DenseNet the fixed map no longer wins at rho = 0.1 (it won every rho = 0.5 point).
+- Models (Experiment A): U-Net sender best epoch 29, evaluator FPN-EfficientNet-B0 best epoch 30; clean Dice against the expert mask 0.834 / 0.838 (selection images) and 0.836 / 0.838 (pilot images).
+- All machinery checks A1–A4 pass for A and for B on both datasets.
+- **Decision A: does not pass.** Dice vs clean, U-Net − fixed map at gamma 0.12, rho 0.25: −0.124 [−0.202, −0.051] (the fixed map is better). At rho = 0.1 the U-Net map is better: +0.086 [+0.013, +0.167] (secondary; the rule is fixed at rho = 0.25). The expert mask is below both at rho = 0.25 (0.495 vs U-Net 0.586 and fixed map 0.710).
+- Exploratory (`scripts/wp_explore_A.py`, defined after seeing the results): at rho = 0.25 the U-Net and the fixed map recover the same tumour pixels (TP 250 vs 251), but with the U-Net map the evaluator marks 3.4x as many false tumour pixels far from the tumour (49.8 vs 14.6 px per image): the per-image map spends its budget on the tumour and leaves the rest of the brain exposed, where garbled blocks look like tumour. At rho = 0.1 the U-Net map protects 90% of the tumour blocks against 47% for the fixed map.
+- **Decision B, PneumoniaMNIST: does not pass.** DenseNet damage − fixed map +0.042 [+0.007, +0.081]: CI above zero, gap below 0.05. EfficientNet +0.039 [+0.008, +0.070]. Damage map vs Grad-CAM: −0.006 [−0.036, +0.031].
+- **Decision B, BRISC: does not pass.** DenseNet damage − fixed map −0.075 [−0.112, −0.032] (fixed map better); EfficientNet −0.108 [−0.176, −0.036]. Damage map is also below Grad-CAM (DenseNet −0.079, EfficientNet −0.173).
+- Extra sender compute for the damage map: PneumoniaMNIST 512 decodes + 513 forward passes per image (0.5 s wall per image with 12 processes, about 80x Grad-CAM's 6.4 ms); BRISC 2,048 + 2,049 (70 CPU-s of decoding, 9.3 s wall per image, about 920x Grad-CAM's 10 ms).
+
 ## Open questions
+- Moving-region package: on BRISC segmentation the per-image map wins at rho = 0.1 but loses at rho = 0.25 because unprotected background blocks create false tumour pixels. A combined map (per-image map plus the fixed map) was not tested; decide whether it is worth a pre-registered follow-up.
 - Full run: the checksum variant helps on BRISC with DenseNet but hurts on PneumoniaMNIST. Decide how the paper states D48 (main pipeline unchanged; the run plan fixed it).
 - Full run: on BRISC with DenseNet, Grad-CAM's margin over the fixed map is small (+0.014) and reverses at ρ = 0.5; on PneumoniaMNIST with EfficientNet it does not hold. Decide how the paper states what the image-specific map adds.
 - Resolved 30 Nov 2026: main selection rule = weight rule (D47); checksum = negative finding (D48).
