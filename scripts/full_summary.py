@@ -8,12 +8,13 @@ Reads outputs/full/<dataset>_test.npz (scripts/full_run.py). Everything is compu
 - McNemar's exact test on one outcome per image: agrees in a strict majority of runs (>= 11 of 20).
 - Primary point gamma = 0.12, rho = 0.25, weight rule, main pipeline: Grad-CAM vs variance, shuffle, fixed map.
 
-Usage: python scripts/full_summary.py [--datasets pneumoniamnist brisc3] [--suffix _smoke]
+Usage: python scripts/full_summary.py [--datasets pneumoniamnist brisc3] [--suffix _smoke] [--from-json]
 Writes results/full/<dataset>_{summary.json, tables.md, checksum.md, quality.md}, results/full/report.md,
 figures/full_<dataset>_agreement.png, figures/full_<dataset>_block_fate.png
 """
 import argparse
 import importlib.util
+import json
 
 import matplotlib
 matplotlib.use("Agg")
@@ -147,6 +148,12 @@ def analyse(d):
 
 ORDER = ["none", "shuffle", "variance/weight", "fixedmap/weight", "gradcam/weight", "lesion/weight",
          "variance/gain", "fixedmap/gain", "gradcam/gain", "lesion/gain", "full"]
+# Display names (D51): the tumour-mask scheme ("lesion" in setting names) is shown as the expert-region reference.
+DISPLAY = {"lesion/weight": "expert-region reference/weight", "lesion/gain": "expert-region reference/gain"}
+
+
+def show(s):
+    return DISPLAY.get(s, s)
 
 
 def sname(s, rho, pipe="main"):
@@ -171,7 +178,7 @@ def tables(res):
                     if k not in E["results"]:
                         continue
                     r, b = E["results"][k], res["blocks"][k]
-                    L.append(f"| {g:g} | {s} | {f3(r['class_balanced_agreement'])} | " +
+                    L.append(f"| {g:g} | {show(s)} | {f3(r['class_balanced_agreement'])} | " +
                              " | ".join(f3(r[f'agreement_{c}_images']) for c in classes) +
                              f" | {r['auc']['value']:.3f} | {b['share_intact']['value']:.3f} | {b['share_concealed']['value']:.3f} | "
                              f"{b['share_silent']['value']:.3f} | {b['protected_blocks_mean']:.1f} |")
@@ -213,7 +220,7 @@ def quality_tables(res):
                     continue
                 b = res["blocks"][k]
                 pv = lambda x: "inf" if np.isinf(x["value"]) else f"{x['value']:.1f}"
-                L.append(f"| {g:g} | {s} | {pv(b['psnr_vs_jpeg_median'])} | {pv(b['psnr_vs_original_median'])} | "
+                L.append(f"| {g:g} | {show(s)} | {pv(b['psnr_vs_jpeg_median'])} | {pv(b['psnr_vs_original_median'])} | "
                          f"{b['ssim_vs_jpeg']['value']:.3f} | {b['ssim_vs_original']['value']:.3f} |")
         L.append("")
     return L
@@ -235,7 +242,7 @@ def figures(res, sfx):
                     continue
                 Es = [E["results"][f"gamma={g}/{sname(s, rho)}"]["class_balanced_agreement"] for g in G]
                 v = np.array([x["value"] for x in Es])
-                a.plot(G, v, marker="o", ms=3, color=col[s], label=s, lw=1.8 if s == "gradcam/weight" else 1.1)
+                a.plot(G, v, marker="o", ms=3, color=col[s], label=show(s), lw=1.8 if s == "gradcam/weight" else 1.1)
                 if s in ("gradcam/weight", "variance/weight", "fixedmap/weight", "none"):
                     a.fill_between(G, [x["ci95_low"] for x in Es], [x["ci95_high"] for x in Es], color=col[s], alpha=0.12)
             a.axhline(E["flat_floor"]["class_balanced"], color="#c0392b", lw=1, ls=":", label="flat-image floor")
@@ -260,7 +267,7 @@ def figures(res, sfx):
         bottom = np.zeros(len(nm))
         for part, c in [("share_intact", "#3aa655"), ("share_concealed", "#f1c40f"), ("share_silent", "#c0392b")]:
             v = np.array([res["blocks"][f"gamma={g}/{sname(s, rho, pipe)}"][part]["value"] for s in nm])
-            ax[k].bar(nm, v, bottom=bottom, color=c, label=part.replace("share_", "")); bottom += v
+            ax[k].bar([show(s).replace("region reference/", "region\nreference/") for s in nm], v, bottom=bottom, color=c, label=part.replace("share_", "")); bottom += v
         ax[k].set_title(f"{ds}, {pipe} pipeline, gamma = {g}, rho = {rho}", fontsize=9)
         ax[k].tick_params(axis="x", labelsize=7, rotation=25)
     ax[0].set_ylabel("Share of blocks"); ax[1].legend(fontsize=8, frameon=False)
@@ -273,7 +280,7 @@ def report(all_res):
          "weight rule (main) and gain rule (comparison); main pipeline = syntax-only detection + edge interpolation. "
          "Estimate [95% bootstrap CI over images]; McNemar on one outcome per image (agrees in >= 11 of 20 runs).\n",
          f"## Primary point: gamma = {PRIMARY[0]}, rho = {PRIMARY[1]}, weight rule, class-balanced agreement\n",
-         "| Dataset | Evaluator | Grad-CAM | Variance | Shuffle | Fixed map | Lesion only | None | Full |", "|---|---|---|---|---|---|---|---|---|"]
+         "| Dataset | Evaluator | Grad-CAM | Variance | Shuffle | Fixed map | Expert-region reference | None | Full |", "|---|---|---|---|---|---|---|---|---|"]
     for res in all_res:
         for E in res["evaluators"].values():
             p = E["primary"]; cmp = p["comparisons"]
@@ -310,15 +317,19 @@ def main():
     ap.add_argument("--datasets", nargs="+", default=["pneumoniamnist", "brisc3"])
     ap.add_argument("--split", default="test")
     ap.add_argument("--suffix", default="")
+    ap.add_argument("--from-json", action="store_true",
+                    help="re-render tables, report and figures from results/full/<tag>_summary.json (no recomputation)")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     all_res = []
     for ds in a.datasets:
-        d = np.load(OUTPUTS / "full" / f"{ds}_{a.split}{a.suffix}.npz")
-        res = analyse(d)
-        all_res.append(res)
         tag = f"{ds}_{a.split}{a.suffix}" if a.split != "test" else f"{ds}{a.suffix}"
-        save_json(res, OUT / f"{tag}_summary.json")
+        if a.from_json:
+            res = json.loads((OUT / f"{tag}_summary.json").read_text())
+        else:
+            res = analyse(np.load(OUTPUTS / "full" / f"{ds}_{a.split}{a.suffix}.npz"))
+            save_json(res, OUT / f"{tag}_summary.json")
+        all_res.append(res)
         (OUT / f"{tag}_tables.md").write_text("\n".join(tables(res)) + "\n")
         (OUT / f"{tag}_checksum.md").write_text("\n".join(checksum_tables(res)) + "\n")
         (OUT / f"{tag}_quality.md").write_text("\n".join(quality_tables(res)) + "\n")
