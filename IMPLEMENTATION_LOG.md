@@ -769,6 +769,8 @@ Rules (Firdous): training and validation images only; **no test set is touched**
 
 Smoke tests (small subset, 1 epoch / 2 images, 2 gammas, 2 runs) run before every long run.
 
+**Amendment before the Experiment B pilot (1 Dec 2026, D59).** The smoke test (2 PneumoniaMNIST validation images; no scheme comparison was computed) showed the sender's clean softmax saturated (p >= 0.99999), so the total-variation change from damaging one block was about 1e-5, near float32 rounding. The damage weight is now the mean absolute change of the sender's logit margin (clean-image class minus the largest other logit), taken from the float32 logits. The total-variation values are still saved. Decision rule B is unchanged.
+
 ## Open questions
 - Full run: the checksum variant helps on BRISC with DenseNet but hurts on PneumoniaMNIST. Decide how the paper states D48 (main pipeline unchanged; the run plan fixed it).
 - Full run: on BRISC with DenseNet, Grad-CAM's margin over the fixed map is small (+0.014) and reverses at ρ = 0.5; on PneumoniaMNIST with EfficientNet it does not hold. Decide how the paper states what the image-specific map adds.

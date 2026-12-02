@@ -1,0 +1,61 @@
+name: segA_sender_unet
+role: sender
+dataset: brisc3
+image_size: 128
+crop: head
+jpeg_quality: 75
+arch: unet_small
+pretrained: false
+seed: 0
+epochs: 40
+batch_size: 32
+lr: 0.001
+weight_decay: 0.0001
+warmup_epochs: 2
+loss: bce_dice
+augmentation:
+  max_rotation_deg: 10
+  max_shift_frac: 0.05
+  hflip: true
+device: mps
+n_train: 3312
+n_select: 555
+pilot_val_indices:
+- 2
+- 6
+- 12
+- 29
+- 44
+- 51
+- 84
+- 104
+- 138
+- 139
+- 172
+- 178
+- 224
+- 248
+- 280
+- 300
+- 322
+- 327
+- 338
+- 347
+- 370
+- 374
+- 395
+- 453
+- 456
+- 468
+- 482
+- 508
+- 512
+- 581
+meta:
+  git_commit: 81903c016bb07487f7666103d0319f51e1684294
+  python: 3.11.18
+  torch: 2.15.0
+  torchvision: 0.29.2
+  numpy: 2.4.6
+  platform: macOS-15.5-arm64-arm-64bit
+  machine: arm64

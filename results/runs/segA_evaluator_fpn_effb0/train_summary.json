@@ -1,0 +1,6 @@
+{
+  "best_epoch": 30,
+  "best_select_dice": 0.8380033803063106,
+  "train_time_s": 325.12790393829346,
+  "device": "mps"
+}
