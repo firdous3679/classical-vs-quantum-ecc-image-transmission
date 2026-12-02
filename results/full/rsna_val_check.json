@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "git_commit": "beca32673da845ce394b38eb5a9480c3905f079c-dirty",
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.4.6",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "tests": {
+    "C1 finite outputs, a mask for every setting and image": true,
+    "C2 error-free decode = Pillow; both evaluators right on >= 22/40 clean images and predict each class >= 5 times": true,
+    "C3 no setting exceeds its budget": true,
+    "C4 intact + concealed + silent = blocks per image": true,
+    "C5 full protection: bad blocks <= 5% and agreement >= no protection at every gamma": true,
+    "C6 no protection: agreement at the lowest gamma >= at the highest": true,
+    "C7 checksum missed-damage rate <= 0.001": true,
+    "C8 lesion-only protects lesion blocks first": true,
+    "C9 Grad-CAM, fixed-map and lesion weights are 16 x 16 and non-negative": true
+  },
+  "passed": true,
+  "detail": {
+    "bad_block_share_full_by_gamma": [
+      0.0,
+      0.0,
+      0.0,
+      2.9296875e-05,
+      8.7890625e-05,
+      0.000576171875,
+      0.0027587890625,
+      0.008984375
+    ],
+    "clean_correct_by_evaluator": [
+      31,
+      28
+    ],
+    "images": 40,
+    "git_commit": "beca32673da845ce394b38eb5a9480c3905f079c-dirty"
+  }
+}

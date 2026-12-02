@@ -78,71 +78,110 @@ def analyse(d):
                 "psnr_vs_original_median": ci(*st.median(psnr(q[..., 1].mean(1)))),
                 "ssim_vs_jpeg": ci(*st.wmean(q[..., 2].mean(1), np.ones(n, bool))),
                 "ssim_vs_original": ci(*st.wmean(q[..., 3].mean(1), np.ones(n, bool)))}
+    y_all = y
+    views = d["views"] if "views" in d.files else np.array([])
+    rsna = str(d["dataset"]) == "rsna"
+    PROB = d["prob"]
+
+    def evaluate(e, ev, m):
+        """All evaluator results on the images in boolean mask m (bootstrap over those images)."""
+        if True:
+            y = y_all[m]
+            n = int(m.sum())
+            st = Stats(n, K)
+            ref = d["ref_prob"][e][m].argmax(1)
+            Pe = PROB[e][m]                       # decompressed once (npz access re-reads the file)
+            present = [c for c in range(K) if (ref == c).any()]
+            flat_pred = d["flat_prob"][e].argmax(1)
+            floor_cb = max(np.mean([float(fp == c) for c in present]) for fp in flat_pred)
+            E = {"run": str(ev), "name": EV_NAME[e], "reference_counts": {classes[k]: int((ref == k).sum()) for k in range(K)},
+                 "clean_accuracy": float((ref == y).mean()), "clean_auc": ci(*st.auc(d["ref_prob"][e][m][None], y)), "n_images": n,
+                 "flat_floor": {"predicted": [classes[k] for k in flat_pred], "class_balanced": float(floor_cb)},
+                 "results": {}, "differences": {}, "mcnemar": {}}
+            boots, majority, calls = {}, {}, {}
+            for gi, g in enumerate(gammas):
+                for si, s in enumerate(sets):
+                    P = Pe[:, gi, :, si]                                               # (n, R, K)
+                    agree_runs = P.argmax(-1) == ref[:, None]
+                    agree = agree_runs.mean(1)
+                    pc = {c: st.wmean(agree, ref == c) for c in present}
+                    cb = (np.mean([v[0] for v in pc.values()]), np.nanmean([v[1] for v in pc.values()], 0))
+                    r = {"class_balanced_agreement": ci(*cb), "agreement_plain": ci(*st.wmean(agree, np.ones(n, bool))),
+                         "auc": ci(*st.auc(P.transpose(1, 0, 2), y)),
+                         "majority_agree_share": float((agree_runs.sum(1) >= maj).mean())}
+                    for k, c in enumerate(classes):
+                        r[f"agreement_{c}_images"] = ci(*st.wmean(agree, y == k))
+                    if rsna:     # opacity call rate on ground-truth opacity images; false-call rate on the others
+                        call = (P.argmax(-1) == 1).mean(1)
+                        calls[f"gamma={g}/{s}"] = st.wmean(call, y == 1)
+                        r["opacity_call_rate"] = ci(*calls[f"gamma={g}/{s}"])
+                        r["false_call_rate"] = ci(*st.wmean(call, y == 0))
+                    key = f"gamma={g}/{s}"
+                    E["results"][key] = r
+                    boots[key] = cb
+                    majority[key] = agree_runs.sum(1) >= maj
+            # paired differences and McNemar (one outcome per image)
+            srcs = ["variance", "fixedmap", "gradcam"] + (["lesion"] if any("lesion/" in s for s in sets) else [])
+            for g in gammas:
+                for rho in rhos:
+                    for rule in ("weight", "gain"):
+                        gc = f"gamma={g}/main|gradcam/{rule}@{rho}"
+                        for other in [f"main|variance/{rule}@{rho}", f"main|shuffle@{rho}", f"main|fixedmap/{rule}@{rho}",
+                                      "main|none"] + ([f"main|lesion/{rule}@{rho}"] if "lesion" in srcs else []):
+                            o = f"gamma={g}/{other}"
+                            E["differences"][f"{gc} - {other}"] = ci(boots[gc][0] - boots[o][0], boots[gc][1] - boots[o][1])
+                            a_, b_ = majority[gc], majority[o]
+                            x1, x2 = int((a_ & ~b_).sum()), int((~a_ & b_).sum())
+                            E["mcnemar"][f"{gc} vs {other}"] = {"gradcam_only": x1, "other_only": x2,
+                                                                 "p_exact": float(binomtest(min(x1, x2), x1 + x2, 0.5).pvalue) if x1 + x2 else 1.0}
+                    for src in srcs:
+                        a_k, b_k = f"gamma={g}/main|{src}/gain@{rho}", f"gamma={g}/main|{src}/weight@{rho}"
+                        E["differences"][f"{a_k} - {src}/weight@{rho}"] = ci(boots[a_k][0] - boots[b_k][0], boots[a_k][1] - boots[b_k][1])
+                if f"gamma={g}/checksum|gradcam/weight@0.25" in boots:
+                    for s in ["none", "full", "shuffle@0.25", "variance/weight@0.25", "fixedmap/weight@0.25", "gradcam/weight@0.25"]:
+                        a_k, b_k = f"gamma={g}/checksum|{s}", f"gamma={g}/main|{s}"
+                        E["differences"][f"{a_k} - main|{s}"] = ci(boots[a_k][0] - boots[b_k][0], boots[a_k][1] - boots[b_k][1])
+            if rsna:
+                E["clean_opacity_call_rate"] = ci(*st.wmean((ref == 1).astype(float), y == 1))
+                E["call_rate_differences"] = {}
+                for g in gammas:
+                    for rho in rhos:
+                        gc = f"gamma={g}/main|gradcam/weight@{rho}"
+                        for other in [f"main|variance/weight@{rho}", f"main|shuffle@{rho}", f"main|fixedmap/weight@{rho}",
+                                      f"main|lesion/weight@{rho}", "main|none"]:
+                            o = f"gamma={g}/{other}"
+                            E["call_rate_differences"][f"{gc} - {other}"] = ci(calls[gc][0] - calls[o][0], calls[gc][1] - calls[o][1])
+                    for s in ["none", "full", "shuffle@0.25", "variance/weight@0.25", "fixedmap/weight@0.25", "gradcam/weight@0.25"]:
+                        a_k, b_k = f"gamma={g}/checksum|{s}", f"gamma={g}/main|{s}"
+                        if a_k in calls:
+                            E["call_rate_differences"][f"{a_k} - main|{s}"] = ci(calls[a_k][0] - calls[b_k][0], calls[a_k][1] - calls[b_k][1])
+            # primary point
+            g, rho = PRIMARY
+            if g in gammas:
+                gc = f"gamma={g}/main|gradcam/weight@{rho}"
+                prim = {"gradcam": E["results"][gc]["class_balanced_agreement"], "comparisons": {}}
+                for name, other in [("variance", f"main|variance/weight@{rho}"), ("shuffle", f"main|shuffle@{rho}"),
+                                    ("fixed map", f"main|fixedmap/weight@{rho}")]:
+                    dd = E["differences"][f"{gc} - {other}"]
+                    prim["comparisons"][name] = {"other": E["results"][f"gamma={g}/{other}"]["class_balanced_agreement"],
+                                                 "difference": dd, "holds": bool(dd["ci95_low"] > 0),
+                                                 "mcnemar": E["mcnemar"][f"{gc} vs {other}"]}
+                prim["none"] = E["results"][f"gamma={g}/main|none"]["class_balanced_agreement"]
+                prim["full"] = E["results"][f"gamma={g}/main|full"]["class_balanced_agreement"]
+                if "lesion" in srcs and not rsna:     # RSNA: expert region reported on opacity images (call rate)
+                    prim["lesion"] = E["results"][f"gamma={g}/main|lesion/weight@{rho}"]["class_balanced_agreement"]
+                prim["per_class"] = {c: E["results"][gc][f"agreement_{c}_images"] for c in classes}
+                E["primary"] = prim
+            return E
+
     for e, ev in enumerate(d["evaluators"]):
-        ref = d["ref_prob"][e].argmax(1)
-        present = [c for c in range(K) if (ref == c).any()]
-        flat_pred = d["flat_prob"][e].argmax(1)
-        floor_cb = max(np.mean([float(fp == c) for c in present]) for fp in flat_pred)
-        E = {"run": str(ev), "name": EV_NAME[e], "reference_counts": {classes[k]: int((ref == k).sum()) for k in range(K)},
-             "clean_accuracy": float((ref == y).mean()), "clean_auc": ci(*st.auc(d["ref_prob"][e][None], y)),
-             "flat_floor": {"predicted": [classes[k] for k in flat_pred], "class_balanced": float(floor_cb)},
-             "results": {}, "differences": {}, "mcnemar": {}}
-        boots, majority = {}, {}
-        for gi, g in enumerate(gammas):
-            for si, s in enumerate(sets):
-                P = d["prob"][e][:, gi, :, si]                                     # (n, R, K)
-                agree_runs = P.argmax(-1) == ref[:, None]
-                agree = agree_runs.mean(1)
-                pc = {c: st.wmean(agree, ref == c) for c in present}
-                cb = (np.mean([v[0] for v in pc.values()]), np.nanmean([v[1] for v in pc.values()], 0))
-                r = {"class_balanced_agreement": ci(*cb), "agreement_plain": ci(*st.wmean(agree, np.ones(n, bool))),
-                     "auc": ci(*st.auc(P.transpose(1, 0, 2), y)),
-                     "majority_agree_share": float((agree_runs.sum(1) >= maj).mean())}
-                for k, c in enumerate(classes):
-                    r[f"agreement_{c}_images"] = ci(*st.wmean(agree, y == k))
-                key = f"gamma={g}/{s}"
-                E["results"][key] = r
-                boots[key] = cb
-                majority[key] = agree_runs.sum(1) >= maj
-        # paired differences and McNemar (one outcome per image)
-        srcs = ["variance", "fixedmap", "gradcam"] + (["lesion"] if any("lesion/" in s for s in sets) else [])
-        for g in gammas:
-            for rho in rhos:
-                for rule in ("weight", "gain"):
-                    gc = f"gamma={g}/main|gradcam/{rule}@{rho}"
-                    for other in [f"main|variance/{rule}@{rho}", f"main|shuffle@{rho}", f"main|fixedmap/{rule}@{rho}",
-                                  "main|none"] + ([f"main|lesion/{rule}@{rho}"] if "lesion" in srcs else []):
-                        o = f"gamma={g}/{other}"
-                        E["differences"][f"{gc} - {other}"] = ci(boots[gc][0] - boots[o][0], boots[gc][1] - boots[o][1])
-                        a_, b_ = majority[gc], majority[o]
-                        x1, x2 = int((a_ & ~b_).sum()), int((~a_ & b_).sum())
-                        E["mcnemar"][f"{gc} vs {other}"] = {"gradcam_only": x1, "other_only": x2,
-                                                             "p_exact": float(binomtest(min(x1, x2), x1 + x2, 0.5).pvalue) if x1 + x2 else 1.0}
-                for src in srcs:
-                    a_k, b_k = f"gamma={g}/main|{src}/gain@{rho}", f"gamma={g}/main|{src}/weight@{rho}"
-                    E["differences"][f"{a_k} - {src}/weight@{rho}"] = ci(boots[a_k][0] - boots[b_k][0], boots[a_k][1] - boots[b_k][1])
-            if f"gamma={g}/checksum|gradcam/weight@0.25" in boots:
-                for s in ["none", "full", "shuffle@0.25", "variance/weight@0.25", "fixedmap/weight@0.25", "gradcam/weight@0.25"]:
-                    a_k, b_k = f"gamma={g}/checksum|{s}", f"gamma={g}/main|{s}"
-                    E["differences"][f"{a_k} - main|{s}"] = ci(boots[a_k][0] - boots[b_k][0], boots[a_k][1] - boots[b_k][1])
-        # primary point
-        g, rho = PRIMARY
-        if g in gammas:
-            gc = f"gamma={g}/main|gradcam/weight@{rho}"
-            prim = {"gradcam": E["results"][gc]["class_balanced_agreement"], "comparisons": {}}
-            for name, other in [("variance", f"main|variance/weight@{rho}"), ("shuffle", f"main|shuffle@{rho}"),
-                                ("fixed map", f"main|fixedmap/weight@{rho}")]:
-                dd = E["differences"][f"{gc} - {other}"]
-                prim["comparisons"][name] = {"other": E["results"][f"gamma={g}/{other}"]["class_balanced_agreement"],
-                                             "difference": dd, "holds": bool(dd["ci95_low"] > 0),
-                                             "mcnemar": E["mcnemar"][f"{gc} vs {other}"]}
-            prim["none"] = E["results"][f"gamma={g}/main|none"]["class_balanced_agreement"]
-            prim["full"] = E["results"][f"gamma={g}/main|full"]["class_balanced_agreement"]
-            if "lesion" in srcs:
-                prim["lesion"] = E["results"][f"gamma={g}/main|lesion/weight@{rho}"]["class_balanced_agreement"]
-            prim["per_class"] = {c: E["results"][gc][f"agreement_{c}_images"] for c in classes}
-            E["primary"] = prim
+        E = evaluate(e, ev, np.ones(n, bool))
+        if len(views):            # RSNA: every result also for AP only and PA only (Stage 6b rule)
+            E["by_view"] = {v: evaluate(e, ev, views == v) for v in ("AP", "PA")}
         res["evaluators"][str(e)] = E
+    if len(views):
+        res["view_counts"] = {v: {"images": int((views == v).sum()), "opacity": int(((views == v) & (y == 1)).sum())}
+                              for v in ("AP", "PA")}
     return res
 
 
@@ -183,6 +222,62 @@ def tables(res):
                              f" | {r['auc']['value']:.3f} | {b['share_intact']['value']:.3f} | {b['share_concealed']['value']:.3f} | "
                              f"{b['share_silent']['value']:.3f} | {b['protected_blocks_mean']:.1f} |")
             L.append("")
+    return L
+
+
+def views_tables(res):
+    """RSNA: all images, AP only, PA only; class-balanced agreement, opacity call rate (ground-truth opacity images),
+    false-call rate (no-opacity images). The expert-region reference is read on opacity images (call rate)."""
+    vc = res["view_counts"]
+    L = [f"# Full experiments: {res['dataset']} test set by view, with the opacity call rate\n",
+         "Generated by `python scripts/full_summary.py`. Every result for all images, AP only and PA only (images resampled "
+         "within the view). Opacity call rate = share of runs the evaluator calls opacity, on ground-truth opacity images; "
+         "false-call rate = the same on no-opacity images. The expert-region reference (opacity boxes) has no region on "
+         "no-opacity images, so it is read through the opacity call rate only. Estimate [95% bootstrap CI].\n",
+         f"Images: all {res['n_images']} ({res['ground_truth_counts']}); AP {vc['AP']['images']} ({vc['AP']['opacity']} opacity); "
+         f"PA {vc['PA']['images']} ({vc['PA']['opacity']} opacity).\n"]
+    g0, r0 = PRIMARY
+    order = ["none", "shuffle", "variance/weight", "fixedmap/weight", "gradcam/weight", "lesion/weight", "variance/gain",
+             "fixedmap/gain", "gradcam/gain", "lesion/gain", "full"]
+    for e, E in res["evaluators"].items():
+        subs = [("all images", E), ("AP", E["by_view"]["AP"]), ("PA", E["by_view"]["PA"])]
+        L.append(f"## Evaluator: {E['name']} (`{E['run']}`)\n")
+        L += ["### Clean images\n", "| Subset | n | Clean accuracy | Clean AUC | Clean opacity call rate |", "|---|---|---|---|---|"]
+        for nm, X in subs:
+            L.append(f"| {nm} | {X['n_images']} | {X['clean_accuracy']:.3f} | {f3(X['clean_auc'])} | {f3(X['clean_opacity_call_rate'])} |")
+        L += [f"\n### Primary point (gamma = {g0}, rho = {r0})\n",
+              "| Subset | Scheme | Class-balanced agreement | Opacity call rate | False-call rate | AUC |", "|---|---|---|---|---|---|"]
+        for nm, X in subs:
+            for sc in order:
+                k = f"gamma={g0}/{sname(sc, r0)}"
+                r = X["results"][k]
+                cb = "–" if sc.startswith("lesion") else f3(r["class_balanced_agreement"])
+                L.append(f"| {nm} | {show(sc)} | {cb} | {f3(r['opacity_call_rate'])} | {f3(r['false_call_rate'])} | {f3(r['auc'])} |")
+        L += [f"\n### Primary comparisons by view (Grad-CAM minus other, weight rule, gamma = {g0}, rho = {r0})\n",
+              "| Subset | Comparison | Class-balanced agreement | McNemar (Grad-CAM only / other only, p) | Opacity call rate |",
+              "|---|---|---|---|---|"]
+        gc = f"gamma={g0}/main|gradcam/weight@{r0}"
+        for nm, X in subs:
+            for lab, o in [("variance", f"main|variance/weight@{r0}"), ("shuffle", f"main|shuffle@{r0}"),
+                           ("fixed map", f"main|fixedmap/weight@{r0}"), ("expert-region reference", f"main|lesion/weight@{r0}"),
+                           ("none", "main|none")]:
+                cbd = "–" if "lesion" in o else fd(X["differences"][f"{gc} - {o}"])
+                m = X["mcnemar"][f"{gc} vs {o}"]
+                mc = "–" if "lesion" in o else f"{m['gradcam_only']}/{m['other_only']}, p = {m['p_exact']:.2g}"
+                L.append(f"| {nm} | − {lab} | {cbd} | {mc} | {fd(X['call_rate_differences'][f'{gc} - {o}'])} |")
+        for nm, X in subs:
+            L += [f"\n### {nm}: class-balanced agreement / opacity call rate, weight rule\n",
+                  "| gamma | rho | none | shuffle | variance | fixed map | Grad-CAM | expert-region ref. (call rate) | full |",
+                  "|---|---|---|---|---|---|---|---|---|"]
+            for rho in res["rhos"]:
+                for g in res["gammas"]:
+                    cell = lambda sc: X["results"][f"gamma={g}/{sname(sc, rho)}"]
+                    vals = [f"{cell(sc)['class_balanced_agreement']['value']:.3f} / {cell(sc)['opacity_call_rate']['value']:.3f}"
+                            for sc in ["none", "shuffle", "variance/weight", "fixedmap/weight", "gradcam/weight"]]
+                    vals.append(f"{cell('lesion/weight')['opacity_call_rate']['value']:.3f}")
+                    vals.append(f"{cell('full')['class_balanced_agreement']['value']:.3f} / {cell('full')['opacity_call_rate']['value']:.3f}")
+                    L.append(f"| {g:g} | {rho:g} | " + " | ".join(vals) + " |")
+        L.append("")
     return L
 
 
@@ -238,7 +333,7 @@ def figures(res, sfx):
             a = ax[r_, c_]
             for s in col:
                 k0 = f"gamma={G[0]}/{sname(s, rho)}"
-                if k0 not in E["results"]:
+                if k0 not in E["results"] or (s == "lesion/weight" and "view_counts" in res):   # RSNA: expert region via call rate
                     continue
                 Es = [E["results"][f"gamma={g}/{sname(s, rho)}"]["class_balanced_agreement"] for g in G]
                 v = np.array([x["value"] for x in Es])
@@ -333,6 +428,8 @@ def main():
         (OUT / f"{tag}_tables.md").write_text("\n".join(tables(res)) + "\n")
         (OUT / f"{tag}_checksum.md").write_text("\n".join(checksum_tables(res)) + "\n")
         (OUT / f"{tag}_quality.md").write_text("\n".join(quality_tables(res)) + "\n")
+        if "view_counts" in res:
+            (OUT / f"{tag}_views.md").write_text("\n".join(views_tables(res)) + "\n")
         figures(res, a.suffix if a.split == "test" else f"_{a.split}{a.suffix}")
     rep = report(all_res) if all("primary" in E for r in all_res for E in r["evaluators"].values()) else ["(no primary point in these files)"]
     name = "report" if (a.split == "test" and not a.suffix) else f"report_{a.split}{a.suffix}"

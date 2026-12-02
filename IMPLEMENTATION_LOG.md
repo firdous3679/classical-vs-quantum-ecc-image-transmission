@@ -831,6 +831,12 @@ Firdous: Experiments A and B do not pass; all results are kept and reported as *
 
 **Pre-run tests passed (1 Dec 2026):** (i) resume: an RSNA validation smoke run (2 images, batch size 1) stopped after the first batch and resumed gave a file identical, array by array, to an uninterrupted run (36 arrays; `budget` compared with NaN = NaN); (ii) the edited `full_run.py` gives identical smoke outputs to the committed version for PneumoniaMNIST and BRISC (33 arrays each). The RSNA fixed map (mean sender Grad-CAM over the 20,563 training images) was built by the first smoke run: `outputs/importance/rsna_fixed_map_train.npy`.
 
+### RSNA check on 40 validation images — result, before the test run (1 Dec 2026)
+`python scripts/full_run.py --dataset rsna --split val --n-per-class 10 --batch-size 10` (about 17 s per image), then `python scripts/full_check.py --file outputs/full/rsna_val.npz` → `results/full/rsna_val_check.md`: **all nine tests C1–C9 PASS.** Clean images right: DenseNet 31 / 40, EfficientNet 28 / 40. Full protection bad-block share 0 (gamma <= 0.02) to 0.009 (gamma = 0.12).
+Observations on the validation images, recorded before the test set was touched (no machinery fault, so rule 2 says continue): at gamma = 0.12, rho = 0.25 (DenseNet) no protection calls almost nothing opacity (call rate 0.06; damaged films look like "no opacity", as in Stage 7); Grad-CAM and the fixed map are level (class-balanced 0.721 vs 0.731; call rate 0.392 vs 0.415); the expert-region reference gives a lower call rate (0.273). Timing: about 17 s per image, so the test run takes about 21 hours.
+The analysis script got RSNA additions (by-view tables, opacity call rate; the expert-region reference read through the call rate); its PneumoniaMNIST / BRISC output is unchanged (BRISC validation summary identical).
+The test run starts now with the frozen configuration: `caffeinate -i -s python scripts/full_run.py --dataset rsna --split test --batch-size 100`.
+
 ## Open questions
 - **Future work, not to be run (Firdous, 1 Dec 2026):** a combined map (per-image map plus the fixed map). Reason: on BRISC segmentation the per-image map wins at rho = 0.1 but loses at rho = 0.25, because unprotected background blocks create false tumour pixels; a combination might get both effects. Not tested.
 - Full run: the checksum variant helps on BRISC with DenseNet but hurts on PneumoniaMNIST. Decide how the paper states D48 (main pipeline unchanged; the run plan fixed it).
