@@ -10,22 +10,27 @@ Main choices, fixed before the run and unchanged here even where another option 
 
 Naming: the BRISC scheme that protects tumour-mask blocks first, called "lesion-only upper bound" in the plan, is called the **expert-region reference** (D51); it is not an upper bound in these results.
 
+RSNA (simulation commit 187d89e): same design, plus the RSNA rules fixed before any RSNA training (Stage 6b): every result for all images, AP only and PA only (images resampled within the view), and the **opacity call rate** = share of runs the evaluator calls opacity, on ground-truth opacity images. The expert-region reference uses the opacity boxes; images without opacity have no region, so it is read through the call rate only. Primary = all images; AP / PA and the call rate are secondary.
+
 ## 1. Numbers the paper will quote
 
 ### 1a. Setup and clean references (secondary)
 
-| Quantity | PneumoniaMNIST | BRISC | Label |
-|---|---|---|---|
-| Test images (ground truth) | 624 (normal 234, pneumonia 390) | 860 (glioma 254, meningioma 306, pituitary 300) | secondary |
-| Channel runs per image and setting | 20 | 20 | secondary |
-| 8x8 blocks per image | 64 | 256 | secondary |
-| Error-free decode equal to Pillow | 624/624 | 860/860 | secondary |
-| DenseNet-121: clean accuracy (JPEG-75) | 0.944 | 0.987 | secondary |
-| DenseNet-121: clean AUC | 0.990 [0.984, 0.995] | 0.999 [0.998, 1.000] | secondary |
-| DenseNet-121: flat-image floor (class-balanced) | 0.500 | 0.333 | secondary |
-| EfficientNet-B0: clean accuracy (JPEG-75) | 0.929 | 0.984 | secondary |
-| EfficientNet-B0: clean AUC | 0.975 [0.960, 0.988] | 1.000 [0.999, 1.000] | secondary |
-| EfficientNet-B0: flat-image floor (class-balanced) | 0.500 | 0.333 | secondary |
+| Quantity | PneumoniaMNIST | BRISC | RSNA | Label |
+|---|---|---|---|---|
+| Test images (ground truth) | 624 (normal 234, pneumonia 390) | 860 (glioma 254, meningioma 306, pituitary 300) | 4496 (no_opacity 3472, opacity 1024) | secondary |
+| Channel runs per image and setting | 20 | 20 | 20 | secondary |
+| 8x8 blocks per image | 64 | 256 | 256 | secondary |
+| Error-free decode equal to Pillow | 624/624 | 860/860 | 4496/4496 | secondary |
+| RSNA views | – | – | AP 2018 (796 opacity); PA 2478 (228 opacity) | secondary |
+| DenseNet-121: clean accuracy (JPEG-75) | 0.944 | 0.987 | 0.784 | secondary |
+| DenseNet-121: clean AUC | 0.990 [0.984, 0.995] | 0.999 [0.998, 1.000] | 0.874 [0.862, 0.885] | secondary |
+| DenseNet-121: flat-image floor (class-balanced) | 0.500 | 0.333 | 0.500 | secondary |
+| DenseNet-121: clean opacity call rate | – | – | 0.787 [0.763, 0.812] | secondary |
+| EfficientNet-B0: clean accuracy (JPEG-75) | 0.929 | 0.984 | 0.756 | secondary |
+| EfficientNet-B0: clean AUC | 0.975 [0.960, 0.988] | 1.000 [0.999, 1.000] | 0.879 [0.868, 0.890] | secondary |
+| EfficientNet-B0: flat-image floor (class-balanced) | 0.500 | 0.333 | 0.500 | secondary |
+| EfficientNet-B0: clean opacity call rate | – | – | 0.852 [0.831, 0.873] | secondary |
 
 Logical error rate per codeword (Z-type, BP+OSD, 10^6 codewords per gamma; same pools for both datasets; secondary): gamma 0.005: 0 observed; gamma 0.01: 0 observed; gamma 0.02: 0 observed; gamma 0.04: 4.0e-06; gamma 0.06: 1.4e-05; gamma 0.08: 1.1e-04; gamma 0.1: 4.9e-04; gamma 0.12: 1.6e-03.
 
@@ -142,6 +147,140 @@ Logical error rate per codeword (Z-type, BP+OSD, 10^6 codewords per gamma; same 
 | expert-region reference | 62.5 | 0.395 | 0.192 | 0.413 | 15.8 | 0.570 |
 | full | 256.0 | 0.989 | 0.003 | 0.008 | 35.2 | 0.992 |
 
+### 1d. RSNA, DenseNet-121, primary point (gamma = 0.12, rho = 0.25, weight rule)
+
+| Quantity | Value | Label |
+|---|---|---|
+| Agreement, Grad-CAM | 0.717 [0.708, 0.726] | primary |
+| Agreement, variance | 0.537 [0.535, 0.540] | primary |
+| Agreement, shuffle | 0.575 [0.570, 0.579] | primary |
+| Agreement, fixed map | 0.741 [0.732, 0.749] | primary |
+| Agreement, none | 0.523 [0.521, 0.525] | secondary |
+| Agreement, full | 0.982 [0.980, 0.984] | secondary |
+| Grad-CAM − variance | +0.179 [+0.172, +0.187] (holds); McNemar 649/2 images, p = 4.5e-191 | primary |
+| Grad-CAM − shuffle | +0.142 [+0.135, +0.149] (holds); McNemar 577/4 images, p = 1.2e-165 | primary |
+| Grad-CAM − fixed map | -0.024 [-0.029, -0.019] (does not hold); McNemar 96/146 images, p = 0.0016 | primary |
+| Opacity call rate, Grad-CAM | 0.463 [0.440, 0.487] | secondary |
+| Opacity call rate, variance | 0.091 [0.084, 0.098] | secondary |
+| Opacity call rate, shuffle | 0.174 [0.163, 0.185] | secondary |
+| Opacity call rate, fixed map | 0.499 [0.475, 0.523] | secondary |
+| Opacity call rate, expert-region reference | 0.360 [0.339, 0.380] | secondary |
+| Opacity call rate, none | 0.058 [0.053, 0.063] | secondary |
+| Opacity call rate, full | 0.779 [0.756, 0.804] | secondary |
+| Opacity call rate, Grad-CAM − variance | +0.372 [+0.352, +0.392] | secondary |
+| Opacity call rate, Grad-CAM − shuffle | +0.289 [+0.271, +0.306] | secondary |
+| Opacity call rate, Grad-CAM − fixed map | -0.035 [-0.047, -0.023] | secondary |
+| Opacity call rate, Grad-CAM − expert-region reference | +0.103 [+0.090, +0.116] | secondary |
+| False-call rate (no-opacity images), Grad-CAM | 0.075 [0.069, 0.081] | secondary |
+| Grad-CAM, agreement on no_opacity images (ground truth) | 0.839 [0.829, 0.850] | secondary |
+| Grad-CAM, agreement on opacity images (ground truth) | 0.665 [0.643, 0.688] | secondary |
+| Grad-CAM, AUC | 0.798 [0.784, 0.811] | secondary |
+| Grad-CAM, plain agreement | 0.800 [0.790, 0.809] | secondary |
+| Grad-CAM, gain rule | 0.730 [0.721, 0.739] | secondary |
+| Gain − weight (Grad-CAM) | +0.013 [+0.011, +0.015] | secondary |
+| Checksum − main (Grad-CAM) | -0.015 [-0.020, -0.010] | secondary |
+
+### 1d′. RSNA, EfficientNet-B0, primary point (gamma = 0.12, rho = 0.25, weight rule)
+
+| Quantity | Value | Label |
+|---|---|---|
+| Agreement, Grad-CAM | 0.864 [0.856, 0.872] | secondary |
+| Agreement, variance | 0.716 [0.709, 0.724] | secondary |
+| Agreement, shuffle | 0.773 [0.765, 0.781] | secondary |
+| Agreement, fixed map | 0.898 [0.892, 0.905] | secondary |
+| Agreement, none | 0.702 [0.695, 0.710] | secondary |
+| Agreement, full | 0.985 [0.983, 0.987] | secondary |
+| Grad-CAM − variance | +0.148 [+0.140, +0.155] (holds); McNemar 639/77 images, p = 4.4e-111 | secondary |
+| Grad-CAM − shuffle | +0.091 [+0.084, +0.098] (holds); McNemar 427/108 images, p = 7.5e-46 | secondary |
+| Grad-CAM − fixed map | -0.034 [-0.040, -0.028] (does not hold); McNemar 107/266 images, p = 9.6e-17 | secondary |
+| Opacity call rate, Grad-CAM | 0.765 [0.743, 0.788] | secondary |
+| Opacity call rate, variance | 0.504 [0.483, 0.525] | secondary |
+| Opacity call rate, shuffle | 0.624 [0.602, 0.647] | secondary |
+| Opacity call rate, fixed map | 0.800 [0.780, 0.821] | secondary |
+| Opacity call rate, expert-region reference | 0.773 [0.752, 0.793] | secondary |
+| Opacity call rate, none | 0.487 [0.467, 0.508] | secondary |
+| Opacity call rate, full | 0.847 [0.827, 0.868] | secondary |
+| Opacity call rate, Grad-CAM − variance | +0.262 [+0.243, +0.281] | secondary |
+| Opacity call rate, Grad-CAM − shuffle | +0.141 [+0.126, +0.158] | secondary |
+| Opacity call rate, Grad-CAM − fixed map | -0.035 [-0.047, -0.023] | secondary |
+| Opacity call rate, Grad-CAM − expert-region reference | -0.007 [-0.020, +0.005] | secondary |
+| False-call rate (no-opacity images), Grad-CAM | 0.209 [0.197, 0.221] | secondary |
+| Grad-CAM, agreement on no_opacity images (ground truth) | 0.885 [0.876, 0.893] | secondary |
+| Grad-CAM, agreement on opacity images (ground truth) | 0.874 [0.857, 0.890] | secondary |
+| Grad-CAM, AUC | 0.853 [0.841, 0.865] | secondary |
+| Grad-CAM, plain agreement | 0.882 [0.875, 0.889] | secondary |
+| Grad-CAM, gain rule | 0.868 [0.860, 0.876] | secondary |
+| Gain − weight (Grad-CAM) | +0.004 [+0.003, +0.006] | secondary |
+| Checksum − main (Grad-CAM) | -0.016 [-0.022, -0.011] | secondary |
+
+**RSNA, block fates and image quality at the primary point (do not depend on the evaluator; secondary):**
+
+| Scheme | Protected blocks (mean) | Intact | Concealed | Silent | PSNR vs JPEG (dB, median) | SSIM vs JPEG |
+|---|---|---|---|---|---|---|
+| none | 0.0 | 0.179 | 0.278 | 0.543 | 16.3 | 0.546 |
+| shuffle | 64.3 | 0.382 | 0.209 | 0.409 | 17.9 | 0.660 |
+| variance | 45.3 | 0.341 | 0.231 | 0.428 | 17.9 | 0.642 |
+| fixed map | 63.5 | 0.384 | 0.211 | 0.405 | 17.3 | 0.666 |
+| Grad-CAM | 63.2 | 0.383 | 0.211 | 0.406 | 17.4 | 0.663 |
+| expert-region reference | 64.3 | 0.383 | 0.209 | 0.408 | 17.8 | 0.661 |
+| full | 256.0 | 0.991 | 0.003 | 0.006 | 38.5 | 0.995 |
+
+### 1e. RSNA by view, primary point (gamma = 0.12, rho = 0.25, weight rule; secondary)
+
+Images resampled within the view. Opacity call rate on ground-truth opacity images of that view.
+
+**DenseNet-121**
+
+| Quantity | AP | PA |
+|---|---|---|
+| Images (opacity) | 2018 (796) | 2478 (228) |
+| Clean AUC | 0.818 [0.799, 0.837] | 0.850 [0.825, 0.873] |
+| Clean opacity call rate | 0.868 [0.844, 0.892] | 0.504 [0.440, 0.569] |
+| Agreement, Grad-CAM | 0.739 [0.729, 0.750] | 0.602 [0.587, 0.619] |
+| Agreement, variance | 0.540 [0.537, 0.543] | 0.516 [0.511, 0.521] |
+| Agreement, shuffle | 0.580 [0.574, 0.585] | 0.530 [0.524, 0.536] |
+| Agreement, fixed map | 0.762 [0.752, 0.772] | 0.623 [0.608, 0.640] |
+| Agreement, none | 0.525 [0.522, 0.527] | 0.508 [0.505, 0.511] |
+| Agreement, full | 0.981 [0.978, 0.983] | 0.970 [0.964, 0.975] |
+| Grad-CAM − variance | +0.200 [+0.191, +0.208]; McNemar 595/2, p = 6.9e-175 | +0.087 [+0.073, +0.102]; McNemar 54/0, p = 1.1e-16 |
+| Grad-CAM − shuffle | +0.160 [+0.152, +0.168]; McNemar 526/3, p = 2.8e-152 | +0.073 [+0.060, +0.087]; McNemar 51/1, p = 2.4e-14 |
+| Grad-CAM − fixed map | -0.022 [-0.029, -0.016]; McNemar 82/126, p = 0.0028 | -0.021 [-0.032, -0.009]; McNemar 14/20, p = 0.39 |
+| Opacity call rate, Grad-CAM | 0.550 [0.524, 0.576] | 0.162 [0.126, 0.202] |
+| Opacity call rate, variance | 0.110 [0.102, 0.118] | 0.026 [0.017, 0.037] |
+| Opacity call rate, shuffle | 0.212 [0.199, 0.225] | 0.042 [0.031, 0.054] |
+| Opacity call rate, fixed map | 0.592 [0.566, 0.617] | 0.173 [0.137, 0.212] |
+| Opacity call rate, expert-region reference | 0.431 [0.408, 0.454] | 0.112 [0.086, 0.142] |
+| Opacity call rate, none | 0.070 [0.064, 0.076] | 0.015 [0.010, 0.021] |
+| Opacity call rate, full | 0.863 [0.840, 0.886] | 0.489 [0.428, 0.551] |
+| Opacity call rate, Grad-CAM − fixed map | -0.042 [-0.056, -0.029] | -0.011 [-0.031, +0.009] |
+| Opacity call rate, Grad-CAM − expert-region reference | +0.119 [+0.104, +0.135] | +0.050 [+0.031, +0.072] |
+
+**EfficientNet-B0**
+
+| Quantity | AP | PA |
+|---|---|---|
+| Images (opacity) | 2018 (796) | 2478 (228) |
+| Clean AUC | 0.822 [0.804, 0.841] | 0.861 [0.837, 0.883] |
+| Clean opacity call rate | 0.915 [0.895, 0.933] | 0.632 [0.571, 0.694] |
+| Agreement, Grad-CAM | 0.877 [0.866, 0.887] | 0.757 [0.740, 0.776] |
+| Agreement, variance | 0.746 [0.736, 0.755] | 0.568 [0.559, 0.577] |
+| Agreement, shuffle | 0.789 [0.779, 0.799] | 0.634 [0.622, 0.647] |
+| Agreement, fixed map | 0.894 [0.884, 0.903] | 0.840 [0.823, 0.856] |
+| Agreement, none | 0.726 [0.717, 0.735] | 0.567 [0.558, 0.577] |
+| Agreement, full | 0.982 [0.979, 0.985] | 0.975 [0.971, 0.980] |
+| Grad-CAM − variance | +0.131 [+0.121, +0.141]; McNemar 422/46, p = 3.7e-77 | +0.190 [+0.174, +0.206]; McNemar 217/31, p = 1.5e-35 |
+| Grad-CAM − shuffle | +0.088 [+0.079, +0.097]; McNemar 261/67, p = 3.5e-28 | +0.124 [+0.108, +0.139]; McNemar 166/41, p = 4.9e-19 |
+| Grad-CAM − fixed map | -0.017 [-0.025, -0.009]; McNemar 59/137, p = 2.5e-08 | -0.083 [-0.100, -0.066]; McNemar 48/129, p = 9.3e-10 |
+| Opacity call rate, Grad-CAM | 0.854 [0.832, 0.874] | 0.455 [0.401, 0.516] |
+| Opacity call rate, variance | 0.608 [0.586, 0.632] | 0.139 [0.116, 0.166] |
+| Opacity call rate, shuffle | 0.732 [0.710, 0.754] | 0.247 [0.213, 0.284] |
+| Opacity call rate, fixed map | 0.877 [0.857, 0.896] | 0.531 [0.474, 0.586] |
+| Opacity call rate, expert-region reference | 0.850 [0.830, 0.869] | 0.501 [0.449, 0.556] |
+| Opacity call rate, none | 0.584 [0.563, 0.607] | 0.147 [0.124, 0.173] |
+| Opacity call rate, full | 0.914 [0.895, 0.932] | 0.615 [0.556, 0.674] |
+| Opacity call rate, Grad-CAM − fixed map | -0.023 [-0.035, -0.012] | -0.076 [-0.116, -0.036] |
+| Opacity call rate, Grad-CAM − expert-region reference | +0.004 [-0.008, +0.015] | -0.046 [-0.086, -0.007] |
+
 ## 2. Grad-CAM minus fixed map, every gamma and rho (weight rule; values secondary, win counts exploratory)
 
 Cell: paired difference [95% CI]; McNemar p (one outcome per image, agrees in >= 11 of 20 runs). **A** = Grad-CAM wins (CI above 0), **B** = fixed map wins (CI below 0), – = neither.
@@ -206,6 +345,36 @@ Of 24 points: Grad-CAM wins 13, fixed map wins 11, neither 0. Grad-CAM's point e
 
 Of 24 points: Grad-CAM wins 15, fixed map wins 1, neither 8. Grad-CAM's point estimate is higher at 19 of 24. (exploratory)
 
+### RSNA, DenseNet-121
+
+| gamma | rho = 0.1 | rho = 0.25 | rho = 0.5 |
+|---|---|---|---|
+| 0.005 | +0.001 [-0.001, +0.002] –; p = 0.23 | -0.009 [-0.010, -0.007] B; p = 0.00094 | -0.013 [-0.015, -0.011] B; p = 0.0023 |
+| 0.01 | +0.001 [-0.001, +0.004] –; p = 0.068 | -0.012 [-0.015, -0.010] B; p = 0.014 | -0.020 [-0.022, -0.017] B; p = 0.00062 |
+| 0.02 | +0.006 [+0.003, +0.010] A; p = 0.69 | -0.014 [-0.017, -0.010] B; p = 0.00026 | -0.026 [-0.030, -0.023] B; p = 9.7e-07 |
+| 0.04 | +0.009 [+0.005, +0.013] A; p = 0.15 | -0.018 [-0.022, -0.013] B; p = 4e-08 | -0.035 [-0.040, -0.030] B; p = 5.5e-17 |
+| 0.06 | +0.007 [+0.003, +0.012] A; p = 0.027 | -0.020 [-0.025, -0.015] B; p = 1.1e-05 | -0.042 [-0.048, -0.037] B; p = 7.1e-20 |
+| 0.08 | +0.009 [+0.004, +0.013] A; p = 0.013 | -0.023 [-0.028, -0.018] B; p = 1.1e-05 | -0.046 [-0.052, -0.039] B; p = 8e-24 |
+| 0.1 | +0.010 [+0.005, +0.014] A; p = 0.00086 | -0.023 [-0.028, -0.018] B; p = 4.1e-05 | -0.050 [-0.056, -0.043] B; p = 7.7e-26 |
+| 0.12 | +0.007 [+0.003, +0.012] A; p = 0.0064 | -0.024 [-0.029, -0.019] B; p = 0.0016 | -0.053 [-0.059, -0.047] B; p = 9.4e-26 |
+
+Of 24 points: Grad-CAM wins 6, fixed map wins 16, neither 2. Grad-CAM's point estimate is higher at 8 of 24. (exploratory)
+
+### RSNA, EfficientNet-B0
+
+| gamma | rho = 0.1 | rho = 0.25 | rho = 0.5 |
+|---|---|---|---|
+| 0.005 | -0.001 [-0.002, -0.000] B; p = 0.64 | -0.009 [-0.010, -0.007] B; p = 0.0079 | -0.011 [-0.012, -0.009] B; p = 0.00029 |
+| 0.01 | -0.001 [-0.003, +0.000] –; p = 0.51 | -0.011 [-0.013, -0.009] B; p = 0.11 | -0.016 [-0.018, -0.013] B; p = 0.0015 |
+| 0.02 | -0.000 [-0.003, +0.002] –; p = 0.47 | -0.017 [-0.020, -0.014] B; p = 1.9e-07 | -0.021 [-0.024, -0.018] B; p = 8.6e-09 |
+| 0.04 | +0.003 [-0.000, +0.007] –; p = 0.56 | -0.025 [-0.029, -0.021] B; p = 1.7e-08 | -0.031 [-0.036, -0.026] B; p = 3.4e-13 |
+| 0.06 | +0.010 [+0.006, +0.015] A; p = 0.0023 | -0.028 [-0.033, -0.023] B; p = 7.6e-12 | -0.037 [-0.042, -0.031] B; p = 2.9e-14 |
+| 0.08 | +0.014 [+0.009, +0.019] A; p = 0.023 | -0.030 [-0.036, -0.025] B; p = 1.5e-11 | -0.040 [-0.046, -0.034] B; p = 4.7e-17 |
+| 0.1 | +0.019 [+0.014, +0.025] A; p = 0.00036 | -0.032 [-0.038, -0.026] B; p = 1.5e-12 | -0.044 [-0.050, -0.037] B; p = 8.5e-17 |
+| 0.12 | +0.023 [+0.016, +0.029] A; p = 0.00017 | -0.034 [-0.040, -0.028] B; p = 9.6e-17 | -0.045 [-0.052, -0.039] B; p = 2e-19 |
+
+Of 24 points: Grad-CAM wins 4, fixed map wins 17, neither 3. Grad-CAM's point estimate is higher at 5 of 24. (exploratory)
+
 **Win counts (exploratory):**
 
 | Dataset | Evaluator | Grad-CAM wins | Fixed map wins | Neither | Grad-CAM higher (point estimate) |
@@ -214,6 +383,8 @@ Of 24 points: Grad-CAM wins 15, fixed map wins 1, neither 8. Grad-CAM's point es
 | PneumoniaMNIST | EfficientNet-B0 | 10/24 | 0/24 | 14/24 | 18/24 |
 | BRISC | DenseNet-121 | 13/24 | 11/24 | 0/24 | 13/24 |
 | BRISC | EfficientNet-B0 | 15/24 | 1/24 | 8/24 | 19/24 |
+| RSNA | DenseNet-121 | 6/24 | 16/24 | 2/24 | 8/24 |
+| RSNA | EfficientNet-B0 | 4/24 | 17/24 | 3/24 | 5/24 |
 
 ## 3. BRISC: gain rule minus weight rule (secondary; the weight rule stays the main rule)
 
@@ -412,4 +583,32 @@ PneumoniaMNIST, checksum variant at gamma = 0.12: false-alarm rate none 0.395, s
 | 0.12 | +0.040 [+0.028, +0.052] C | +0.104 [+0.081, +0.125] C | +0.102 [+0.081, +0.123] C | +0.009 [-0.006, +0.025] – | +0.004 [-0.012, +0.020] – | +0.001 [-0.001, +0.002] – |
 
 BRISC, checksum variant at gamma = 0.12: false-alarm rate none 0.395, shuffle 0.177, variance 0.247, fixed map 0.192, Grad-CAM 0.199, full 0.002; missed-damage rate 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000 (secondary).
+
+### RSNA, DenseNet-121
+
+| gamma | none | shuffle | variance | fixed map | Grad-CAM | full |
+|---|---|---|---|---|---|---|
+| 0.005 | +0.020 [+0.017, +0.023] C | +0.015 [+0.012, +0.018] C | +0.018 [+0.015, +0.021] C | +0.004 [+0.002, +0.006] C | +0.009 [+0.006, +0.011] C | +0.000 [+0.000, +0.000] – |
+| 0.01 | +0.033 [+0.029, +0.037] C | +0.023 [+0.019, +0.027] C | +0.030 [+0.027, +0.034] C | +0.008 [+0.004, +0.011] C | +0.016 [+0.013, +0.020] C | +0.000 [+0.000, +0.000] – |
+| 0.02 | +0.048 [+0.044, +0.054] C | +0.037 [+0.032, +0.042] C | +0.047 [+0.042, +0.051] C | +0.016 [+0.012, +0.020] C | +0.023 [+0.019, +0.027] C | +0.000 [+0.000, +0.000] – |
+| 0.04 | +0.019 [+0.014, +0.025] C | +0.046 [+0.041, +0.051] C | +0.029 [+0.024, +0.035] C | +0.015 [+0.010, +0.020] C | +0.024 [+0.019, +0.028] C | +0.000 [-0.000, +0.000] – |
+| 0.06 | -0.050 [-0.055, -0.044] M | +0.017 [+0.011, +0.023] C | -0.043 [-0.049, -0.036] M | -0.011 [-0.016, -0.006] M | +0.007 [+0.002, +0.011] C | +0.000 [+0.000, +0.000] C |
+| 0.08 | -0.055 [-0.060, -0.051] M | -0.021 [-0.028, -0.015] M | -0.068 [-0.073, -0.064] M | -0.040 [-0.046, -0.035] M | -0.008 [-0.013, -0.003] M | +0.001 [+0.000, +0.001] C |
+| 0.1 | -0.039 [-0.043, -0.036] M | -0.039 [-0.045, -0.034] M | -0.055 [-0.060, -0.052] M | -0.057 [-0.063, -0.051] M | -0.018 [-0.023, -0.013] M | +0.002 [+0.002, +0.003] C |
+| 0.12 | -0.021 [-0.023, -0.019] M | -0.041 [-0.046, -0.037] M | -0.036 [-0.039, -0.033] M | -0.056 [-0.062, -0.050] M | -0.015 [-0.020, -0.010] M | +0.008 [+0.007, +0.009] C |
+
+### RSNA, EfficientNet-B0
+
+| gamma | none | shuffle | variance | fixed map | Grad-CAM | full |
+|---|---|---|---|---|---|---|
+| 0.005 | +0.000 [-0.002, +0.002] – | -0.002 [-0.004, +0.000] – | -0.002 [-0.004, +0.000] – | -0.004 [-0.006, -0.003] M | -0.001 [-0.003, +0.001] – | +0.000 [+0.000, +0.000] – |
+| 0.01 | -0.004 [-0.007, -0.001] M | -0.005 [-0.008, -0.002] M | -0.006 [-0.008, -0.003] M | -0.008 [-0.010, -0.006] M | -0.003 [-0.006, -0.001] M | +0.000 [+0.000, +0.000] – |
+| 0.02 | -0.019 [-0.022, -0.015] M | -0.014 [-0.017, -0.010] M | -0.022 [-0.025, -0.018] M | -0.015 [-0.019, -0.011] M | -0.008 [-0.011, -0.005] M | +0.000 [+0.000, +0.000] – |
+| 0.04 | -0.051 [-0.056, -0.047] M | -0.039 [-0.044, -0.034] M | -0.055 [-0.060, -0.051] M | -0.026 [-0.031, -0.022] M | -0.013 [-0.017, -0.009] M | +0.000 [+0.000, +0.000] – |
+| 0.06 | -0.055 [-0.059, -0.050] M | -0.052 [-0.057, -0.047] M | -0.059 [-0.064, -0.054] M | -0.043 [-0.049, -0.038] M | -0.015 [-0.019, -0.010] M | -0.000 [-0.000, +0.000] – |
+| 0.08 | -0.048 [-0.053, -0.043] M | -0.051 [-0.057, -0.045] M | -0.051 [-0.056, -0.046] M | -0.065 [-0.072, -0.059] M | -0.016 [-0.021, -0.011] M | +0.000 [-0.000, +0.000] – |
+| 0.1 | -0.073 [-0.080, -0.066] M | -0.048 [-0.054, -0.042] M | -0.045 [-0.050, -0.039] M | -0.090 [-0.098, -0.083] M | -0.018 [-0.024, -0.013] M | +0.001 [+0.001, +0.002] C |
+| 0.12 | -0.116 [-0.124, -0.106] M | -0.038 [-0.044, -0.031] M | -0.035 [-0.040, -0.029] M | -0.110 [-0.118, -0.102] M | -0.016 [-0.022, -0.011] M | +0.003 [+0.002, +0.004] C |
+
+RSNA, checksum variant at gamma = 0.12: false-alarm rate none 0.395, shuffle 0.175, variance 0.221, fixed map 0.179, Grad-CAM 0.181, full 0.002; missed-damage rate 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000 (secondary).
 
