@@ -858,7 +858,78 @@ Observations, recorded as results (nothing changed):
 - Gain rule vs weight rule (Grad-CAM, primary point): +0.013 [+0.011, +0.015] DenseNet; EfficientNet 0.868 vs 0.864.
 - Image quality does not follow agreement: PSNR at the primary point 17.3–17.9 dB for every partial scheme (Grad-CAM 17.4, shuffle 17.9).
 
+## Qiskit Aer cross-check (3 Dec 2026) — rules and tolerances fixed BEFORE running
+
+Separate task (Firdous). No image data, no test sets, no change to the main simulation, its pools or seeds, no paper edits.
+Qiskit Aer had not been used anywhere in this project before this task (no code, no environment, no git history); the
+only mention is the handoff note that the *first* paper calibrated its Monte Carlo against Qiskit-Aer.
+
+Environment: separate conda env `qmit-aer` (Python 3.11.18, qiskit 2.6.3, qiskit-aer 0.18.4, ldpc 2.4.1, numpy 2.4.6,
+scipy 1.17.1, pytest 9.2.0); `qmit` untouched. Code: `scripts/aer_check.py` (imports `qmit.qldpc` from `src/` for the
+code, logical operators, channel formulas and BP+OSD; reads the pool P_L numbers from `results/qldpc/pl_curve.json`,
+never the pool files). Aer names checked in the installed docstrings: `AerSimulator(method=...)`,
+`noise.amplitude_damping_error`, `noise.phase_damping_error`, `noise.pauli_error`, `noise.ReadoutError`,
+`NoiseModel.add_all_qubit_readout_error`, `QuantumCircuit.save_probabilities`. Aer's damping conventions scale the
+coherence by sqrt(1 − gamma) and sqrt(1 − lambda), so X-basis flip = (1/2)(1 − sqrt((1−gamma)(1−lambda))) = p_u.
+
+New seeds (not used before): check 1: 4101; check 2: 4102; check 4: 4104; check 3 has no randomness. Per Aer run:
+`seed_simulator = SeedSequence([seed, i, j, ...]).generate_state(1)[0]`, messages from `default_rng([seed, ...])`.
+gamma grid: 0.005, 0.01, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12 (the 8 values of the pilot and full runs).
+
+**Check 2 argument (verified before use).** Start in |+>^144, apply Z on the support of m·Lz (m a 12-bit message),
+apply Pauli noise, measure every qubit in X. Without noise the outcome is exactly x = m·Lz, so Hx x = Hx Lzᵀ m = 0 and
+Lx x = Lx Lzᵀ m = m. A Pauli X component does not change an X-basis outcome; Z or Y flips it; so x = m·Lz + e_z with
+e_z independent Bernoulli(pZ + pY) per qubit. For a true codeword |m>_L (X basis), the noiseless outcome is
+m·Lz' + s·Hz for a uniform random s (and some fixed Lz' with Lx Lz'ᵀ = I), which also has Hx x = 0 and Lx x = m, because
+Hx Hzᵀ = 0 and Lx Hzᵀ = 0. With noise both give syndrome Hx e_z, the same decoder guess g, and decoded bits
+Lx(x + g) = m + Lx(e_z + g). So the failure event is the same function of e_z in both cases, and it is the event the
+main simulation computes. The argument needs noiseless syndromes and a transversal X measurement of every qubit,
+which are the main simulation's assumptions. Not a codeword: the circuit state is not stabilised by the Z checks, but
+nothing measured here depends on them.
+
+**Tolerances (fixed now):**
+- Check 1 (one qubit, H|b>, b = 0, 1; real amplitude damping then phase damping, Kraus, not twirled; H; measure;
+  gamma = 8 values, lambda = 0 and 0.05; 32 points). Exact: `density_matrix` method, `save_probabilities`; pass if
+  |P(flip) − p_u| ≤ 1e−9 at every point. Sampled: `statevector` method (Aer samples Kraus operators per shot, i.e.
+  quantum trajectories), 100,000 shots per point; pass if p_u lies inside the Clopper–Pearson interval at confidence
+  1 − 0.05/32 (Bonferroni over 32 points) at every point.
+- Check 2 (144 qubits, `stabilizer` method, `pauli_error` pX = pY = gamma/4, pZ from the formula, lambda = 0; gamma =
+  0.08 and 0.12; 1,000,000 shots each, as 100 runs of 10,000 shots with a fresh random message per run; decoder =
+  `ldpc.BpOsdDecoder` with `results/qldpc/decoder_sensitivity.json` final settings, prior pZ + pY, exactly as the pools).
+  Pass needs all of: (a) P_L (any of 12 bits wrong): Fisher exact two-sided p ≥ 0.05 against the pool's 1,000,000
+  codewords, and the two 95% Clopper–Pearson intervals overlap; (b) per-qubit Z-type rate pooled over all qubits and
+  shots: pZ + pY inside its 95% Clopper–Pearson interval; (c) every one of the 144 qubits: pZ + pY inside its own
+  interval at confidence 1 − 0.05/288 (Bonferroni over 144 qubits × 2 gammas); (d) noiseless run (gamma = 0, 1,000
+  shots): every syndrome zero and every decoded message equal to the sent one.
+- Check 3 (small codes only: Steane [[7,1,3]] and the distance-3 rotated surface code [[9,1,3]]; exact density matrix,
+  logical |+> built exactly as the uniform superposition over the span of the X checks and Lx; (a) real amplitude
+  damping (Kraus), (b) its twirl, on every qubit; X measurement; exact minimum-weight decoder of Z-type errors from a
+  full syndrome table, ties broken by the smallest error index; failure probability summed exactly over all 2^n
+  outcomes; lambda = 0). No pass/fail on the gap: it is the quantity being measured. Internal checks that must pass:
+  the prepared state has every stabiliser and Lx expectation = +1 within 1e−12; (b) from Aer equals the direct sum over
+  independent Bernoulli(pZ + pY) Z-type errors within 1e−10; failure = 0 within 1e−12 at gamma = 0. |->_L also reported.
+- Check 4 (optional, code level only; q = 0.001, 0.005, 0.01; 8 gammas; lambda = 0; `ReadoutError [[1−q, q], [q, 1−q]]`
+  on every measurement). Unprotected bit: `density_matrix` method with the real channel and the readout error,
+  100,000 sampled shots per (gamma, q) (corrected before running: `save_probabilities` is taken before measurement, so
+  readout error is only seen in sampled shots); pass if p_u(1−q) + (1−p_u)q lies inside the Clopper–Pearson interval
+  at confidence 1 − 0.05/24 at every point. Code: `stabilizer` method, 100,000 shots per (gamma, q) as 10 runs of 10,000, each
+  sample decoded twice (decoder told q: prior p_eff = p(1−q) + (1−p)q with p = pZ + pY; not told: prior p). No
+  reference value for P_L; pass needed only for the pooled per-qubit outcome-flip rate: p_eff inside its 95%
+  Clopper–Pearson interval at every (gamma, q) (24 points; one miss in 24 would be expected by chance, so a single
+  miss is reported, not treated as failure, if it lies inside the Bonferroni 1 − 0.05/24 interval). No images.
+
+If any check fails or surprises: stop and report before changing anything.
+
+### Qiskit Aer cross-check — results (3 Dec 2026). Code level only; no images, no test sets
+
+All checks pass their pre-set tolerances (`results/aer_check.md`, `.json`; run time about 10 minutes).
+- Check 1: exact flip probability = p_u within 1e-16 at all 32 points (8 gammas × lambda 0, 0.05 × b = 0, 1); trajectory runs (100,000 shots) all inside the Bonferroni intervals.
+- Check 2 (1,000,000 Aer shots each): gamma 0.08 P_L 1.11e-4 (111) vs pool 1.06e-4 (106), Fisher p 0.79; gamma 0.12 P_L 1.58e-3 (1,583) vs pool 1.56e-3 (1,557), Fisher p 0.66; per-qubit Z-type rate 0.020407 vs 0.020417 and 0.030982 vs 0.030958, no qubit outside its interval; noiseless run exact.
+- Check 3 (small codes only, exact): real and twirled damping give the same failure probability to rounding for Steane and the [[9,1,3]] surface code at every gamma (e.g. 1.740e-2 and 1.527e-2 at gamma 0.12). Not expected; explained in `results/aer_check.md`: with every qubit read in the X basis, amplitude damping and its twirl act identically on what is measured, for any state. Reported to Firdous; nothing changed.
+- Check 4: unprotected-bit and outcome-flip rates match p(1−q) + (1−p)q (one of 24 points outside the 95% interval, inside the Bonferroni one, as allowed). P_L at gamma 0.12: 1.9e-3 / 4.0e-3 / 7.8e-3 for q = 0.001 / 0.005 / 0.01 (decoder told q); telling the decoder q changes P_L little (at most 25 vs 32 failures in 100,000, gamma 0.06, q 0.01; within sampling noise).
+
 ## Open questions
+- Aer check 3: the twirl is exact for transversal X readout with noiseless syndromes (real vs twirled gap 0 on small codes, with a general reason). Decide whether and how the paper states this; the brief's wording treats the twirl as an approximation. Paper not edited.
 - RSNA test run: the fixed map beats Grad-CAM at the primary point for both evaluators, in AP and in PA, and at every rho = 0.25 and 0.5 point; Grad-CAM wins only at rho = 0.1. Together with BRISC (DenseNet) and PneumoniaMNIST (EfficientNet), decide how the paper states what the image-specific map adds over a fixed map.
 - **Future work, not to be run (Firdous, 1 Dec 2026):** a combined map (per-image map plus the fixed map). Reason: on BRISC segmentation the per-image map wins at rho = 0.1 but loses at rho = 0.25, because unprotected background blocks create false tumour pixels; a combination might get both effects. Not tested.
 - Full run: the checksum variant helps on BRISC with DenseNet but hurts on PneumoniaMNIST. Decide how the paper states D48 (main pipeline unchanged; the run plan fixed it).

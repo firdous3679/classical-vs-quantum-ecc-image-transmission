@@ -152,3 +152,19 @@ Z-type error probability per qubit = pZ + pY. Unprotected bit flip p_u = (1/2)(1
 | Grad-CAM map | 8x8 before upsampling (D38) |
 | Metrics | D44; bootstrap 2000 resamples of images, seed 12345, paired across schemes |
 | Decision rules | a, b, c in IMPLEMENTATION_LOG.md (Phase 4), fixed before running |
+
+## Qiskit Aer cross-check [3 Dec 2026, separate task]
+
+Code-level check only; no images, no test sets; the main simulation, pools and seeds are unchanged. Rules and tolerances fixed before running: IMPLEMENTATION_LOG.md ("Qiskit Aer cross-check"). Results: `results/aer_check.md`.
+
+| Item | Value |
+|---|---|
+| Environment | separate conda env `qmit-aer` (the `qmit` env is untouched): Python 3.11.18, qiskit 2.6.3, qiskit-aer 0.18.4, ldpc 2.4.1, numpy 2.4.6, scipy 1.17.1, pytest 9.2.0 |
+| Script / tests | `scripts/aer_check.py` (run with `PYTHONPATH=src`); `tests/test_aer_check.py` (skipped without qiskit-aer) |
+| Seeds (new) | check 1: 4101; check 2: 4102; check 4: 4104; check 3 exact. Aer `seed_simulator = SeedSequence([seed, i, j, ...]).generate_state(1)[0]`; messages `default_rng([seed, ...])` |
+| gamma grid | 0.005, 0.01, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12 |
+| Check 1 | 1 qubit, H\|b> (b = 0, 1), `amplitude_damping_error(gamma)` then `phase_damping_error(lambda)` (Kraus, not twirled), H, measure; lambda = 0 and 0.05; exact `density_matrix` + `save_probabilities`; sampled `statevector` (trajectories), 100,000 shots per point |
+| Check 2 | [[144,12,12]]; \|+>^144, Z on m·Lz (random 12-bit m per run), `pauli_error` (pX = pY = gamma/4, pZ formula), X measurement; `stabilizer` method; gamma 0.08 and 0.12; 1,000,000 shots each (100 runs × 10,000); decoder = Phase 1 final BP+OSD settings, prior pZ + pY; noiseless run 1,000 shots |
+| Check 3 | Steane [[7,1,3]] and rotated surface [[9,1,3]]; exact logical \|+> and \|->; real `amplitude_damping_error` vs its twirl on every qubit, lambda = 0; `density_matrix` exact; minimum-weight decoder (full syndrome table, ties to the smallest error index); no sampling |
+| Check 4 | readout flip q = 0.001, 0.005, 0.01 (`ReadoutError`, all qubits); code: `stabilizer`, 100,000 shots per (gamma, q), decoded twice (prior p_eff = p(1−q) + (1−p)q "told", prior p "not told"); unprotected bit: real channel + readout, `density_matrix`, 100,000 shots |
+| Confidence intervals | Clopper–Pearson; Bonferroni where several points are tested at once (check 1: 32 points; check 2 per qubit: 288; check 4: 24) |
