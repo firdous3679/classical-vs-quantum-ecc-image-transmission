@@ -1,0 +1,462 @@
+{
+ "golay": {
+  "construction": "extended Golay [24,12,8] (cyclic [23,12,7], generator 1+x^2+x^4+x^5+x^6+x^10+x^11, plus overall parity) with each bit repeated 6 times = [144,12,48]",
+  "weight_enumerator_24": {
+   "0": 1,
+   "8": 759,
+   "12": 2576,
+   "16": 759,
+   "24": 1
+  },
+  "info_positions": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "decoder": "exact ML (min Hamming distance over 4096 codewords), random tie-break"
+ },
+ "seed": 4201,
+ "shots": 1000000,
+ "rows": [
+  {
+   "gamma": 0.005,
+   "p_u": 0.0012515664184999387,
+   "unprotected": {
+    "bit": 0.0012515664184999387,
+    "group12": 0.01491584349376307
+   },
+   "rep": {
+    "3": {
+     "bit": 4.695334546166665e-06,
+     "group12": 5.6342559529798386e-05,
+     "extra_per_bit": 2
+    },
+    "5": {
+     "bit": 1.956798133993817e-08,
+     "group12": 2.3481575084360884e-07,
+     "extra_per_bit": 4
+    },
+    "12": {
+     "bit": 1.7661791248945853e-15,
+     "group12": 2.1316282072803006e-14,
+     "extra_per_bit": 11
+    }
+   },
+   "golay": {
+    "union_bound": 2.5977321099236166e-54,
+    "mc_group_failure": 0.0,
+    "mc_failures_expected": 0.0,
+    "mc_shots": 1000000,
+    "mc_ci95": [
+     0.0,
+     2.9957277863923437e-06
+    ],
+    "mc_per_bit": 0.0,
+    "bound_vs_mc_ok": null
+   },
+   "quantum": {
+    "P_L": {
+     "value": 0.0,
+     "failures": 0,
+     "shots": 1000000,
+     "ci95_low": 0.0,
+     "ci95_high": 2.9957277863923437e-06,
+     "zero_failures_one_sided_upper_bound": true
+    },
+    "per_bit": 0.0
+   }
+  },
+  {
+   "gamma": 0.01,
+   "p_u": 0.0025062814466900174,
+   "unprotected": {
+    "bit": 0.0025062814466900174,
+    "group12": 0.029664245901953268
+   },
+   "rep": {
+    "3": {
+     "bit": 1.881285392347267e-05,
+     "group12": 0.00022573088959720877,
+     "extra_per_bit": 2
+    },
+    "5": {
+     "bit": 1.5683947772362075e-07,
+     "group12": 1.8820721093826265e-06,
+     "extra_per_bit": 4
+    },
+    "12": {
+     "bit": 1.1327956317485765e-13,
+     "group12": 1.3589129821411916e-12,
+     "extra_per_bit": 11
+    }
+   },
+   "golay": {
+    "union_bound": 4.368819930839195e-47,
+    "mc_group_failure": 0.0,
+    "mc_failures_expected": 0.0,
+    "mc_shots": 1000000,
+    "mc_ci95": [
+     0.0,
+     2.9957277863923437e-06
+    ],
+    "mc_per_bit": 0.0,
+    "bound_vs_mc_ok": null
+   },
+   "quantum": {
+    "P_L": {
+     "value": 0.0,
+     "failures": 0,
+     "shots": 1000000,
+     "ci95_low": 0.0,
+     "ci95_high": 2.9957277863923437e-06,
+     "zero_failures_one_sided_upper_bound": true
+    },
+    "per_bit": 0.0
+   }
+  },
+  {
+   "gamma": 0.02,
+   "p_u": 0.00502525316941671,
+   "unprotected": {
+    "bit": 0.00502525316941671,
+    "group12": 0.05866393448746854
+   },
+   "rep": {
+    "3": {
+     "bit": 7.550570111089958e-05,
+     "group12": 0.0009056922346981633,
+     "extra_per_bit": 2
+    },
+    "5": {
+     "bit": 1.2594890863127417e-06,
+     "group12": 1.5113764340046743e-05,
+     "extra_per_bit": 4
+    },
+    "12": {
+     "bit": 7.28144933327079e-12,
+     "group12": 8.737677248404907e-11,
+     "extra_per_bit": 11
+    }
+   },
+   "golay": {
+    "union_bound": 7.365448604548107e-40,
+    "mc_group_failure": 0.0,
+    "mc_failures_expected": 0.0,
+    "mc_shots": 1000000,
+    "mc_ci95": [
+     0.0,
+     2.9957277863923437e-06
+    ],
+    "mc_per_bit": 0.0,
+    "bound_vs_mc_ok": null
+   },
+   "quantum": {
+    "P_L": {
+     "value": 0.0,
+     "failures": 0,
+     "shots": 1000000,
+     "ci95_low": 0.0,
+     "ci95_high": 2.9957277863923437e-06,
+     "zero_failures_one_sided_upper_bound": true
+    },
+    "per_bit": 0.0
+   }
+  },
+  {
+   "gamma": 0.04,
+   "p_u": 0.010102051443364402,
+   "unprotected": {
+    "bit": 0.010102051443364402,
+    "group12": 0.11471095359800021
+   },
+   "rep": {
+    "3": {
+     "bit": 0.00030409247223166924,
+     "group12": 0.003643012681682767,
+     "extra_per_bit": 2
+    },
+    "5": {
+     "bit": 1.015370309768666e-05,
+     "group12": 0.0001218376329548132,
+     "extra_per_bit": 4
+    },
+    "12": {
+     "bit": 4.701342606114321e-10,
+     "group12": 5.641611178219819e-09,
+     "extra_per_bit": 11
+    }
+   },
+   "golay": {
+    "union_bound": 1.2479937658611644e-32,
+    "mc_group_failure": 0.0,
+    "mc_failures_expected": 0.0,
+    "mc_shots": 1000000,
+    "mc_ci95": [
+     0.0,
+     2.9957277863923437e-06
+    ],
+    "mc_per_bit": 0.0,
+    "bound_vs_mc_ok": null
+   },
+   "quantum": {
+    "P_L": {
+     "value": 4e-06,
+     "failures": 4,
+     "shots": 1000000,
+     "ci95_low": 1.0898664146216354e-06,
+     "ci95_high": 1.0241556713663056e-05,
+     "zero_failures_one_sided_upper_bound": false
+    },
+    "per_bit": 1.5e-06
+   }
+  },
+  {
+   "gamma": 0.06,
+   "p_u": 0.015232014258367121,
+   "unprotected": {
+    "bit": 0.015232014258367121,
+    "group12": 0.16822271168971847
+   },
+   "rep": {
+    "3": {
+     "bit": 0.0006889746861181137,
+     "group12": 0.008236438788485678,
+     "extra_per_bit": 2
+    },
+    "5": {
+     "bit": 3.453790536690729e-05,
+     "group12": 0.0004143761442499949,
+     "extra_per_bit": 4
+    },
+    "12": {
+     "bit": 5.403366203517817e-09,
+     "group12": 6.484039249965434e-08,
+     "extra_per_bit": 11
+    }
+   },
+   "golay": {
+    "union_bound": 2.12218274047525e-28,
+    "mc_group_failure": 0.0,
+    "mc_failures_expected": 0.0,
+    "mc_shots": 1000000,
+    "mc_ci95": [
+     0.0,
+     2.9957277863923437e-06
+    ],
+    "mc_per_bit": 0.0,
+    "bound_vs_mc_ok": null
+   },
+   "quantum": {
+    "P_L": {
+     "value": 1.4e-05,
+     "failures": 14,
+     "shots": 1000000,
+     "ci95_low": 7.653950699560794e-06,
+     "ci95_high": 2.348950966781064e-05,
+     "zero_failures_one_sided_upper_bound": false
+    },
+    "per_bit": 5.666666666666667e-06
+   }
+  },
+  {
+   "gamma": 0.08,
+   "p_u": 0.020416847668728033,
+   "unprotected": {
+    "bit": 0.020416847668728033,
+    "group12": 0.21927931507200038
+   },
+   "rep": {
+    "3": {
+     "bit": 0.0012335215754771661,
+     "group12": 0.014702246697631205,
+     "extra_per_bit": 2
+    },
+    "5": {
+     "bit": 8.252200988211484e-05,
+     "group12": 0.0009898147899752852,
+     "extra_per_bit": 4
+    },
+    "12": {
+     "bit": 3.0638348961287505e-08,
+     "group12": 3.676601256774603e-07,
+     "extra_per_bit": 11
+    }
+   },
+   "golay": {
+    "union_bound": 2.136894215471642e-25,
+    "mc_group_failure": 0.0,
+    "mc_failures_expected": 0.0,
+    "mc_shots": 1000000,
+    "mc_ci95": [
+     0.0,
+     2.9957277863923437e-06
+    ],
+    "mc_per_bit": 0.0,
+    "bound_vs_mc_ok": null
+   },
+   "quantum": {
+    "P_L": {
+     "value": 0.000106,
+     "failures": 106,
+     "shots": 1000000,
+     "ci95_low": 8.678490521671909e-05,
+     "ci95_high": 0.00012820252318501436,
+     "zero_failures_one_sided_upper_bound": false
+    },
+    "per_bit": 4.491666666666667e-05
+   }
+  },
+  {
+   "gamma": 0.1,
+   "p_u": 0.025658350974743116,
+   "unprotected": {
+    "bit": 0.025658350974743116,
+    "group12": 0.2679593354492189
+   },
+   "rep": {
+    "3": {
+     "bit": 0.0019412685234802575,
+     "group12": 0.02304810218149944,
+     "extra_per_bit": 2
+    },
+    "5": {
+     "bit": 0.00016248733963554213,
+     "group12": 0.0019481064781384783,
+     "extra_per_bit": 4
+    },
+    "12": {
+     "bit": 1.1796969771659366e-07,
+     "group12": 1.4156354536387639e-06,
+     "extra_per_bit": 11
+    }
+   },
+   "golay": {
+    "union_bound": 4.5728625325348584e-23,
+    "mc_group_failure": 0.0,
+    "mc_failures_expected": 0.0,
+    "mc_shots": 1000000,
+    "mc_ci95": [
+     0.0,
+     2.9957277863923437e-06
+    ],
+    "mc_per_bit": 0.0,
+    "bound_vs_mc_ok": null
+   },
+   "quantum": {
+    "P_L": {
+     "value": 0.000485,
+     "failures": 485,
+     "shots": 1000000,
+     "ci95_low": 0.0004428002130283148,
+     "ci95_high": 0.0005301354520257419,
+     "zero_failures_one_sided_upper_bound": false
+    },
+    "per_bit": 0.00020291666666666667
+   }
+  },
+  {
+   "gamma": 0.12,
+   "p_u": 0.030958424017657027,
+   "unprotected": {
+    "bit": 0.030958424017657027,
+    "group12": 0.31433982334199984
+   },
+   "rep": {
+    "3": {
+     "bit": 0.0028159294587164637,
+     "group12": 0.033272690580508635,
+     "extra_per_bit": 2
+    },
+    "5": {
+     "bit": 0.00028310494841181475,
+     "group12": 0.0033919745744738217,
+     "extra_per_bit": 4
+    },
+    "12": {
+     "bit": 3.5561702846573855e-07,
+     "group12": 4.267395995349865e-06,
+     "extra_per_bit": 11
+    }
+   },
+   "golay": {
+    "union_bound": 3.674524734893974e-21,
+    "mc_group_failure": 0.0,
+    "mc_failures_expected": 0.0,
+    "mc_shots": 1000000,
+    "mc_ci95": [
+     0.0,
+     2.9957277863923437e-06
+    ],
+    "mc_per_bit": 0.0,
+    "bound_vs_mc_ok": null
+   },
+   "quantum": {
+    "P_L": {
+     "value": 0.001557,
+     "failures": 1557,
+     "shots": 1000000,
+     "ci95_low": 0.0014806693947099472,
+     "ci95_high": 0.0016362405811258334,
+     "zero_failures_one_sided_upper_bound": false
+    },
+    "per_bit": 0.0006775
+   }
+  }
+ ],
+ "stress": [
+  {
+   "p": 0.1,
+   "golay": {
+    "union_bound": 1.2069359308579784e-09,
+    "mc_group_failure": 0.0,
+    "mc_failures_expected": 0.0,
+    "mc_shots": 1000000,
+    "mc_ci95": [
+     0.0,
+     2.9957277863923437e-06
+    ],
+    "mc_per_bit": 0.0,
+    "bound_vs_mc_ok": null
+   }
+  },
+  {
+   "p": 0.15,
+   "golay": {
+    "union_bound": 5.8425434602006935e-06,
+    "mc_group_failure": 5.75e-06,
+    "mc_failures_expected": 5.75,
+    "mc_shots": 1000000,
+    "mc_ci95": [
+     2.2018969233911314e-06,
+     1.305942791791047e-05
+    ],
+    "mc_per_bit": 1.75e-06,
+    "bound_vs_mc_ok": null
+   }
+  },
+  {
+   "p": 0.2,
+   "golay": {
+    "union_bound": 0.0015843543819900059,
+    "mc_group_failure": 0.0010539035714285715,
+    "mc_failures_expected": 1053.9035714285715,
+    "mc_shots": 1000000,
+    "mc_ci95": [
+     0.0009913520160676214,
+     0.0011195661884660856
+    ],
+    "mc_per_bit": 0.00033808333333333336,
+    "bound_vs_mc_ok": true
+   }
+  }
+ ]
+}

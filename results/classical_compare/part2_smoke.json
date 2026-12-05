@@ -1,0 +1,5059 @@
+{
+  "meta": {
+    "git_commit": "6121dfa72e8b5b25d60ac071fc1e7a988ed8d1eb-dirty",
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.4.6",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "results": {
+    "pneumoniamnist": {
+      "dataset": "pneumoniamnist",
+      "n_images": 2,
+      "runs": 2,
+      "gammas": [
+        0.01,
+        0.12
+      ],
+      "schemes": [
+        "none",
+        "full",
+        "rep3/uniform",
+        "rep5/uniform",
+        "quantum/fixedmap@0.1",
+        "quantum/gradcam@0.1",
+        "quantum/fixedmap@0.25",
+        "quantum/gradcam@0.25",
+        "quantum/fixedmap@0.5",
+        "quantum/gradcam@0.5",
+        "rep3/gradcam@0.5",
+        "rep3/fixedmap@0.5",
+        "rep3/variance@0.5",
+        "rep3/shuffle@0.5",
+        "rep3/gradcam@1.0",
+        "rep3/fixedmap@1.0",
+        "rep3/variance@1.0",
+        "rep3/shuffle@1.0",
+        "rep3/gradcam@1.5",
+        "rep3/fixedmap@1.5",
+        "rep3/variance@1.5",
+        "rep3/shuffle@1.5",
+        "rep5/gradcam@2.0",
+        "rep5/fixedmap@2.0"
+      ],
+      "payload_bits_per_image_mean": 7140.0,
+      "cost": {
+        "none": {
+          "extra_per_payload_bit_mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "total_qubits_per_image_mean": 7140.0,
+          "protected_block_share": 0.0
+        },
+        "full": {
+          "extra_per_payload_bit_mean": 11.534963663832002,
+          "min": 11.520043336944745,
+          "max": 11.549883990719257,
+          "total_qubits_per_image_mean": 89496.0,
+          "protected_block_share": 1.0
+        },
+        "rep3/uniform": {
+          "extra_per_payload_bit_mean": 2.0,
+          "min": 2.0,
+          "max": 2.0,
+          "total_qubits_per_image_mean": 21420.0,
+          "protected_block_share": 1.0
+        },
+        "rep5/uniform": {
+          "extra_per_payload_bit_mean": 4.0,
+          "min": 4.0,
+          "max": 4.0,
+          "total_qubits_per_image_mean": 35700.0,
+          "protected_block_share": 1.0
+        },
+        "quantum/fixedmap@0.1": {
+          "extra_per_payload_bit_mean": 1.1140726767350488,
+          "min": 1.097592807424594,
+          "max": 1.1305525460455037,
+          "total_qubits_per_image_mean": 15098.5,
+          "protected_block_share": 0.109375
+        },
+        "quantum/gradcam@0.1": {
+          "extra_per_payload_bit_mean": 1.1220150076794875,
+          "min": 1.0961426914153132,
+          "max": 1.147887323943662,
+          "total_qubits_per_image_mean": 15157.5,
+          "protected_block_share": 0.109375
+        },
+        "quantum/fixedmap@0.25": {
+          "extra_per_payload_bit_mean": 2.84959233358387,
+          "min": 2.8294663573085845,
+          "max": 2.869718309859155,
+          "total_qubits_per_image_mean": 27491.0,
+          "protected_block_share": 0.265625
+        },
+        "quantum/gradcam@0.25": {
+          "extra_per_payload_bit_mean": 2.8586795177633713,
+          "min": 2.8483178654292343,
+          "max": 2.8690411700975083,
+          "total_qubits_per_image_mean": 27553.5,
+          "protected_block_share": 0.2578125
+        },
+        "quantum/fixedmap@0.5": {
+          "extra_per_payload_bit_mean": 5.7369168271273185,
+          "min": 5.724268689057421,
+          "max": 5.749564965197216,
+          "total_qubits_per_image_mean": 48098.5,
+          "protected_block_share": 0.5234375
+        },
+        "quantum/gradcam@0.5": {
+          "extra_per_payload_bit_mean": 5.7629420889965886,
+          "min": 5.757177681473456,
+          "max": 5.768706496519721,
+          "total_qubits_per_image_mean": 48286.0,
+          "protected_block_share": 0.5078125
+        },
+        "rep3/gradcam@0.5": {
+          "extra_per_payload_bit_mean": 0.49013795426494355,
+          "min": 0.484338747099768,
+          "max": 0.4959371614301192,
+          "total_qubits_per_image_mean": 10641.0,
+          "protected_block_share": 0.2578125
+        },
+        "rep3/fixedmap@0.5": {
+          "extra_per_payload_bit_mean": 0.49375114689565197,
+          "min": 0.48808234019501623,
+          "max": 0.4994199535962877,
+          "total_qubits_per_image_mean": 10664.0,
+          "protected_block_share": 0.265625
+        },
+        "rep3/variance@0.5": {
+          "extra_per_payload_bit_mean": 0.49382200305168505,
+          "min": 0.4892691415313225,
+          "max": 0.49837486457204766,
+          "total_qubits_per_image_mean": 10667.0,
+          "protected_block_share": 0.2109375
+        },
+        "rep3/shuffle@0.5": {
+          "extra_per_payload_bit_mean": 0.49479623591989197,
+          "min": 0.4913326110509209,
+          "max": 0.4982598607888631,
+          "total_qubits_per_image_mean": 10672.0,
+          "protected_block_share": 0.2578125
+        },
+        "rep3/gradcam@1.0": {
+          "extra_per_payload_bit_mean": 0.992138108860193,
+          "min": 0.9915893271461717,
+          "max": 0.9926868905742146,
+          "total_qubits_per_image_mean": 14224.0,
+          "protected_block_share": 0.5
+        },
+        "rep3/fixedmap@1.0": {
+          "extra_per_payload_bit_mean": 0.9908042535060442,
+          "min": 0.9881090487238979,
+          "max": 0.9934994582881906,
+          "total_qubits_per_image_mean": 14215.0,
+          "protected_block_share": 0.5234375
+        },
+        "rep3/variance@1.0": {
+          "extra_per_payload_bit_mean": 0.9938890885918761,
+          "min": 0.9912993039443155,
+          "max": 0.9964788732394366,
+          "total_qubits_per_image_mean": 14237.0,
+          "protected_block_share": 0.4453125
+        },
+        "rep3/shuffle@1.0": {
+          "extra_per_payload_bit_mean": 0.9915951401789282,
+          "min": 0.9875406283856988,
+          "max": 0.9956496519721578,
+          "total_qubits_per_image_mean": 14219.0,
+          "protected_block_share": 0.5
+        },
+        "rep3/gradcam@1.5": {
+          "extra_per_payload_bit_mean": 1.4887370133706037,
+          "min": 1.4788283062645011,
+          "max": 1.4986457204767063,
+          "total_qubits_per_image_mean": 17772.0,
+          "protected_block_share": 0.75
+        },
+        "rep3/fixedmap@1.5": {
+          "extra_per_payload_bit_mean": 1.4858246839595488,
+          "min": 1.4808584686774942,
+          "max": 1.4907908992416035,
+          "total_qubits_per_image_mean": 17750.0,
+          "protected_block_share": 0.7421875
+        },
+        "rep3/variance@1.5": {
+          "extra_per_payload_bit_mean": 1.4926798206695104,
+          "min": 1.4915893271461718,
+          "max": 1.4937703141928493,
+          "total_qubits_per_image_mean": 17798.0,
+          "protected_block_share": 0.6875
+        },
+        "rep3/shuffle@1.5": {
+          "extra_per_payload_bit_mean": 1.4990424206850959,
+          "min": 1.4983748645720476,
+          "max": 1.4997099767981439,
+          "total_qubits_per_image_mean": 17843.0,
+          "protected_block_share": 0.7578125
+        },
+        "rep5/gradcam@2.0": {
+          "extra_per_payload_bit_mean": 1.984276217720386,
+          "min": 1.9831786542923433,
+          "max": 1.985373781148429,
+          "total_qubits_per_image_mean": 21308.0,
+          "protected_block_share": 0.5
+        },
+        "rep5/fixedmap@2.0": {
+          "extra_per_payload_bit_mean": 1.9816085070120883,
+          "min": 1.9762180974477959,
+          "max": 1.9869989165763813,
+          "total_qubits_per_image_mean": 21290.0,
+          "protected_block_share": 0.5234375
+        }
+      },
+      "blocks": {
+        "gamma=0.01/none": {
+          "intact": {
+            "value": 0.7734375,
+            "ci95_low": 0.765625,
+            "ci95_high": 0.78125
+          },
+          "concealed": {
+            "value": 0.03515625,
+            "ci95_low": 0.0078125,
+            "ci95_high": 0.0625
+          },
+          "silent": {
+            "value": 0.19140625,
+            "ci95_low": 0.171875,
+            "ci95_high": 0.2109375
+          }
+        },
+        "gamma=0.01/full": {
+          "intact": {
+            "value": 1.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0
+          },
+          "concealed": {
+            "value": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          },
+          "silent": {
+            "value": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          }
+        },
+        "gamma=0.01/rep3/uniform": {
+          "intact": {
+            "value": 1.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0
+          },
+          "concealed": {
+            "value": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          },
+          "silent": {
+            "value": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          }
+        },
+        "gamma=0.01/rep5/uniform": {
+          "intact": {
+            "value": 1.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0
+          },
+          "concealed": {
+            "value": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          },
+          "silent": {
+            "value": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          }
+        },
+        "gamma=0.01/quantum/fixedmap@0.1": {
+          "intact": {
+            "value": 0.8046875,
+            "ci95_low": 0.796875,
+            "ci95_high": 0.8125
+          },
+          "concealed": {
+            "value": 0.03125,
+            "ci95_low": 0.0078125,
+            "ci95_high": 0.0546875
+          },
+          "silent": {
+            "value": 0.1640625,
+            "ci95_low": 0.1328125,
+            "ci95_high": 0.1953125
+          }
+        },
+        "gamma=0.01/quantum/gradcam@0.1": {
+          "intact": {
+            "value": 0.77734375,
+            "ci95_low": 0.765625,
+            "ci95_high": 0.7890625
+          },
+          "concealed": {
+            "value": 0.03515625,
+            "ci95_low": 0.0078125,
+            "ci95_high": 0.0625
+          },
+          "silent": {
+            "value": 0.1875,
+            "ci95_low": 0.171875,
+            "ci95_high": 0.203125
+          }
+        },
+        "gamma=0.01/quantum/fixedmap@0.25": {
+          "intact": {
+            "value": 0.8203125,
+            "ci95_low": 0.8203125,
+            "ci95_high": 0.8203125
+          },
+          "concealed": {
+            "value": 0.02734375,
+            "ci95_low": 0.0078125,
+            "ci95_high": 0.046875
+          },
+          "silent": {
+            "value": 0.15234375,
+            "ci95_low": 0.1328125,
+            "ci95_high": 0.171875
+          }
+        },
+        "gamma=0.01/quantum/gradcam@0.25": {
+          "intact": {
+            "value": 0.8203125,
+            "ci95_low": 0.8203125,
+            "ci95_high": 0.8203125
+          },
+          "concealed": {
+            "value": 0.02734375,
+            "ci95_low": 0.0078125,
+            "ci95_high": 0.046875
+          },
+          "silent": {
+            "value": 0.15234375,
+            "ci95_low": 0.1328125,
+            "ci95_high": 0.171875
+          }
+        },
+        "gamma=0.01/quantum/fixedmap@0.5": {
+          "intact": {
+            "value": 0.859375,
+            "ci95_low": 0.859375,
+            "ci95_high": 0.859375
+          },
+          "concealed": {
+            "value": 0.015625,
+            "ci95_low": 0.0,
+            "ci95_high": 0.03125
+          },
+          "silent": {
+            "value": 0.125,
+            "ci95_low": 0.109375,
+            "ci95_high": 0.140625
+          }
+        },
+        "gamma=0.01/quantum/gradcam@0.5": {
+          "intact": {
+            "value": 0.8671875,
+            "ci95_low": 0.8671875,
+            "ci95_high": 0.8671875
+          },
+          "concealed": {
+            "value": 0.0078125,
+            "ci95_low": 0.0,
+            "ci95_high": 0.015625
+          },
+          "silent": {
+            "value": 0.125,
+            "ci95_low": 0.1171875,
+            "ci95_high": 0.1328125
+          }
+        },
+        "gamma=0.01/rep3/gradcam@0.5": {
+          "intact": {
+            "value": 0.8203125,
+            "ci95_low": 0.8203125,
+            "ci95_high": 0.8203125
+          },
+          "concealed": {
+            "value": 0.02734375,
+            "ci95_low": 0.0078125,
+            "ci95_high": 0.046875
+          },
+          "silent": {
+            "value": 0.15234375,
+            "ci95_low": 0.1328125,
+            "ci95_high": 0.171875
+          }
+        },
+        "gamma=0.01/rep3/fixedmap@0.5": {
+          "intact": {
+            "value": 0.8203125,
+            "ci95_low": 0.8203125,
+            "ci95_high": 0.8203125
+          },
+          "concealed": {
+            "value": 0.02734375,
+            "ci95_low": 0.0078125,
+            "ci95_high": 0.046875
+          },
+          "silent": {
+            "value": 0.15234375,
+            "ci95_low": 0.1328125,
+            "ci95_high": 0.171875
+          }
+        },
+        "gamma=0.01/rep3/variance@0.5": {
+          "intact": {
+            "value": 0.84765625,
+            "ci95_low": 0.828125,
+            "ci95_high": 0.8671875
+          },
+          "concealed": {
+            "value": 0.03125,
+            "ci95_low": 0.0078125,
+            "ci95_high": 0.0546875
+          },
+          "silent": {
+            "value": 0.12109375,
+            "ci95_low": 0.078125,
+            "ci95_high": 0.1640625
+          }
+        },
+        "gamma=0.01/rep3/shuffle@0.5": {
+          "intact": {
+            "value": 0.8515625,
+            "ci95_low": 0.8359375,
+            "ci95_high": 0.8671875
+          },
+          "concealed": {
+            "value": 0.0234375,
+            "ci95_low": 0.0,
+            "ci95_high": 0.046875
+          },
+          "silent": {
+            "value": 0.125,
+            "ci95_low": 0.1171875,
+            "ci95_high": 0.1328125
+          }
+        },
+        "gamma=0.01/rep3/gradcam@1.0": {
+          "intact": {
+            "value": 0.8671875,
+            "ci95_low": 0.8671875,
+            "ci95_high": 0.8671875
+          },
+          "concealed": {
+            "value": 0.0078125,
+            "ci95_low": 0.0,
+            "ci95_high": 0.015625
+          },
+          "silent": {
+            "value": 0.125,
+            "ci95_low": 0.1171875,
+            "ci95_high": 0.1328125
+          }
+        },
+        "gamma=0.01/rep3/fixedmap@1.0": {
+          "intact": {
+            "value": 0.859375,
+            "ci95_low": 0.859375,
+            "ci95_high": 0.859375
+          },
+          "concealed": {
+            "value": 0.015625,
+            "ci95_low": 0.0,
+            "ci95_high": 0.03125
+          },
+          "silent": {
+            "value": 0.125,
+            "ci95_low": 0.109375,
+            "ci95_high": 0.140625
+          }
+        },
+        "gamma=0.01/rep3/variance@1.0": {
+          "intact": {
+            "value": 0.875,
+            "ci95_low": 0.875,
+            "ci95_high": 0.875
+          },
+          "concealed": {
+            "value": 0.0234375,
+            "ci95_low": 0.0,
+            "ci95_high": 0.046875
+          },
+          "silent": {
+            "value": 0.1015625,
+            "ci95_low": 0.078125,
+            "ci95_high": 0.125
+          }
+        },
+        "gamma=0.01/rep3/shuffle@1.0": {
+          "intact": {
+            "value": 0.8984375,
+            "ci95_low": 0.8828125,
+            "ci95_high": 0.9140625
+          },
+          "concealed": {
+            "value": 0.015625,
+            "ci95_low": 0.0,
+            "ci95_high": 0.03125
+          },
+          "silent": {
+            "value": 0.0859375,
+            "ci95_low": 0.0859375,
+            "ci95_high": 0.0859375
+          }
+        },
+        "gamma=0.01/rep3/gradcam@1.5": {
+          "intact": {
+            "value": 0.91796875,
+            "ci95_low": 0.9140625,
+            "ci95_high": 0.921875
+          },
+          "concealed": {
+            "value": 0.00390625,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0078125
+          },
+          "silent": {
+            "value": 0.078125,
+            "ci95_low": 0.0703125,
+            "ci95_high": 0.0859375
+          }
+        },
+        "gamma=0.01/rep3/fixedmap@1.5": {
+          "intact": {
+            "value": 0.92578125,
+            "ci95_low": 0.921875,
+            "ci95_high": 0.9296875
+          },
+          "concealed": {
+            "value": 0.00390625,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0078125
+          },
+          "silent": {
+            "value": 0.0703125,
+            "ci95_low": 0.0625,
+            "ci95_high": 0.078125
+          }
+        },
+        "gamma=0.01/rep3/variance@1.5": {
+          "intact": {
+            "value": 0.94921875,
+            "ci95_low": 0.9453125,
+            "ci95_high": 0.953125
+          },
+          "concealed": {
+            "value": 0.0078125,
+            "ci95_low": 0.0,
+            "ci95_high": 0.015625
+          },
+          "silent": {
+            "value": 0.04296875,
+            "ci95_low": 0.0390625,
+            "ci95_high": 0.046875
+          }
+        },
+        "gamma=0.01/rep3/shuffle@1.5": {
+          "intact": {
+            "value": 0.953125,
+            "ci95_low": 0.9296875,
+            "ci95_high": 0.9765625
+          },
+          "concealed": {
+            "value": 0.01171875,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0234375
+          },
+          "silent": {
+            "value": 0.03515625,
+            "ci95_low": 0.0234375,
+            "ci95_high": 0.046875
+          }
+        },
+        "gamma=0.01/rep5/gradcam@2.0": {
+          "intact": {
+            "value": 0.8671875,
+            "ci95_low": 0.8671875,
+            "ci95_high": 0.8671875
+          },
+          "concealed": {
+            "value": 0.0078125,
+            "ci95_low": 0.0,
+            "ci95_high": 0.015625
+          },
+          "silent": {
+            "value": 0.125,
+            "ci95_low": 0.1171875,
+            "ci95_high": 0.1328125
+          }
+        },
+        "gamma=0.01/rep5/fixedmap@2.0": {
+          "intact": {
+            "value": 0.859375,
+            "ci95_low": 0.859375,
+            "ci95_high": 0.859375
+          },
+          "concealed": {
+            "value": 0.015625,
+            "ci95_low": 0.0,
+            "ci95_high": 0.03125
+          },
+          "silent": {
+            "value": 0.125,
+            "ci95_low": 0.109375,
+            "ci95_high": 0.140625
+          }
+        },
+        "gamma=0.12/none": {
+          "intact": {
+            "value": 0.04296875,
+            "ci95_low": 0.0234375,
+            "ci95_high": 0.0625
+          },
+          "concealed": {
+            "value": 0.2265625,
+            "ci95_low": 0.203125,
+            "ci95_high": 0.25
+          },
+          "silent": {
+            "value": 0.73046875,
+            "ci95_low": 0.7265625,
+            "ci95_high": 0.734375
+          }
+        },
+        "gamma=0.12/full": {
+          "intact": {
+            "value": 0.98828125,
+            "ci95_low": 0.984375,
+            "ci95_high": 0.9921875
+          },
+          "concealed": {
+            "value": 0.00390625,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0078125
+          },
+          "silent": {
+            "value": 0.0078125,
+            "ci95_low": 0.0,
+            "ci95_high": 0.015625
+          }
+        },
+        "gamma=0.12/rep3/uniform": {
+          "intact": {
+            "value": 0.734375,
+            "ci95_low": 0.703125,
+            "ci95_high": 0.765625
+          },
+          "concealed": {
+            "value": 0.05078125,
+            "ci95_low": 0.046875,
+            "ci95_high": 0.0546875
+          },
+          "silent": {
+            "value": 0.21484375,
+            "ci95_low": 0.1796875,
+            "ci95_high": 0.25
+          }
+        },
+        "gamma=0.12/rep5/uniform": {
+          "intact": {
+            "value": 0.97265625,
+            "ci95_low": 0.96875,
+            "ci95_high": 0.9765625
+          },
+          "concealed": {
+            "value": 0.0078125,
+            "ci95_low": 0.0078125,
+            "ci95_high": 0.0078125
+          },
+          "silent": {
+            "value": 0.01953125,
+            "ci95_low": 0.015625,
+            "ci95_high": 0.0234375
+          }
+        },
+        "gamma=0.12/quantum/fixedmap@0.1": {
+          "intact": {
+            "value": 0.15234375,
+            "ci95_low": 0.1328125,
+            "ci95_high": 0.171875
+          },
+          "concealed": {
+            "value": 0.1953125,
+            "ci95_low": 0.15625,
+            "ci95_high": 0.234375
+          },
+          "silent": {
+            "value": 0.65234375,
+            "ci95_low": 0.6328125,
+            "ci95_high": 0.671875
+          }
+        },
+        "gamma=0.12/quantum/gradcam@0.1": {
+          "intact": {
+            "value": 0.1484375,
+            "ci95_low": 0.125,
+            "ci95_high": 0.171875
+          },
+          "concealed": {
+            "value": 0.1953125,
+            "ci95_low": 0.15625,
+            "ci95_high": 0.234375
+          },
+          "silent": {
+            "value": 0.65625,
+            "ci95_low": 0.640625,
+            "ci95_high": 0.671875
+          }
+        },
+        "gamma=0.12/quantum/fixedmap@0.25": {
+          "intact": {
+            "value": 0.296875,
+            "ci95_low": 0.2734375,
+            "ci95_high": 0.3203125
+          },
+          "concealed": {
+            "value": 0.15625,
+            "ci95_low": 0.1171875,
+            "ci95_high": 0.1953125
+          },
+          "silent": {
+            "value": 0.546875,
+            "ci95_low": 0.53125,
+            "ci95_high": 0.5625
+          }
+        },
+        "gamma=0.12/quantum/gradcam@0.25": {
+          "intact": {
+            "value": 0.29296875,
+            "ci95_low": 0.265625,
+            "ci95_high": 0.3203125
+          },
+          "concealed": {
+            "value": 0.1640625,
+            "ci95_low": 0.125,
+            "ci95_high": 0.203125
+          },
+          "silent": {
+            "value": 0.54296875,
+            "ci95_low": 0.53125,
+            "ci95_high": 0.5546875
+          }
+        },
+        "gamma=0.12/quantum/fixedmap@0.5": {
+          "intact": {
+            "value": 0.53125,
+            "ci95_low": 0.53125,
+            "ci95_high": 0.53125
+          },
+          "concealed": {
+            "value": 0.0859375,
+            "ci95_low": 0.0625,
+            "ci95_high": 0.109375
+          },
+          "silent": {
+            "value": 0.3828125,
+            "ci95_low": 0.359375,
+            "ci95_high": 0.40625
+          }
+        },
+        "gamma=0.12/quantum/gradcam@0.5": {
+          "intact": {
+            "value": 0.515625,
+            "ci95_low": 0.5078125,
+            "ci95_high": 0.5234375
+          },
+          "concealed": {
+            "value": 0.09375,
+            "ci95_low": 0.0703125,
+            "ci95_high": 0.1171875
+          },
+          "silent": {
+            "value": 0.390625,
+            "ci95_low": 0.375,
+            "ci95_high": 0.40625
+          }
+        },
+        "gamma=0.12/rep3/gradcam@0.5": {
+          "intact": {
+            "value": 0.23828125,
+            "ci95_low": 0.21875,
+            "ci95_high": 0.2578125
+          },
+          "concealed": {
+            "value": 0.17578125,
+            "ci95_low": 0.140625,
+            "ci95_high": 0.2109375
+          },
+          "silent": {
+            "value": 0.5859375,
+            "ci95_low": 0.5703125,
+            "ci95_high": 0.6015625
+          }
+        },
+        "gamma=0.12/rep3/fixedmap@0.5": {
+          "intact": {
+            "value": 0.25390625,
+            "ci95_low": 0.2265625,
+            "ci95_high": 0.28125
+          },
+          "concealed": {
+            "value": 0.16015625,
+            "ci95_low": 0.125,
+            "ci95_high": 0.1953125
+          },
+          "silent": {
+            "value": 0.5859375,
+            "ci95_low": 0.578125,
+            "ci95_high": 0.59375
+          }
+        },
+        "gamma=0.12/rep3/variance@0.5": {
+          "intact": {
+            "value": 0.18359375,
+            "ci95_low": 0.1640625,
+            "ci95_high": 0.203125
+          },
+          "concealed": {
+            "value": 0.1796875,
+            "ci95_low": 0.1796875,
+            "ci95_high": 0.1796875
+          },
+          "silent": {
+            "value": 0.63671875,
+            "ci95_low": 0.6171875,
+            "ci95_high": 0.65625
+          }
+        },
+        "gamma=0.12/rep3/shuffle@0.5": {
+          "intact": {
+            "value": 0.2421875,
+            "ci95_low": 0.21875,
+            "ci95_high": 0.265625
+          },
+          "concealed": {
+            "value": 0.17578125,
+            "ci95_low": 0.171875,
+            "ci95_high": 0.1796875
+          },
+          "silent": {
+            "value": 0.58203125,
+            "ci95_low": 0.5546875,
+            "ci95_high": 0.609375
+          }
+        },
+        "gamma=0.12/rep3/gradcam@1.0": {
+          "intact": {
+            "value": 0.38671875,
+            "ci95_low": 0.359375,
+            "ci95_high": 0.4140625
+          },
+          "concealed": {
+            "value": 0.109375,
+            "ci95_low": 0.0859375,
+            "ci95_high": 0.1328125
+          },
+          "silent": {
+            "value": 0.50390625,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5078125
+          }
+        },
+        "gamma=0.12/rep3/fixedmap@1.0": {
+          "intact": {
+            "value": 0.3984375,
+            "ci95_low": 0.3828125,
+            "ci95_high": 0.4140625
+          },
+          "concealed": {
+            "value": 0.09765625,
+            "ci95_low": 0.078125,
+            "ci95_high": 0.1171875
+          },
+          "silent": {
+            "value": 0.50390625,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5078125
+          }
+        },
+        "gamma=0.12/rep3/variance@1.0": {
+          "intact": {
+            "value": 0.3671875,
+            "ci95_low": 0.359375,
+            "ci95_high": 0.375
+          },
+          "concealed": {
+            "value": 0.1328125,
+            "ci95_low": 0.1171875,
+            "ci95_high": 0.1484375
+          },
+          "silent": {
+            "value": 0.5,
+            "ci95_low": 0.4765625,
+            "ci95_high": 0.5234375
+          }
+        },
+        "gamma=0.12/rep3/shuffle@1.0": {
+          "intact": {
+            "value": 0.3828125,
+            "ci95_low": 0.34375,
+            "ci95_high": 0.421875
+          },
+          "concealed": {
+            "value": 0.140625,
+            "ci95_low": 0.125,
+            "ci95_high": 0.15625
+          },
+          "silent": {
+            "value": 0.4765625,
+            "ci95_low": 0.453125,
+            "ci95_high": 0.5
+          }
+        },
+        "gamma=0.12/rep3/gradcam@1.5": {
+          "intact": {
+            "value": 0.55859375,
+            "ci95_low": 0.53125,
+            "ci95_high": 0.5859375
+          },
+          "concealed": {
+            "value": 0.07421875,
+            "ci95_low": 0.0703125,
+            "ci95_high": 0.078125
+          },
+          "silent": {
+            "value": 0.3671875,
+            "ci95_low": 0.34375,
+            "ci95_high": 0.390625
+          }
+        },
+        "gamma=0.12/rep3/fixedmap@1.5": {
+          "intact": {
+            "value": 0.55078125,
+            "ci95_low": 0.5234375,
+            "ci95_high": 0.578125
+          },
+          "concealed": {
+            "value": 0.08203125,
+            "ci95_low": 0.0703125,
+            "ci95_high": 0.09375
+          },
+          "silent": {
+            "value": 0.3671875,
+            "ci95_low": 0.3515625,
+            "ci95_high": 0.3828125
+          }
+        },
+        "gamma=0.12/rep3/variance@1.5": {
+          "intact": {
+            "value": 0.515625,
+            "ci95_low": 0.5,
+            "ci95_high": 0.53125
+          },
+          "concealed": {
+            "value": 0.11328125,
+            "ci95_low": 0.09375,
+            "ci95_high": 0.1328125
+          },
+          "silent": {
+            "value": 0.37109375,
+            "ci95_low": 0.3359375,
+            "ci95_high": 0.40625
+          }
+        },
+        "gamma=0.12/rep3/shuffle@1.5": {
+          "intact": {
+            "value": 0.5703125,
+            "ci95_low": 0.5390625,
+            "ci95_high": 0.6015625
+          },
+          "concealed": {
+            "value": 0.09765625,
+            "ci95_low": 0.0859375,
+            "ci95_high": 0.109375
+          },
+          "silent": {
+            "value": 0.33203125,
+            "ci95_low": 0.2890625,
+            "ci95_high": 0.375
+          }
+        },
+        "gamma=0.12/rep5/gradcam@2.0": {
+          "intact": {
+            "value": 0.5078125,
+            "ci95_low": 0.4921875,
+            "ci95_high": 0.5234375
+          },
+          "concealed": {
+            "value": 0.09375,
+            "ci95_low": 0.0703125,
+            "ci95_high": 0.1171875
+          },
+          "silent": {
+            "value": 0.3984375,
+            "ci95_low": 0.390625,
+            "ci95_high": 0.40625
+          }
+        },
+        "gamma=0.12/rep5/fixedmap@2.0": {
+          "intact": {
+            "value": 0.5234375,
+            "ci95_low": 0.5234375,
+            "ci95_high": 0.5234375
+          },
+          "concealed": {
+            "value": 0.08203125,
+            "ci95_low": 0.0625,
+            "ci95_high": 0.1015625
+          },
+          "silent": {
+            "value": 0.39453125,
+            "ci95_low": 0.375,
+            "ci95_high": 0.4140625
+          }
+        }
+      },
+      "evaluators": {
+        "0": {
+          "run": "pn_evaluator_densenet121_jpeg75",
+          "name": "DenseNet-121 (main)",
+          "results": {
+            "gamma=0.01/none": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/full": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep5/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/fixedmap@0.1": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/gradcam@0.1": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/fixedmap@0.25": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/gradcam@0.25": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/fixedmap@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/gradcam@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/gradcam@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/fixedmap@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/variance@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/shuffle@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/gradcam@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/fixedmap@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/variance@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/shuffle@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/gradcam@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/fixedmap@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/variance@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/shuffle@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep5/gradcam@2.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep5/fixedmap@2.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/none": {
+              "value": 0.5,
+              "ci95_low": 0.5,
+              "ci95_high": 0.5
+            },
+            "gamma=0.12/full": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep5/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/fixedmap@0.1": {
+              "value": 0.5,
+              "ci95_low": 0.5,
+              "ci95_high": 0.5
+            },
+            "gamma=0.12/quantum/gradcam@0.1": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/fixedmap@0.25": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/gradcam@0.25": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/fixedmap@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/gradcam@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/gradcam@0.5": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/fixedmap@0.5": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/variance@0.5": {
+              "value": 0.25,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5
+            },
+            "gamma=0.12/rep3/shuffle@0.5": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/gradcam@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/fixedmap@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/variance@1.0": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/shuffle@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/gradcam@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/fixedmap@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/variance@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/shuffle@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep5/gradcam@2.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep5/fixedmap@2.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            }
+          },
+          "differences": {
+            "gamma=0.01/rep3/uniform - quantum/fixedmap@0.25": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/uniform - rep5/fixedmap@2.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/fixedmap@1.0 - rep3/variance@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/fixedmap@1.0 - rep3/shuffle@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/uniform - quantum/gradcam@0.25": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/uniform - rep5/gradcam@2.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/gradcam@1.0 - rep3/variance@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/gradcam@1.0 - rep3/shuffle@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/uniform - quantum/fixedmap@0.25": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/uniform - rep5/fixedmap@2.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/fixedmap@1.0 - rep3/variance@1.0": {
+              "value": 0.25,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5
+            },
+            "gamma=0.12/rep3/fixedmap@1.0 - rep3/shuffle@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/uniform - quantum/gradcam@0.25": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/uniform - rep5/gradcam@2.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/gradcam@1.0 - rep3/variance@1.0": {
+              "value": 0.25,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5
+            },
+            "gamma=0.12/rep3/gradcam@1.0 - rep3/shuffle@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            }
+          }
+        },
+        "1": {
+          "run": "pn_evaluator2_efficientnet_b0",
+          "name": "EfficientNet-B0 (second)",
+          "results": {
+            "gamma=0.01/none": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/full": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep5/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/fixedmap@0.1": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/gradcam@0.1": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/fixedmap@0.25": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/gradcam@0.25": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/fixedmap@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/gradcam@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/gradcam@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/fixedmap@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/variance@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/shuffle@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/gradcam@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/fixedmap@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/variance@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/shuffle@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/gradcam@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/fixedmap@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/variance@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/shuffle@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep5/gradcam@2.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep5/fixedmap@2.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/none": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/full": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep5/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/fixedmap@0.1": {
+              "value": 0.25,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5
+            },
+            "gamma=0.12/quantum/gradcam@0.1": {
+              "value": 0.5,
+              "ci95_low": 0.5,
+              "ci95_high": 0.5
+            },
+            "gamma=0.12/quantum/fixedmap@0.25": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/gradcam@0.25": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/fixedmap@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/gradcam@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/gradcam@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/fixedmap@0.5": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/variance@0.5": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/shuffle@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/gradcam@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/fixedmap@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/variance@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/shuffle@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/gradcam@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/fixedmap@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/variance@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/shuffle@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep5/gradcam@2.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep5/fixedmap@2.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            }
+          },
+          "differences": {
+            "gamma=0.01/rep3/uniform - quantum/fixedmap@0.25": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/uniform - rep5/fixedmap@2.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/fixedmap@1.0 - rep3/variance@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/fixedmap@1.0 - rep3/shuffle@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/uniform - quantum/gradcam@0.25": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/uniform - rep5/gradcam@2.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/gradcam@1.0 - rep3/variance@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/gradcam@1.0 - rep3/shuffle@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/uniform - quantum/fixedmap@0.25": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/uniform - rep5/fixedmap@2.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/fixedmap@1.0 - rep3/variance@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/fixedmap@1.0 - rep3/shuffle@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/uniform - quantum/gradcam@0.25": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/uniform - rep5/gradcam@2.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/gradcam@1.0 - rep3/variance@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/gradcam@1.0 - rep3/shuffle@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            }
+          }
+        }
+      }
+    },
+    "brisc3": {
+      "dataset": "brisc3",
+      "n_images": 2,
+      "runs": 2,
+      "gammas": [
+        0.01,
+        0.12
+      ],
+      "schemes": [
+        "none",
+        "full",
+        "rep3/uniform",
+        "rep5/uniform",
+        "quantum/fixedmap@0.1",
+        "quantum/gradcam@0.1",
+        "quantum/fixedmap@0.25",
+        "quantum/gradcam@0.25",
+        "quantum/fixedmap@0.5",
+        "quantum/gradcam@0.5",
+        "rep3/gradcam@0.5",
+        "rep3/fixedmap@0.5",
+        "rep3/variance@0.5",
+        "rep3/shuffle@0.5",
+        "rep3/gradcam@1.0",
+        "rep3/fixedmap@1.0",
+        "rep3/variance@1.0",
+        "rep3/shuffle@1.0",
+        "rep3/gradcam@1.5",
+        "rep3/fixedmap@1.5",
+        "rep3/variance@1.5",
+        "rep3/shuffle@1.5",
+        "rep5/gradcam@2.0",
+        "rep5/fixedmap@2.0"
+      ],
+      "payload_bits_per_image_mean": 20804.5,
+      "cost": {
+        "none": {
+          "extra_per_payload_bit_mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "total_qubits_per_image_mean": 20804.5,
+          "protected_block_share": 0.0
+        },
+        "full": {
+          "extra_per_payload_bit_mean": 11.87804829844121,
+          "min": 11.816344980337206,
+          "max": 11.939751616545212,
+          "total_qubits_per_image_mean": 267840.0,
+          "protected_block_share": 1.0
+        },
+        "rep3/uniform": {
+          "extra_per_payload_bit_mean": 2.0,
+          "min": 2.0,
+          "max": 2.0,
+          "total_qubits_per_image_mean": 62413.5,
+          "protected_block_share": 1.0
+        },
+        "rep5/uniform": {
+          "extra_per_payload_bit_mean": 4.0,
+          "min": 4.0,
+          "max": 4.0,
+          "total_qubits_per_image_mean": 104022.5,
+          "protected_block_share": 1.0
+        },
+        "quantum/fixedmap@0.1": {
+          "extra_per_payload_bit_mean": 1.1834568516650184,
+          "min": 1.1756994982597297,
+          "max": 1.191214205070307,
+          "total_qubits_per_image_mean": 45415.5,
+          "protected_block_share": 0.099609375
+        },
+        "quantum/gradcam@0.1": {
+          "extra_per_payload_bit_mean": 1.1847697332079472,
+          "min": 1.1760159110428061,
+          "max": 1.1935235553730883,
+          "total_qubits_per_image_mean": 45441.5,
+          "protected_block_share": 0.109375
+        },
+        "quantum/fixedmap@0.25": {
+          "extra_per_payload_bit_mean": 2.966521670856391,
+          "min": 2.950594404013922,
+          "max": 2.9824489376988605,
+          "total_qubits_per_image_mean": 82500.5,
+          "protected_block_share": 0.234375
+        },
+        "quantum/gradcam@0.25": {
+          "extra_per_payload_bit_mean": 2.9592799119442637,
+          "min": 2.9468878542693124,
+          "max": 2.971671969619214,
+          "total_qubits_per_image_mean": 82354.5,
+          "protected_block_share": 0.25390625
+        },
+        "quantum/fixedmap@0.5": {
+          "extra_per_payload_bit_mean": 5.930888301852294,
+          "min": 5.904217330380147,
+          "max": 5.9575592733244385,
+          "total_qubits_per_image_mean": 144158.5,
+          "protected_block_share": 0.43359375
+        },
+        "quantum/gradcam@0.5": {
+          "extra_per_payload_bit_mean": 5.934042869007367,
+          "min": 5.900827193418614,
+          "max": 5.96725854459612,
+          "total_qubits_per_image_mean": 144215.5,
+          "protected_block_share": 0.482421875
+        },
+        "rep3/gradcam@0.5": {
+          "extra_per_payload_bit_mean": 0.4993881654697121,
+          "min": 0.49902494098327005,
+          "max": 0.4997513899561542,
+          "total_qubits_per_image_mean": 31194.5,
+          "protected_block_share": 0.255859375
+        },
+        "rep3/fixedmap@0.5": {
+          "extra_per_payload_bit_mean": 0.49919274168626115,
+          "min": 0.4988473534330787,
+          "max": 0.4995381299394437,
+          "total_qubits_per_image_mean": 31189.5,
+          "protected_block_share": 0.232421875
+        },
+        "rep3/variance@0.5": {
+          "extra_per_payload_bit_mean": 0.49979871663465103,
+          "min": 0.4997513899561542,
+          "max": 0.4998460433131479,
+          "total_qubits_per_image_mean": 31202.5,
+          "protected_block_share": 0.142578125
+        },
+        "rep3/shuffle@0.5": {
+          "extra_per_payload_bit_mean": 0.4992219746439328,
+          "min": 0.49851175202709636,
+          "max": 0.4999321972607693,
+          "total_qubits_per_image_mean": 31191.5,
+          "protected_block_share": 0.232421875
+        },
+        "rep3/gradcam@1.0": {
+          "extra_per_payload_bit_mean": 0.9997208046088363,
+          "min": 0.9994868110438263,
+          "max": 0.9999547981738462,
+          "total_qubits_per_image_mean": 41603.5,
+          "protected_block_share": 0.482421875
+        },
+        "rep3/fixedmap@1.0": {
+          "extra_per_payload_bit_mean": 0.9998417936084618,
+          "min": 0.9996835872169235,
+          "max": 1.0,
+          "total_qubits_per_image_mean": 41605.5,
+          "protected_block_share": 0.42578125
+        },
+        "rep3/variance@1.0": {
+          "extra_per_payload_bit_mean": 0.9997452728866907,
+          "min": 0.999593183564616,
+          "max": 0.9998973622087652,
+          "total_qubits_per_image_mean": 41603.5,
+          "protected_block_share": 0.30078125
+        },
+        "rep3/shuffle@1.0": {
+          "extra_per_payload_bit_mean": 0.9991661485560637,
+          "min": 0.9990507616507707,
+          "max": 0.9992815354613569,
+          "total_qubits_per_image_mean": 41591.5,
+          "protected_block_share": 0.46875
+        },
+        "rep3/gradcam@1.5": {
+          "extra_per_payload_bit_mean": 1.4995439895213418,
+          "min": 1.4993445735207702,
+          "max": 1.4997434055219132,
+          "total_qubits_per_image_mean": 52001.5,
+          "protected_block_share": 0.728515625
+        },
+        "rep3/fixedmap@1.5": {
+          "extra_per_payload_bit_mean": 1.4988047914343992,
+          "min": 1.4987170276095658,
+          "max": 1.4988925552592325,
+          "total_qubits_per_image_mean": 51986.5,
+          "protected_block_share": 0.625
+        },
+        "rep3/variance@1.5": {
+          "extra_per_payload_bit_mean": 1.4997247968259568,
+          "min": 1.4997061881300005,
+          "max": 1.4997434055219132,
+          "total_qubits_per_image_mean": 52005.5,
+          "protected_block_share": 0.494140625
+        },
+        "rep3/shuffle@1.5": {
+          "extra_per_payload_bit_mean": 1.4997125626870296,
+          "min": 1.4995381299394437,
+          "max": 1.4998869954346155,
+          "total_qubits_per_image_mean": 52005.5,
+          "protected_block_share": 0.73046875
+        },
+        "rep5/gradcam@2.0": {
+          "extra_per_payload_bit_mean": 1.9994416092176726,
+          "min": 1.9989736220876526,
+          "max": 1.9999095963476925,
+          "total_qubits_per_image_mean": 62402.5,
+          "protected_block_share": 0.482421875
+        },
+        "rep5/fixedmap@2.0": {
+          "extra_per_payload_bit_mean": 1.9996835872169236,
+          "min": 1.999367174433847,
+          "max": 2.0,
+          "total_qubits_per_image_mean": 62406.5,
+          "protected_block_share": 0.42578125
+        }
+      },
+      "blocks": {
+        "gamma=0.01/none": {
+          "intact": {
+            "value": 0.7998046875,
+            "ci95_low": 0.791015625,
+            "ci95_high": 0.80859375
+          },
+          "concealed": {
+            "value": 0.0341796875,
+            "ci95_low": 0.029296875,
+            "ci95_high": 0.0390625
+          },
+          "silent": {
+            "value": 0.166015625,
+            "ci95_low": 0.162109375,
+            "ci95_high": 0.169921875
+          }
+        },
+        "gamma=0.01/full": {
+          "intact": {
+            "value": 1.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0
+          },
+          "concealed": {
+            "value": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          },
+          "silent": {
+            "value": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          }
+        },
+        "gamma=0.01/rep3/uniform": {
+          "intact": {
+            "value": 0.9990234375,
+            "ci95_low": 0.998046875,
+            "ci95_high": 1.0
+          },
+          "concealed": {
+            "value": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          },
+          "silent": {
+            "value": 0.0009765625,
+            "ci95_low": 0.0,
+            "ci95_high": 0.001953125
+          }
+        },
+        "gamma=0.01/rep5/uniform": {
+          "intact": {
+            "value": 1.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0
+          },
+          "concealed": {
+            "value": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          },
+          "silent": {
+            "value": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          }
+        },
+        "gamma=0.01/quantum/fixedmap@0.1": {
+          "intact": {
+            "value": 0.8154296875,
+            "ci95_low": 0.8046875,
+            "ci95_high": 0.826171875
+          },
+          "concealed": {
+            "value": 0.03125,
+            "ci95_low": 0.025390625,
+            "ci95_high": 0.037109375
+          },
+          "silent": {
+            "value": 0.1533203125,
+            "ci95_low": 0.1484375,
+            "ci95_high": 0.158203125
+          }
+        },
+        "gamma=0.01/quantum/gradcam@0.1": {
+          "intact": {
+            "value": 0.8173828125,
+            "ci95_low": 0.802734375,
+            "ci95_high": 0.83203125
+          },
+          "concealed": {
+            "value": 0.03125,
+            "ci95_low": 0.025390625,
+            "ci95_high": 0.037109375
+          },
+          "silent": {
+            "value": 0.1513671875,
+            "ci95_low": 0.142578125,
+            "ci95_high": 0.16015625
+          }
+        },
+        "gamma=0.01/quantum/fixedmap@0.25": {
+          "intact": {
+            "value": 0.84375,
+            "ci95_low": 0.83203125,
+            "ci95_high": 0.85546875
+          },
+          "concealed": {
+            "value": 0.0263671875,
+            "ci95_low": 0.021484375,
+            "ci95_high": 0.03125
+          },
+          "silent": {
+            "value": 0.1298828125,
+            "ci95_low": 0.123046875,
+            "ci95_high": 0.13671875
+          }
+        },
+        "gamma=0.01/quantum/gradcam@0.25": {
+          "intact": {
+            "value": 0.8427734375,
+            "ci95_low": 0.826171875,
+            "ci95_high": 0.859375
+          },
+          "concealed": {
+            "value": 0.02734375,
+            "ci95_low": 0.021484375,
+            "ci95_high": 0.033203125
+          },
+          "silent": {
+            "value": 0.1298828125,
+            "ci95_low": 0.119140625,
+            "ci95_high": 0.140625
+          }
+        },
+        "gamma=0.01/quantum/fixedmap@0.5": {
+          "intact": {
+            "value": 0.892578125,
+            "ci95_low": 0.876953125,
+            "ci95_high": 0.908203125
+          },
+          "concealed": {
+            "value": 0.0166015625,
+            "ci95_low": 0.01171875,
+            "ci95_high": 0.021484375
+          },
+          "silent": {
+            "value": 0.0908203125,
+            "ci95_low": 0.080078125,
+            "ci95_high": 0.1015625
+          }
+        },
+        "gamma=0.01/quantum/gradcam@0.5": {
+          "intact": {
+            "value": 0.900390625,
+            "ci95_low": 0.892578125,
+            "ci95_high": 0.908203125
+          },
+          "concealed": {
+            "value": 0.0166015625,
+            "ci95_low": 0.013671875,
+            "ci95_high": 0.01953125
+          },
+          "silent": {
+            "value": 0.0830078125,
+            "ci95_low": 0.078125,
+            "ci95_high": 0.087890625
+          }
+        },
+        "gamma=0.01/rep3/gradcam@0.5": {
+          "intact": {
+            "value": 0.8427734375,
+            "ci95_low": 0.826171875,
+            "ci95_high": 0.859375
+          },
+          "concealed": {
+            "value": 0.02734375,
+            "ci95_low": 0.021484375,
+            "ci95_high": 0.033203125
+          },
+          "silent": {
+            "value": 0.1298828125,
+            "ci95_low": 0.119140625,
+            "ci95_high": 0.140625
+          }
+        },
+        "gamma=0.01/rep3/fixedmap@0.5": {
+          "intact": {
+            "value": 0.84375,
+            "ci95_low": 0.83203125,
+            "ci95_high": 0.85546875
+          },
+          "concealed": {
+            "value": 0.025390625,
+            "ci95_low": 0.021484375,
+            "ci95_high": 0.029296875
+          },
+          "silent": {
+            "value": 0.130859375,
+            "ci95_low": 0.123046875,
+            "ci95_high": 0.138671875
+          }
+        },
+        "gamma=0.01/rep3/variance@0.5": {
+          "intact": {
+            "value": 0.84765625,
+            "ci95_low": 0.837890625,
+            "ci95_high": 0.857421875
+          },
+          "concealed": {
+            "value": 0.0302734375,
+            "ci95_low": 0.025390625,
+            "ci95_high": 0.03515625
+          },
+          "silent": {
+            "value": 0.1220703125,
+            "ci95_low": 0.1171875,
+            "ci95_high": 0.126953125
+          }
+        },
+        "gamma=0.01/rep3/shuffle@0.5": {
+          "intact": {
+            "value": 0.8544921875,
+            "ci95_low": 0.8515625,
+            "ci95_high": 0.857421875
+          },
+          "concealed": {
+            "value": 0.025390625,
+            "ci95_low": 0.021484375,
+            "ci95_high": 0.029296875
+          },
+          "silent": {
+            "value": 0.1201171875,
+            "ci95_low": 0.119140625,
+            "ci95_high": 0.12109375
+          }
+        },
+        "gamma=0.01/rep3/gradcam@1.0": {
+          "intact": {
+            "value": 0.8984375,
+            "ci95_low": 0.888671875,
+            "ci95_high": 0.908203125
+          },
+          "concealed": {
+            "value": 0.0166015625,
+            "ci95_low": 0.013671875,
+            "ci95_high": 0.01953125
+          },
+          "silent": {
+            "value": 0.0849609375,
+            "ci95_low": 0.078125,
+            "ci95_high": 0.091796875
+          }
+        },
+        "gamma=0.01/rep3/fixedmap@1.0": {
+          "intact": {
+            "value": 0.8916015625,
+            "ci95_low": 0.876953125,
+            "ci95_high": 0.90625
+          },
+          "concealed": {
+            "value": 0.017578125,
+            "ci95_low": 0.013671875,
+            "ci95_high": 0.021484375
+          },
+          "silent": {
+            "value": 0.0908203125,
+            "ci95_low": 0.080078125,
+            "ci95_high": 0.1015625
+          }
+        },
+        "gamma=0.01/rep3/variance@1.0": {
+          "intact": {
+            "value": 0.896484375,
+            "ci95_low": 0.890625,
+            "ci95_high": 0.90234375
+          },
+          "concealed": {
+            "value": 0.0224609375,
+            "ci95_low": 0.017578125,
+            "ci95_high": 0.02734375
+          },
+          "silent": {
+            "value": 0.0810546875,
+            "ci95_low": 0.080078125,
+            "ci95_high": 0.08203125
+          }
+        },
+        "gamma=0.01/rep3/shuffle@1.0": {
+          "intact": {
+            "value": 0.908203125,
+            "ci95_low": 0.904296875,
+            "ci95_high": 0.912109375
+          },
+          "concealed": {
+            "value": 0.0166015625,
+            "ci95_low": 0.013671875,
+            "ci95_high": 0.01953125
+          },
+          "silent": {
+            "value": 0.0751953125,
+            "ci95_low": 0.07421875,
+            "ci95_high": 0.076171875
+          }
+        },
+        "gamma=0.01/rep3/gradcam@1.5": {
+          "intact": {
+            "value": 0.9501953125,
+            "ci95_low": 0.943359375,
+            "ci95_high": 0.95703125
+          },
+          "concealed": {
+            "value": 0.01171875,
+            "ci95_low": 0.0078125,
+            "ci95_high": 0.015625
+          },
+          "silent": {
+            "value": 0.0380859375,
+            "ci95_low": 0.03515625,
+            "ci95_high": 0.041015625
+          }
+        },
+        "gamma=0.01/rep3/fixedmap@1.5": {
+          "intact": {
+            "value": 0.9453125,
+            "ci95_low": 0.93359375,
+            "ci95_high": 0.95703125
+          },
+          "concealed": {
+            "value": 0.0107421875,
+            "ci95_low": 0.001953125,
+            "ci95_high": 0.01953125
+          },
+          "silent": {
+            "value": 0.0439453125,
+            "ci95_low": 0.041015625,
+            "ci95_high": 0.046875
+          }
+        },
+        "gamma=0.01/rep3/variance@1.5": {
+          "intact": {
+            "value": 0.943359375,
+            "ci95_low": 0.9375,
+            "ci95_high": 0.94921875
+          },
+          "concealed": {
+            "value": 0.015625,
+            "ci95_low": 0.009765625,
+            "ci95_high": 0.021484375
+          },
+          "silent": {
+            "value": 0.041015625,
+            "ci95_low": 0.041015625,
+            "ci95_high": 0.041015625
+          }
+        },
+        "gamma=0.01/rep3/shuffle@1.5": {
+          "intact": {
+            "value": 0.955078125,
+            "ci95_low": 0.951171875,
+            "ci95_high": 0.958984375
+          },
+          "concealed": {
+            "value": 0.0087890625,
+            "ci95_low": 0.005859375,
+            "ci95_high": 0.01171875
+          },
+          "silent": {
+            "value": 0.0361328125,
+            "ci95_low": 0.03515625,
+            "ci95_high": 0.037109375
+          }
+        },
+        "gamma=0.01/rep5/gradcam@2.0": {
+          "intact": {
+            "value": 0.8984375,
+            "ci95_low": 0.888671875,
+            "ci95_high": 0.908203125
+          },
+          "concealed": {
+            "value": 0.0166015625,
+            "ci95_low": 0.013671875,
+            "ci95_high": 0.01953125
+          },
+          "silent": {
+            "value": 0.0849609375,
+            "ci95_low": 0.078125,
+            "ci95_high": 0.091796875
+          }
+        },
+        "gamma=0.01/rep5/fixedmap@2.0": {
+          "intact": {
+            "value": 0.8916015625,
+            "ci95_low": 0.876953125,
+            "ci95_high": 0.90625
+          },
+          "concealed": {
+            "value": 0.017578125,
+            "ci95_low": 0.013671875,
+            "ci95_high": 0.021484375
+          },
+          "silent": {
+            "value": 0.0908203125,
+            "ci95_low": 0.080078125,
+            "ci95_high": 0.1015625
+          }
+        },
+        "gamma=0.12/none": {
+          "intact": {
+            "value": 0.205078125,
+            "ci95_low": 0.1953125,
+            "ci95_high": 0.21484375
+          },
+          "concealed": {
+            "value": 0.2431640625,
+            "ci95_low": 0.2265625,
+            "ci95_high": 0.259765625
+          },
+          "silent": {
+            "value": 0.5517578125,
+            "ci95_low": 0.544921875,
+            "ci95_high": 0.55859375
+          }
+        },
+        "gamma=0.12/full": {
+          "intact": {
+            "value": 0.9912109375,
+            "ci95_low": 0.990234375,
+            "ci95_high": 0.9921875
+          },
+          "concealed": {
+            "value": 0.0029296875,
+            "ci95_low": 0.001953125,
+            "ci95_high": 0.00390625
+          },
+          "silent": {
+            "value": 0.005859375,
+            "ci95_low": 0.005859375,
+            "ci95_high": 0.005859375
+          }
+        },
+        "gamma=0.12/rep3/uniform": {
+          "intact": {
+            "value": 0.7880859375,
+            "ci95_low": 0.76953125,
+            "ci95_high": 0.806640625
+          },
+          "concealed": {
+            "value": 0.0302734375,
+            "ci95_low": 0.0234375,
+            "ci95_high": 0.037109375
+          },
+          "silent": {
+            "value": 0.181640625,
+            "ci95_low": 0.169921875,
+            "ci95_high": 0.193359375
+          }
+        },
+        "gamma=0.12/rep5/uniform": {
+          "intact": {
+            "value": 0.9765625,
+            "ci95_low": 0.9765625,
+            "ci95_high": 0.9765625
+          },
+          "concealed": {
+            "value": 0.0029296875,
+            "ci95_low": 0.0,
+            "ci95_high": 0.005859375
+          },
+          "silent": {
+            "value": 0.0205078125,
+            "ci95_low": 0.017578125,
+            "ci95_high": 0.0234375
+          }
+        },
+        "gamma=0.12/quantum/fixedmap@0.1": {
+          "intact": {
+            "value": 0.2998046875,
+            "ci95_low": 0.294921875,
+            "ci95_high": 0.3046875
+          },
+          "concealed": {
+            "value": 0.2099609375,
+            "ci95_low": 0.208984375,
+            "ci95_high": 0.2109375
+          },
+          "silent": {
+            "value": 0.490234375,
+            "ci95_low": 0.484375,
+            "ci95_high": 0.49609375
+          }
+        },
+        "gamma=0.12/quantum/gradcam@0.1": {
+          "intact": {
+            "value": 0.2958984375,
+            "ci95_low": 0.287109375,
+            "ci95_high": 0.3046875
+          },
+          "concealed": {
+            "value": 0.216796875,
+            "ci95_low": 0.21484375,
+            "ci95_high": 0.21875
+          },
+          "silent": {
+            "value": 0.4873046875,
+            "ci95_low": 0.4765625,
+            "ci95_high": 0.498046875
+          }
+        },
+        "gamma=0.12/quantum/fixedmap@0.25": {
+          "intact": {
+            "value": 0.4091796875,
+            "ci95_low": 0.40234375,
+            "ci95_high": 0.416015625
+          },
+          "concealed": {
+            "value": 0.177734375,
+            "ci95_low": 0.173828125,
+            "ci95_high": 0.181640625
+          },
+          "silent": {
+            "value": 0.4130859375,
+            "ci95_low": 0.41015625,
+            "ci95_high": 0.416015625
+          }
+        },
+        "gamma=0.12/quantum/gradcam@0.25": {
+          "intact": {
+            "value": 0.4208984375,
+            "ci95_low": 0.408203125,
+            "ci95_high": 0.43359375
+          },
+          "concealed": {
+            "value": 0.1728515625,
+            "ci95_low": 0.16796875,
+            "ci95_high": 0.177734375
+          },
+          "silent": {
+            "value": 0.40625,
+            "ci95_low": 0.3984375,
+            "ci95_high": 0.4140625
+          }
+        },
+        "gamma=0.12/quantum/fixedmap@0.5": {
+          "intact": {
+            "value": 0.58203125,
+            "ci95_low": 0.5703125,
+            "ci95_high": 0.59375
+          },
+          "concealed": {
+            "value": 0.13671875,
+            "ci95_low": 0.12890625,
+            "ci95_high": 0.14453125
+          },
+          "silent": {
+            "value": 0.28125,
+            "ci95_low": 0.27734375,
+            "ci95_high": 0.28515625
+          }
+        },
+        "gamma=0.12/quantum/gradcam@0.5": {
+          "intact": {
+            "value": 0.603515625,
+            "ci95_low": 0.6015625,
+            "ci95_high": 0.60546875
+          },
+          "concealed": {
+            "value": 0.123046875,
+            "ci95_low": 0.12109375,
+            "ci95_high": 0.125
+          },
+          "silent": {
+            "value": 0.2734375,
+            "ci95_low": 0.26953125,
+            "ci95_high": 0.27734375
+          }
+        },
+        "gamma=0.12/rep3/gradcam@0.5": {
+          "intact": {
+            "value": 0.375,
+            "ci95_low": 0.3671875,
+            "ci95_high": 0.3828125
+          },
+          "concealed": {
+            "value": 0.177734375,
+            "ci95_low": 0.173828125,
+            "ci95_high": 0.181640625
+          },
+          "silent": {
+            "value": 0.447265625,
+            "ci95_low": 0.443359375,
+            "ci95_high": 0.451171875
+          }
+        },
+        "gamma=0.12/rep3/fixedmap@0.5": {
+          "intact": {
+            "value": 0.3525390625,
+            "ci95_low": 0.3515625,
+            "ci95_high": 0.353515625
+          },
+          "concealed": {
+            "value": 0.185546875,
+            "ci95_low": 0.18359375,
+            "ci95_high": 0.1875
+          },
+          "silent": {
+            "value": 0.4619140625,
+            "ci95_low": 0.458984375,
+            "ci95_high": 0.46484375
+          }
+        },
+        "gamma=0.12/rep3/variance@0.5": {
+          "intact": {
+            "value": 0.298828125,
+            "ci95_low": 0.291015625,
+            "ci95_high": 0.306640625
+          },
+          "concealed": {
+            "value": 0.2138671875,
+            "ci95_low": 0.197265625,
+            "ci95_high": 0.23046875
+          },
+          "silent": {
+            "value": 0.4873046875,
+            "ci95_low": 0.478515625,
+            "ci95_high": 0.49609375
+          }
+        },
+        "gamma=0.12/rep3/shuffle@0.5": {
+          "intact": {
+            "value": 0.33984375,
+            "ci95_low": 0.318359375,
+            "ci95_high": 0.361328125
+          },
+          "concealed": {
+            "value": 0.18359375,
+            "ci95_low": 0.166015625,
+            "ci95_high": 0.201171875
+          },
+          "silent": {
+            "value": 0.4765625,
+            "ci95_low": 0.47265625,
+            "ci95_high": 0.48046875
+          }
+        },
+        "gamma=0.12/rep3/gradcam@1.0": {
+          "intact": {
+            "value": 0.5087890625,
+            "ci95_low": 0.486328125,
+            "ci95_high": 0.53125
+          },
+          "concealed": {
+            "value": 0.1337890625,
+            "ci95_low": 0.130859375,
+            "ci95_high": 0.13671875
+          },
+          "silent": {
+            "value": 0.357421875,
+            "ci95_low": 0.337890625,
+            "ci95_high": 0.376953125
+          }
+        },
+        "gamma=0.12/rep3/fixedmap@1.0": {
+          "intact": {
+            "value": 0.4736328125,
+            "ci95_low": 0.46875,
+            "ci95_high": 0.478515625
+          },
+          "concealed": {
+            "value": 0.1552734375,
+            "ci95_low": 0.154296875,
+            "ci95_high": 0.15625
+          },
+          "silent": {
+            "value": 0.37109375,
+            "ci95_low": 0.365234375,
+            "ci95_high": 0.376953125
+          }
+        },
+        "gamma=0.12/rep3/variance@1.0": {
+          "intact": {
+            "value": 0.3994140625,
+            "ci95_low": 0.39453125,
+            "ci95_high": 0.404296875
+          },
+          "concealed": {
+            "value": 0.2001953125,
+            "ci95_low": 0.1796875,
+            "ci95_high": 0.220703125
+          },
+          "silent": {
+            "value": 0.400390625,
+            "ci95_low": 0.384765625,
+            "ci95_high": 0.416015625
+          }
+        },
+        "gamma=0.12/rep3/shuffle@1.0": {
+          "intact": {
+            "value": 0.478515625,
+            "ci95_low": 0.470703125,
+            "ci95_high": 0.486328125
+          },
+          "concealed": {
+            "value": 0.140625,
+            "ci95_low": 0.134765625,
+            "ci95_high": 0.146484375
+          },
+          "silent": {
+            "value": 0.380859375,
+            "ci95_low": 0.37890625,
+            "ci95_high": 0.3828125
+          }
+        },
+        "gamma=0.12/rep3/gradcam@1.5": {
+          "intact": {
+            "value": 0.6474609375,
+            "ci95_low": 0.625,
+            "ci95_high": 0.669921875
+          },
+          "concealed": {
+            "value": 0.0751953125,
+            "ci95_low": 0.068359375,
+            "ci95_high": 0.08203125
+          },
+          "silent": {
+            "value": 0.27734375,
+            "ci95_low": 0.26171875,
+            "ci95_high": 0.29296875
+          }
+        },
+        "gamma=0.12/rep3/fixedmap@1.5": {
+          "intact": {
+            "value": 0.6005859375,
+            "ci95_low": 0.599609375,
+            "ci95_high": 0.6015625
+          },
+          "concealed": {
+            "value": 0.111328125,
+            "ci95_low": 0.107421875,
+            "ci95_high": 0.115234375
+          },
+          "silent": {
+            "value": 0.2880859375,
+            "ci95_low": 0.283203125,
+            "ci95_high": 0.29296875
+          }
+        },
+        "gamma=0.12/rep3/variance@1.5": {
+          "intact": {
+            "value": 0.51953125,
+            "ci95_low": 0.515625,
+            "ci95_high": 0.5234375
+          },
+          "concealed": {
+            "value": 0.1650390625,
+            "ci95_low": 0.162109375,
+            "ci95_high": 0.16796875
+          },
+          "silent": {
+            "value": 0.3154296875,
+            "ci95_low": 0.30859375,
+            "ci95_high": 0.322265625
+          }
+        },
+        "gamma=0.12/rep3/shuffle@1.5": {
+          "intact": {
+            "value": 0.6279296875,
+            "ci95_low": 0.626953125,
+            "ci95_high": 0.62890625
+          },
+          "concealed": {
+            "value": 0.0908203125,
+            "ci95_low": 0.087890625,
+            "ci95_high": 0.09375
+          },
+          "silent": {
+            "value": 0.28125,
+            "ci95_low": 0.27734375,
+            "ci95_high": 0.28515625
+          }
+        },
+        "gamma=0.12/rep5/gradcam@2.0": {
+          "intact": {
+            "value": 0.5966796875,
+            "ci95_low": 0.587890625,
+            "ci95_high": 0.60546875
+          },
+          "concealed": {
+            "value": 0.123046875,
+            "ci95_low": 0.123046875,
+            "ci95_high": 0.123046875
+          },
+          "silent": {
+            "value": 0.2802734375,
+            "ci95_low": 0.271484375,
+            "ci95_high": 0.2890625
+          }
+        },
+        "gamma=0.12/rep5/fixedmap@2.0": {
+          "intact": {
+            "value": 0.5673828125,
+            "ci95_low": 0.560546875,
+            "ci95_high": 0.57421875
+          },
+          "concealed": {
+            "value": 0.1396484375,
+            "ci95_low": 0.134765625,
+            "ci95_high": 0.14453125
+          },
+          "silent": {
+            "value": 0.29296875,
+            "ci95_low": 0.291015625,
+            "ci95_high": 0.294921875
+          }
+        }
+      },
+      "evaluators": {
+        "0": {
+          "run": "brisc3_evaluator_densenet121",
+          "name": "DenseNet-121 (main)",
+          "results": {
+            "gamma=0.01/none": {
+              "value": 0.5,
+              "ci95_low": 0.5,
+              "ci95_high": 0.5
+            },
+            "gamma=0.01/full": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep5/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/fixedmap@0.1": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/gradcam@0.1": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/fixedmap@0.25": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/gradcam@0.25": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/fixedmap@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/gradcam@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/gradcam@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/fixedmap@0.5": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/variance@0.5": {
+              "value": 0.5,
+              "ci95_low": 0.5,
+              "ci95_high": 0.5
+            },
+            "gamma=0.01/rep3/shuffle@0.5": {
+              "value": 0.5,
+              "ci95_low": 0.5,
+              "ci95_high": 0.5
+            },
+            "gamma=0.01/rep3/gradcam@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/fixedmap@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/variance@1.0": {
+              "value": 0.5,
+              "ci95_low": 0.5,
+              "ci95_high": 0.5
+            },
+            "gamma=0.01/rep3/shuffle@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/gradcam@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/fixedmap@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/variance@1.5": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/shuffle@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep5/gradcam@2.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep5/fixedmap@2.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/none": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/full": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/uniform": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep5/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/fixedmap@0.1": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/quantum/gradcam@0.1": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/quantum/fixedmap@0.25": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/quantum/gradcam@0.25": {
+              "value": 0.25,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5
+            },
+            "gamma=0.12/quantum/fixedmap@0.5": {
+              "value": 0.5,
+              "ci95_low": 0.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/gradcam@0.5": {
+              "value": 0.5,
+              "ci95_low": 0.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/gradcam@0.5": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/fixedmap@0.5": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/variance@0.5": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/shuffle@0.5": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/gradcam@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/fixedmap@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/variance@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/shuffle@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/gradcam@1.5": {
+              "value": 0.5,
+              "ci95_low": 0.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/fixedmap@1.5": {
+              "value": 0.5,
+              "ci95_low": 0.5,
+              "ci95_high": 0.5
+            },
+            "gamma=0.12/rep3/variance@1.5": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/shuffle@1.5": {
+              "value": 0.5,
+              "ci95_low": 0.5,
+              "ci95_high": 0.5
+            },
+            "gamma=0.12/rep5/gradcam@2.0": {
+              "value": 0.5,
+              "ci95_low": 0.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep5/fixedmap@2.0": {
+              "value": 0.5,
+              "ci95_low": 0.0,
+              "ci95_high": 1.0
+            }
+          },
+          "differences": {
+            "gamma=0.01/rep3/uniform - quantum/fixedmap@0.25": {
+              "value": 0.25,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5
+            },
+            "gamma=0.01/rep3/uniform - rep5/fixedmap@2.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/fixedmap@1.0 - rep3/variance@1.0": {
+              "value": 0.5,
+              "ci95_low": 0.5,
+              "ci95_high": 0.5
+            },
+            "gamma=0.01/rep3/fixedmap@1.0 - rep3/shuffle@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/uniform - quantum/gradcam@0.25": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/uniform - rep5/gradcam@2.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/gradcam@1.0 - rep3/variance@1.0": {
+              "value": 0.5,
+              "ci95_low": 0.5,
+              "ci95_high": 0.5
+            },
+            "gamma=0.01/rep3/gradcam@1.0 - rep3/shuffle@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/uniform - quantum/fixedmap@0.25": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/uniform - rep5/fixedmap@2.0": {
+              "value": 0.25,
+              "ci95_low": -0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/fixedmap@1.0 - rep3/variance@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/fixedmap@1.0 - rep3/shuffle@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/uniform - quantum/gradcam@0.25": {
+              "value": 0.5,
+              "ci95_low": 0.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/uniform - rep5/gradcam@2.0": {
+              "value": 0.25,
+              "ci95_low": -0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/gradcam@1.0 - rep3/variance@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/gradcam@1.0 - rep3/shuffle@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            }
+          }
+        },
+        "1": {
+          "run": "brisc3_evaluator2_efficientnet_b0",
+          "name": "EfficientNet-B0 (second)",
+          "results": {
+            "gamma=0.01/none": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/full": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep5/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/fixedmap@0.1": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/gradcam@0.1": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/fixedmap@0.25": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/gradcam@0.25": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/fixedmap@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/gradcam@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/gradcam@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/fixedmap@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/variance@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/shuffle@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/gradcam@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/fixedmap@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/variance@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/shuffle@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/gradcam@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/fixedmap@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/variance@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/shuffle@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep5/gradcam@2.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep5/fixedmap@2.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/none": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/full": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep5/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/fixedmap@0.1": {
+              "value": 0.25,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5
+            },
+            "gamma=0.12/quantum/gradcam@0.1": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/fixedmap@0.25": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/gradcam@0.25": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/fixedmap@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/gradcam@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/gradcam@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/fixedmap@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/variance@0.5": {
+              "value": 0.25,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5
+            },
+            "gamma=0.12/rep3/shuffle@0.5": {
+              "value": 0.25,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5
+            },
+            "gamma=0.12/rep3/gradcam@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/fixedmap@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/variance@1.0": {
+              "value": 0.5,
+              "ci95_low": 0.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/shuffle@1.0": {
+              "value": 0.25,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5
+            },
+            "gamma=0.12/rep3/gradcam@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/fixedmap@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/variance@1.5": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/shuffle@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep5/gradcam@2.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep5/fixedmap@2.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            }
+          },
+          "differences": {
+            "gamma=0.01/rep3/uniform - quantum/fixedmap@0.25": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/uniform - rep5/fixedmap@2.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/fixedmap@1.0 - rep3/variance@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/fixedmap@1.0 - rep3/shuffle@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/uniform - quantum/gradcam@0.25": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/uniform - rep5/gradcam@2.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/gradcam@1.0 - rep3/variance@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/gradcam@1.0 - rep3/shuffle@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/uniform - quantum/fixedmap@0.25": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/uniform - rep5/fixedmap@2.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/fixedmap@1.0 - rep3/variance@1.0": {
+              "value": 0.5,
+              "ci95_low": 0.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/fixedmap@1.0 - rep3/shuffle@1.0": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/uniform - quantum/gradcam@0.25": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/uniform - rep5/gradcam@2.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/gradcam@1.0 - rep3/variance@1.0": {
+              "value": 0.5,
+              "ci95_low": 0.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/gradcam@1.0 - rep3/shuffle@1.0": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            }
+          }
+        }
+      }
+    },
+    "rsna": {
+      "dataset": "rsna",
+      "n_images": 2,
+      "runs": 2,
+      "gammas": [
+        0.01,
+        0.12
+      ],
+      "schemes": [
+        "none",
+        "full",
+        "rep3/uniform",
+        "rep5/uniform",
+        "quantum/fixedmap@0.1",
+        "quantum/gradcam@0.1",
+        "quantum/fixedmap@0.25",
+        "quantum/gradcam@0.25",
+        "quantum/fixedmap@0.5",
+        "quantum/gradcam@0.5",
+        "rep3/gradcam@0.5",
+        "rep3/fixedmap@0.5",
+        "rep3/variance@0.5",
+        "rep3/shuffle@0.5",
+        "rep3/gradcam@1.0",
+        "rep3/fixedmap@1.0",
+        "rep3/variance@1.0",
+        "rep3/shuffle@1.0",
+        "rep3/gradcam@1.5",
+        "rep3/fixedmap@1.5",
+        "rep3/variance@1.5",
+        "rep3/shuffle@1.5",
+        "rep5/gradcam@2.0",
+        "rep5/fixedmap@2.0"
+      ],
+      "payload_bits_per_image_mean": 15964.5,
+      "cost": {
+        "none": {
+          "extra_per_payload_bit_mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "total_qubits_per_image_mean": 15964.5,
+          "protected_block_share": 0.0
+        },
+        "full": {
+          "extra_per_payload_bit_mean": 11.983040810116638,
+          "min": 11.886443221610806,
+          "max": 12.079638398622471,
+          "total_qubits_per_image_mean": 207072.0,
+          "protected_block_share": 1.0
+        },
+        "rep3/uniform": {
+          "extra_per_payload_bit_mean": 2.0,
+          "min": 2.0,
+          "max": 2.0,
+          "total_qubits_per_image_mean": 47893.5,
+          "protected_block_share": 1.0
+        },
+        "rep5/uniform": {
+          "extra_per_payload_bit_mean": 4.0,
+          "min": 4.0,
+          "max": 4.0,
+          "total_qubits_per_image_mean": 79822.5,
+          "protected_block_share": 1.0
+        },
+        "quantum/fixedmap@0.1": {
+          "extra_per_payload_bit_mean": 1.1957933395836484,
+          "min": 1.1870379634261574,
+          "max": 1.2045487157411394,
+          "total_qubits_per_image_mean": 35037.0,
+          "protected_block_share": 0.09765625
+        },
+        "quantum/gradcam@0.1": {
+          "extra_per_payload_bit_mean": 1.195961076630533,
+          "min": 1.18687121338447,
+          "max": 1.2050509398765963,
+          "total_qubits_per_image_mean": 35039.0,
+          "protected_block_share": 0.1015625
+        },
+        "quantum/fixedmap@0.25": {
+          "extra_per_payload_bit_mean": 2.9918557116602975,
+          "min": 2.9662053248846645,
+          "max": 3.0175060984359305,
+          "total_qubits_per_image_mean": 63676.0,
+          "protected_block_share": 0.251953125
+        },
+        "quantum/gradcam@0.25": {
+          "extra_per_payload_bit_mean": 2.9841885416329443,
+          "min": 2.957256405980768,
+          "max": 3.01112067728512,
+          "total_qubits_per_image_mean": 63551.0,
+          "protected_block_share": 0.251953125
+        },
+        "quantum/fixedmap@0.5": {
+          "extra_per_payload_bit_mean": 5.983335912706916,
+          "min": 5.940914901895392,
+          "max": 6.025756923518439,
+          "total_qubits_per_image_mean": 111399.5,
+          "protected_block_share": 0.5078125
+        },
+        "quantum/gradcam@0.5": {
+          "extra_per_payload_bit_mean": 5.9825522545077,
+          "min": 5.930020565838475,
+          "max": 6.035083943176926,
+          "total_qubits_per_image_mean": 111366.5,
+          "protected_block_share": 0.505859375
+        },
+        "rep3/gradcam@0.5": {
+          "extra_per_payload_bit_mean": 0.4996839429902927,
+          "min": 0.4995831248957812,
+          "max": 0.49978476108480413,
+          "total_qubits_per_image_mean": 23941.5,
+          "protected_block_share": 0.25390625
+        },
+        "rep3/fixedmap@0.5": {
+          "extra_per_payload_bit_mean": 0.4990725261707718,
+          "min": 0.4983602912567395,
+          "max": 0.49978476108480413,
+          "total_qubits_per_image_mean": 23930.5,
+          "protected_block_share": 0.251953125
+        },
+        "rep3/variance@0.5": {
+          "extra_per_payload_bit_mean": 0.4994060262541468,
+          "min": 0.4990272914234895,
+          "max": 0.49978476108480413,
+          "total_qubits_per_image_mean": 23936.5,
+          "protected_block_share": 0.181640625
+        },
+        "rep3/shuffle@0.5": {
+          "extra_per_payload_bit_mean": 0.49879972989795224,
+          "min": 0.49834983498349833,
+          "max": 0.4992496248124062,
+          "total_qubits_per_image_mean": 23928.5,
+          "protected_block_share": 0.251953125
+        },
+        "rep3/gradcam@1.0": {
+          "extra_per_payload_bit_mean": 0.9998287157162549,
+          "min": 0.9997130147797388,
+          "max": 0.9999444166527708,
+          "total_qubits_per_image_mean": 31926.5,
+          "protected_block_share": 0.50390625
+        },
+        "rep3/fixedmap@1.0": {
+          "extra_per_payload_bit_mean": 0.9996387082430104,
+          "min": 0.9992774164860208,
+          "max": 1.0,
+          "total_qubits_per_image_mean": 31922.5,
+          "protected_block_share": 0.509765625
+        },
+        "rep3/variance@1.0": {
+          "extra_per_payload_bit_mean": 0.9999004620213201,
+          "min": 0.9998565073898694,
+          "max": 0.9999444166527708,
+          "total_qubits_per_image_mean": 31927.5,
+          "protected_block_share": 0.38671875
+        },
+        "rep3/shuffle@1.0": {
+          "extra_per_payload_bit_mean": 0.9995184730644368,
+          "min": 0.9994260295594777,
+          "max": 0.9996109165693958,
+          "total_qubits_per_image_mean": 31921.5,
+          "protected_block_share": 0.498046875
+        },
+        "rep3/gradcam@1.5": {
+          "extra_per_payload_bit_mean": 1.4991054383077127,
+          "min": 1.4983498349834983,
+          "max": 1.4998610416319271,
+          "total_qubits_per_image_mean": 39898.5,
+          "protected_block_share": 0.740234375
+        },
+        "rep3/fixedmap@1.5": {
+          "extra_per_payload_bit_mean": 1.4990498549604836,
+          "min": 1.4983498349834983,
+          "max": 1.4997498749374687,
+          "total_qubits_per_image_mean": 39897.5,
+          "protected_block_share": 0.751953125
+        },
+        "rep3/variance@1.5": {
+          "extra_per_payload_bit_mean": 1.4993206772229086,
+          "min": 1.4987803128138901,
+          "max": 1.4998610416319271,
+          "total_qubits_per_image_mean": 39901.5,
+          "protected_block_share": 0.62109375
+        },
+        "rep3/shuffle@1.5": {
+          "extra_per_payload_bit_mean": 1.4998229013583657,
+          "min": 1.499784761084804,
+          "max": 1.4998610416319271,
+          "total_qubits_per_image_mean": 39908.5,
+          "protected_block_share": 0.75390625
+        },
+        "rep5/gradcam@2.0": {
+          "extra_per_payload_bit_mean": 1.9996574314325097,
+          "min": 1.9994260295594777,
+          "max": 1.9998888333055416,
+          "total_qubits_per_image_mean": 47888.5,
+          "protected_block_share": 0.50390625
+        },
+        "rep5/fixedmap@2.0": {
+          "extra_per_payload_bit_mean": 1.9992774164860208,
+          "min": 1.9985548329720415,
+          "max": 2.0,
+          "total_qubits_per_image_mean": 47880.5,
+          "protected_block_share": 0.509765625
+        }
+      },
+      "blocks": {
+        "gamma=0.01/none": {
+          "intact": {
+            "value": 0.87890625,
+            "ci95_low": 0.873046875,
+            "ci95_high": 0.884765625
+          },
+          "concealed": {
+            "value": 0.025390625,
+            "ci95_low": 0.0234375,
+            "ci95_high": 0.02734375
+          },
+          "silent": {
+            "value": 0.095703125,
+            "ci95_low": 0.091796875,
+            "ci95_high": 0.099609375
+          }
+        },
+        "gamma=0.01/full": {
+          "intact": {
+            "value": 1.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0
+          },
+          "concealed": {
+            "value": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          },
+          "silent": {
+            "value": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          }
+        },
+        "gamma=0.01/rep3/uniform": {
+          "intact": {
+            "value": 1.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0
+          },
+          "concealed": {
+            "value": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          },
+          "silent": {
+            "value": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          }
+        },
+        "gamma=0.01/rep5/uniform": {
+          "intact": {
+            "value": 1.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0
+          },
+          "concealed": {
+            "value": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          },
+          "silent": {
+            "value": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          }
+        },
+        "gamma=0.01/quantum/fixedmap@0.1": {
+          "intact": {
+            "value": 0.892578125,
+            "ci95_low": 0.884765625,
+            "ci95_high": 0.900390625
+          },
+          "concealed": {
+            "value": 0.021484375,
+            "ci95_low": 0.01953125,
+            "ci95_high": 0.0234375
+          },
+          "silent": {
+            "value": 0.0859375,
+            "ci95_low": 0.080078125,
+            "ci95_high": 0.091796875
+          }
+        },
+        "gamma=0.01/quantum/gradcam@0.1": {
+          "intact": {
+            "value": 0.888671875,
+            "ci95_low": 0.884765625,
+            "ci95_high": 0.892578125
+          },
+          "concealed": {
+            "value": 0.0224609375,
+            "ci95_low": 0.021484375,
+            "ci95_high": 0.0234375
+          },
+          "silent": {
+            "value": 0.0888671875,
+            "ci95_low": 0.0859375,
+            "ci95_high": 0.091796875
+          }
+        },
+        "gamma=0.01/quantum/fixedmap@0.25": {
+          "intact": {
+            "value": 0.908203125,
+            "ci95_low": 0.900390625,
+            "ci95_high": 0.916015625
+          },
+          "concealed": {
+            "value": 0.017578125,
+            "ci95_low": 0.015625,
+            "ci95_high": 0.01953125
+          },
+          "silent": {
+            "value": 0.07421875,
+            "ci95_low": 0.068359375,
+            "ci95_high": 0.080078125
+          }
+        },
+        "gamma=0.01/quantum/gradcam@0.25": {
+          "intact": {
+            "value": 0.9130859375,
+            "ci95_low": 0.912109375,
+            "ci95_high": 0.9140625
+          },
+          "concealed": {
+            "value": 0.017578125,
+            "ci95_low": 0.017578125,
+            "ci95_high": 0.017578125
+          },
+          "silent": {
+            "value": 0.0693359375,
+            "ci95_low": 0.068359375,
+            "ci95_high": 0.0703125
+          }
+        },
+        "gamma=0.01/quantum/fixedmap@0.5": {
+          "intact": {
+            "value": 0.943359375,
+            "ci95_low": 0.94140625,
+            "ci95_high": 0.9453125
+          },
+          "concealed": {
+            "value": 0.013671875,
+            "ci95_low": 0.013671875,
+            "ci95_high": 0.013671875
+          },
+          "silent": {
+            "value": 0.04296875,
+            "ci95_low": 0.041015625,
+            "ci95_high": 0.044921875
+          }
+        },
+        "gamma=0.01/quantum/gradcam@0.5": {
+          "intact": {
+            "value": 0.9482421875,
+            "ci95_low": 0.9453125,
+            "ci95_high": 0.951171875
+          },
+          "concealed": {
+            "value": 0.0107421875,
+            "ci95_low": 0.0078125,
+            "ci95_high": 0.013671875
+          },
+          "silent": {
+            "value": 0.041015625,
+            "ci95_low": 0.041015625,
+            "ci95_high": 0.041015625
+          }
+        },
+        "gamma=0.01/rep3/gradcam@0.5": {
+          "intact": {
+            "value": 0.9111328125,
+            "ci95_low": 0.908203125,
+            "ci95_high": 0.9140625
+          },
+          "concealed": {
+            "value": 0.017578125,
+            "ci95_low": 0.017578125,
+            "ci95_high": 0.017578125
+          },
+          "silent": {
+            "value": 0.0712890625,
+            "ci95_low": 0.068359375,
+            "ci95_high": 0.07421875
+          }
+        },
+        "gamma=0.01/rep3/fixedmap@0.5": {
+          "intact": {
+            "value": 0.9091796875,
+            "ci95_low": 0.900390625,
+            "ci95_high": 0.91796875
+          },
+          "concealed": {
+            "value": 0.017578125,
+            "ci95_low": 0.015625,
+            "ci95_high": 0.01953125
+          },
+          "silent": {
+            "value": 0.0732421875,
+            "ci95_low": 0.06640625,
+            "ci95_high": 0.080078125
+          }
+        },
+        "gamma=0.01/rep3/variance@0.5": {
+          "intact": {
+            "value": 0.9033203125,
+            "ci95_low": 0.900390625,
+            "ci95_high": 0.90625
+          },
+          "concealed": {
+            "value": 0.0224609375,
+            "ci95_low": 0.021484375,
+            "ci95_high": 0.0234375
+          },
+          "silent": {
+            "value": 0.07421875,
+            "ci95_low": 0.072265625,
+            "ci95_high": 0.076171875
+          }
+        },
+        "gamma=0.01/rep3/shuffle@0.5": {
+          "intact": {
+            "value": 0.90234375,
+            "ci95_low": 0.896484375,
+            "ci95_high": 0.908203125
+          },
+          "concealed": {
+            "value": 0.0166015625,
+            "ci95_low": 0.013671875,
+            "ci95_high": 0.01953125
+          },
+          "silent": {
+            "value": 0.0810546875,
+            "ci95_low": 0.078125,
+            "ci95_high": 0.083984375
+          }
+        },
+        "gamma=0.01/rep3/gradcam@1.0": {
+          "intact": {
+            "value": 0.947265625,
+            "ci95_low": 0.9453125,
+            "ci95_high": 0.94921875
+          },
+          "concealed": {
+            "value": 0.0107421875,
+            "ci95_low": 0.0078125,
+            "ci95_high": 0.013671875
+          },
+          "silent": {
+            "value": 0.0419921875,
+            "ci95_low": 0.041015625,
+            "ci95_high": 0.04296875
+          }
+        },
+        "gamma=0.01/rep3/fixedmap@1.0": {
+          "intact": {
+            "value": 0.943359375,
+            "ci95_low": 0.94140625,
+            "ci95_high": 0.9453125
+          },
+          "concealed": {
+            "value": 0.013671875,
+            "ci95_low": 0.013671875,
+            "ci95_high": 0.013671875
+          },
+          "silent": {
+            "value": 0.04296875,
+            "ci95_low": 0.041015625,
+            "ci95_high": 0.044921875
+          }
+        },
+        "gamma=0.01/rep3/variance@1.0": {
+          "intact": {
+            "value": 0.9384765625,
+            "ci95_low": 0.931640625,
+            "ci95_high": 0.9453125
+          },
+          "concealed": {
+            "value": 0.017578125,
+            "ci95_low": 0.013671875,
+            "ci95_high": 0.021484375
+          },
+          "silent": {
+            "value": 0.0439453125,
+            "ci95_low": 0.041015625,
+            "ci95_high": 0.046875
+          }
+        },
+        "gamma=0.01/rep3/shuffle@1.0": {
+          "intact": {
+            "value": 0.9375,
+            "ci95_low": 0.92578125,
+            "ci95_high": 0.94921875
+          },
+          "concealed": {
+            "value": 0.009765625,
+            "ci95_low": 0.0078125,
+            "ci95_high": 0.01171875
+          },
+          "silent": {
+            "value": 0.052734375,
+            "ci95_low": 0.04296875,
+            "ci95_high": 0.0625
+          }
+        },
+        "gamma=0.01/rep3/gradcam@1.5": {
+          "intact": {
+            "value": 0.9736328125,
+            "ci95_low": 0.96875,
+            "ci95_high": 0.978515625
+          },
+          "concealed": {
+            "value": 0.0048828125,
+            "ci95_low": 0.00390625,
+            "ci95_high": 0.005859375
+          },
+          "silent": {
+            "value": 0.021484375,
+            "ci95_low": 0.017578125,
+            "ci95_high": 0.025390625
+          }
+        },
+        "gamma=0.01/rep3/fixedmap@1.5": {
+          "intact": {
+            "value": 0.9716796875,
+            "ci95_low": 0.970703125,
+            "ci95_high": 0.97265625
+          },
+          "concealed": {
+            "value": 0.0068359375,
+            "ci95_low": 0.005859375,
+            "ci95_high": 0.0078125
+          },
+          "silent": {
+            "value": 0.021484375,
+            "ci95_low": 0.01953125,
+            "ci95_high": 0.0234375
+          }
+        },
+        "gamma=0.01/rep3/variance@1.5": {
+          "intact": {
+            "value": 0.9716796875,
+            "ci95_low": 0.96484375,
+            "ci95_high": 0.978515625
+          },
+          "concealed": {
+            "value": 0.0068359375,
+            "ci95_low": 0.00390625,
+            "ci95_high": 0.009765625
+          },
+          "silent": {
+            "value": 0.021484375,
+            "ci95_low": 0.017578125,
+            "ci95_high": 0.025390625
+          }
+        },
+        "gamma=0.01/rep3/shuffle@1.5": {
+          "intact": {
+            "value": 0.97265625,
+            "ci95_low": 0.97265625,
+            "ci95_high": 0.97265625
+          },
+          "concealed": {
+            "value": 0.001953125,
+            "ci95_low": 0.0,
+            "ci95_high": 0.00390625
+          },
+          "silent": {
+            "value": 0.025390625,
+            "ci95_low": 0.0234375,
+            "ci95_high": 0.02734375
+          }
+        },
+        "gamma=0.01/rep5/gradcam@2.0": {
+          "intact": {
+            "value": 0.947265625,
+            "ci95_low": 0.9453125,
+            "ci95_high": 0.94921875
+          },
+          "concealed": {
+            "value": 0.0107421875,
+            "ci95_low": 0.0078125,
+            "ci95_high": 0.013671875
+          },
+          "silent": {
+            "value": 0.0419921875,
+            "ci95_low": 0.041015625,
+            "ci95_high": 0.04296875
+          }
+        },
+        "gamma=0.01/rep5/fixedmap@2.0": {
+          "intact": {
+            "value": 0.943359375,
+            "ci95_low": 0.94140625,
+            "ci95_high": 0.9453125
+          },
+          "concealed": {
+            "value": 0.013671875,
+            "ci95_low": 0.013671875,
+            "ci95_high": 0.013671875
+          },
+          "silent": {
+            "value": 0.04296875,
+            "ci95_low": 0.041015625,
+            "ci95_high": 0.044921875
+          }
+        },
+        "gamma=0.12/none": {
+          "intact": {
+            "value": 0.1904296875,
+            "ci95_low": 0.166015625,
+            "ci95_high": 0.21484375
+          },
+          "concealed": {
+            "value": 0.2802734375,
+            "ci95_low": 0.234375,
+            "ci95_high": 0.326171875
+          },
+          "silent": {
+            "value": 0.529296875,
+            "ci95_low": 0.458984375,
+            "ci95_high": 0.599609375
+          }
+        },
+        "gamma=0.12/full": {
+          "intact": {
+            "value": 0.9921875,
+            "ci95_low": 0.990234375,
+            "ci95_high": 0.994140625
+          },
+          "concealed": {
+            "value": 0.0009765625,
+            "ci95_low": 0.0,
+            "ci95_high": 0.001953125
+          },
+          "silent": {
+            "value": 0.0068359375,
+            "ci95_low": 0.005859375,
+            "ci95_high": 0.0078125
+          }
+        },
+        "gamma=0.12/rep3/uniform": {
+          "intact": {
+            "value": 0.8271484375,
+            "ci95_low": 0.80859375,
+            "ci95_high": 0.845703125
+          },
+          "concealed": {
+            "value": 0.0419921875,
+            "ci95_low": 0.033203125,
+            "ci95_high": 0.05078125
+          },
+          "silent": {
+            "value": 0.130859375,
+            "ci95_low": 0.103515625,
+            "ci95_high": 0.158203125
+          }
+        },
+        "gamma=0.12/rep5/uniform": {
+          "intact": {
+            "value": 0.9794921875,
+            "ci95_low": 0.978515625,
+            "ci95_high": 0.98046875
+          },
+          "concealed": {
+            "value": 0.0048828125,
+            "ci95_low": 0.00390625,
+            "ci95_high": 0.005859375
+          },
+          "silent": {
+            "value": 0.015625,
+            "ci95_low": 0.013671875,
+            "ci95_high": 0.017578125
+          }
+        },
+        "gamma=0.12/quantum/fixedmap@0.1": {
+          "intact": {
+            "value": 0.271484375,
+            "ci95_low": 0.24609375,
+            "ci95_high": 0.296875
+          },
+          "concealed": {
+            "value": 0.255859375,
+            "ci95_low": 0.212890625,
+            "ci95_high": 0.298828125
+          },
+          "silent": {
+            "value": 0.47265625,
+            "ci95_low": 0.404296875,
+            "ci95_high": 0.541015625
+          }
+        },
+        "gamma=0.12/quantum/gradcam@0.1": {
+          "intact": {
+            "value": 0.2724609375,
+            "ci95_low": 0.24609375,
+            "ci95_high": 0.298828125
+          },
+          "concealed": {
+            "value": 0.25,
+            "ci95_low": 0.208984375,
+            "ci95_high": 0.291015625
+          },
+          "silent": {
+            "value": 0.4775390625,
+            "ci95_low": 0.41015625,
+            "ci95_high": 0.544921875
+          }
+        },
+        "gamma=0.12/quantum/fixedmap@0.25": {
+          "intact": {
+            "value": 0.388671875,
+            "ci95_low": 0.361328125,
+            "ci95_high": 0.416015625
+          },
+          "concealed": {
+            "value": 0.2021484375,
+            "ci95_low": 0.17578125,
+            "ci95_high": 0.228515625
+          },
+          "silent": {
+            "value": 0.4091796875,
+            "ci95_low": 0.35546875,
+            "ci95_high": 0.462890625
+          }
+        },
+        "gamma=0.12/quantum/gradcam@0.25": {
+          "intact": {
+            "value": 0.3916015625,
+            "ci95_low": 0.369140625,
+            "ci95_high": 0.4140625
+          },
+          "concealed": {
+            "value": 0.2060546875,
+            "ci95_low": 0.177734375,
+            "ci95_high": 0.234375
+          },
+          "silent": {
+            "value": 0.40234375,
+            "ci95_low": 0.3515625,
+            "ci95_high": 0.453125
+          }
+        },
+        "gamma=0.12/quantum/fixedmap@0.5": {
+          "intact": {
+            "value": 0.591796875,
+            "ci95_low": 0.583984375,
+            "ci95_high": 0.599609375
+          },
+          "concealed": {
+            "value": 0.13671875,
+            "ci95_low": 0.123046875,
+            "ci95_high": 0.150390625
+          },
+          "silent": {
+            "value": 0.271484375,
+            "ci95_low": 0.25,
+            "ci95_high": 0.29296875
+          }
+        },
+        "gamma=0.12/quantum/gradcam@0.5": {
+          "intact": {
+            "value": 0.5888671875,
+            "ci95_low": 0.568359375,
+            "ci95_high": 0.609375
+          },
+          "concealed": {
+            "value": 0.1357421875,
+            "ci95_low": 0.125,
+            "ci95_high": 0.146484375
+          },
+          "silent": {
+            "value": 0.275390625,
+            "ci95_low": 0.244140625,
+            "ci95_high": 0.306640625
+          }
+        },
+        "gamma=0.12/rep3/gradcam@0.5": {
+          "intact": {
+            "value": 0.341796875,
+            "ci95_low": 0.3125,
+            "ci95_high": 0.37109375
+          },
+          "concealed": {
+            "value": 0.2177734375,
+            "ci95_low": 0.185546875,
+            "ci95_high": 0.25
+          },
+          "silent": {
+            "value": 0.4404296875,
+            "ci95_low": 0.37890625,
+            "ci95_high": 0.501953125
+          }
+        },
+        "gamma=0.12/rep3/fixedmap@0.5": {
+          "intact": {
+            "value": 0.3486328125,
+            "ci95_low": 0.306640625,
+            "ci95_high": 0.390625
+          },
+          "concealed": {
+            "value": 0.2109375,
+            "ci95_low": 0.185546875,
+            "ci95_high": 0.236328125
+          },
+          "silent": {
+            "value": 0.4404296875,
+            "ci95_low": 0.373046875,
+            "ci95_high": 0.5078125
+          }
+        },
+        "gamma=0.12/rep3/variance@0.5": {
+          "intact": {
+            "value": 0.3203125,
+            "ci95_low": 0.2890625,
+            "ci95_high": 0.3515625
+          },
+          "concealed": {
+            "value": 0.240234375,
+            "ci95_low": 0.201171875,
+            "ci95_high": 0.279296875
+          },
+          "silent": {
+            "value": 0.439453125,
+            "ci95_low": 0.369140625,
+            "ci95_high": 0.509765625
+          }
+        },
+        "gamma=0.12/rep3/shuffle@0.5": {
+          "intact": {
+            "value": 0.36328125,
+            "ci95_low": 0.34765625,
+            "ci95_high": 0.37890625
+          },
+          "concealed": {
+            "value": 0.2158203125,
+            "ci95_low": 0.17578125,
+            "ci95_high": 0.255859375
+          },
+          "silent": {
+            "value": 0.4208984375,
+            "ci95_low": 0.365234375,
+            "ci95_high": 0.4765625
+          }
+        },
+        "gamma=0.12/rep3/gradcam@1.0": {
+          "intact": {
+            "value": 0.5029296875,
+            "ci95_low": 0.462890625,
+            "ci95_high": 0.54296875
+          },
+          "concealed": {
+            "value": 0.15625,
+            "ci95_low": 0.142578125,
+            "ci95_high": 0.169921875
+          },
+          "silent": {
+            "value": 0.3408203125,
+            "ci95_low": 0.287109375,
+            "ci95_high": 0.39453125
+          }
+        },
+        "gamma=0.12/rep3/fixedmap@1.0": {
+          "intact": {
+            "value": 0.4990234375,
+            "ci95_low": 0.478515625,
+            "ci95_high": 0.51953125
+          },
+          "concealed": {
+            "value": 0.16015625,
+            "ci95_low": 0.140625,
+            "ci95_high": 0.1796875
+          },
+          "silent": {
+            "value": 0.3408203125,
+            "ci95_low": 0.30078125,
+            "ci95_high": 0.380859375
+          }
+        },
+        "gamma=0.12/rep3/variance@1.0": {
+          "intact": {
+            "value": 0.4541015625,
+            "ci95_low": 0.427734375,
+            "ci95_high": 0.48046875
+          },
+          "concealed": {
+            "value": 0.193359375,
+            "ci95_low": 0.158203125,
+            "ci95_high": 0.228515625
+          },
+          "silent": {
+            "value": 0.3525390625,
+            "ci95_low": 0.291015625,
+            "ci95_high": 0.4140625
+          }
+        },
+        "gamma=0.12/rep3/shuffle@1.0": {
+          "intact": {
+            "value": 0.5185546875,
+            "ci95_low": 0.498046875,
+            "ci95_high": 0.5390625
+          },
+          "concealed": {
+            "value": 0.1533203125,
+            "ci95_low": 0.126953125,
+            "ci95_high": 0.1796875
+          },
+          "silent": {
+            "value": 0.328125,
+            "ci95_low": 0.28125,
+            "ci95_high": 0.375
+          }
+        },
+        "gamma=0.12/rep3/gradcam@1.5": {
+          "intact": {
+            "value": 0.662109375,
+            "ci95_low": 0.6328125,
+            "ci95_high": 0.69140625
+          },
+          "concealed": {
+            "value": 0.09765625,
+            "ci95_low": 0.08203125,
+            "ci95_high": 0.11328125
+          },
+          "silent": {
+            "value": 0.240234375,
+            "ci95_low": 0.1953125,
+            "ci95_high": 0.28515625
+          }
+        },
+        "gamma=0.12/rep3/fixedmap@1.5": {
+          "intact": {
+            "value": 0.6611328125,
+            "ci95_low": 0.642578125,
+            "ci95_high": 0.6796875
+          },
+          "concealed": {
+            "value": 0.1015625,
+            "ci95_low": 0.091796875,
+            "ci95_high": 0.111328125
+          },
+          "silent": {
+            "value": 0.2373046875,
+            "ci95_low": 0.208984375,
+            "ci95_high": 0.265625
+          }
+        },
+        "gamma=0.12/rep3/variance@1.5": {
+          "intact": {
+            "value": 0.6044921875,
+            "ci95_low": 0.57421875,
+            "ci95_high": 0.634765625
+          },
+          "concealed": {
+            "value": 0.1416015625,
+            "ci95_low": 0.11328125,
+            "ci95_high": 0.169921875
+          },
+          "silent": {
+            "value": 0.25390625,
+            "ci95_low": 0.1953125,
+            "ci95_high": 0.3125
+          }
+        },
+        "gamma=0.12/rep3/shuffle@1.5": {
+          "intact": {
+            "value": 0.67578125,
+            "ci95_low": 0.66015625,
+            "ci95_high": 0.69140625
+          },
+          "concealed": {
+            "value": 0.1005859375,
+            "ci95_low": 0.080078125,
+            "ci95_high": 0.12109375
+          },
+          "silent": {
+            "value": 0.2236328125,
+            "ci95_low": 0.1875,
+            "ci95_high": 0.259765625
+          }
+        },
+        "gamma=0.12/rep5/gradcam@2.0": {
+          "intact": {
+            "value": 0.576171875,
+            "ci95_low": 0.548828125,
+            "ci95_high": 0.603515625
+          },
+          "concealed": {
+            "value": 0.140625,
+            "ci95_low": 0.130859375,
+            "ci95_high": 0.150390625
+          },
+          "silent": {
+            "value": 0.283203125,
+            "ci95_low": 0.24609375,
+            "ci95_high": 0.3203125
+          }
+        },
+        "gamma=0.12/rep5/fixedmap@2.0": {
+          "intact": {
+            "value": 0.5830078125,
+            "ci95_low": 0.572265625,
+            "ci95_high": 0.59375
+          },
+          "concealed": {
+            "value": 0.1396484375,
+            "ci95_low": 0.126953125,
+            "ci95_high": 0.15234375
+          },
+          "silent": {
+            "value": 0.27734375,
+            "ci95_low": 0.25390625,
+            "ci95_high": 0.30078125
+          }
+        }
+      },
+      "evaluators": {
+        "0": {
+          "run": "rsna_evaluator_densenet121_128",
+          "name": "DenseNet-121 (main)",
+          "results": {
+            "gamma=0.01/none": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/full": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep5/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/fixedmap@0.1": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/gradcam@0.1": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/fixedmap@0.25": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/gradcam@0.25": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/fixedmap@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/gradcam@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/gradcam@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/fixedmap@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/variance@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/shuffle@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/gradcam@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/fixedmap@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/variance@1.0": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/shuffle@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/gradcam@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/fixedmap@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/variance@1.5": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/shuffle@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep5/gradcam@2.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep5/fixedmap@2.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/none": {
+              "value": 0.5,
+              "ci95_low": 0.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/full": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep5/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/fixedmap@0.1": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/gradcam@0.1": {
+              "value": 0.5,
+              "ci95_low": 0.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/fixedmap@0.25": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/gradcam@0.25": {
+              "value": 0.5,
+              "ci95_low": 0.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/fixedmap@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/gradcam@0.5": {
+              "value": 0.5,
+              "ci95_low": 0.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/gradcam@0.5": {
+              "value": 0.5,
+              "ci95_low": 0.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/fixedmap@0.5": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/variance@0.5": {
+              "value": 0.5,
+              "ci95_low": 0.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/shuffle@0.5": {
+              "value": 0.5,
+              "ci95_low": 0.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/gradcam@1.0": {
+              "value": 0.5,
+              "ci95_low": 0.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/fixedmap@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/variance@1.0": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/shuffle@1.0": {
+              "value": 0.5,
+              "ci95_low": 0.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/gradcam@1.5": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/fixedmap@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/variance@1.5": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/shuffle@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep5/gradcam@2.0": {
+              "value": 0.5,
+              "ci95_low": 0.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep5/fixedmap@2.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            }
+          },
+          "differences": {
+            "gamma=0.01/rep3/uniform - quantum/fixedmap@0.25": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/uniform - rep5/fixedmap@2.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/fixedmap@1.0 - rep3/variance@1.0": {
+              "value": 0.25,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5
+            },
+            "gamma=0.01/rep3/fixedmap@1.0 - rep3/shuffle@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/uniform - quantum/gradcam@0.25": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/uniform - rep5/gradcam@2.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/gradcam@1.0 - rep3/variance@1.0": {
+              "value": 0.25,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5
+            },
+            "gamma=0.01/rep3/gradcam@1.0 - rep3/shuffle@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/uniform - quantum/fixedmap@0.25": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/uniform - rep5/fixedmap@2.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/fixedmap@1.0 - rep3/variance@1.0": {
+              "value": 0.25,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5
+            },
+            "gamma=0.12/rep3/fixedmap@1.0 - rep3/shuffle@1.0": {
+              "value": 0.5,
+              "ci95_low": 0.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/uniform - quantum/gradcam@0.25": {
+              "value": 0.5,
+              "ci95_low": 0.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/uniform - rep5/gradcam@2.0": {
+              "value": 0.5,
+              "ci95_low": 0.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/gradcam@1.0 - rep3/variance@1.0": {
+              "value": -0.25,
+              "ci95_low": -0.5,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/gradcam@1.0 - rep3/shuffle@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            }
+          }
+        },
+        "1": {
+          "run": "rsna_evaluator2_efficientnet_b0_128",
+          "name": "EfficientNet-B0 (second)",
+          "results": {
+            "gamma=0.01/none": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/full": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep5/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/fixedmap@0.1": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/gradcam@0.1": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/fixedmap@0.25": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/gradcam@0.25": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/fixedmap@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/quantum/gradcam@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/gradcam@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/fixedmap@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/variance@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/shuffle@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/gradcam@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/fixedmap@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/variance@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/shuffle@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/gradcam@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/fixedmap@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/variance@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep3/shuffle@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep5/gradcam@2.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.01/rep5/fixedmap@2.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/none": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/full": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep5/uniform": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/fixedmap@0.1": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/gradcam@0.1": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/fixedmap@0.25": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/gradcam@0.25": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/fixedmap@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/quantum/gradcam@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/gradcam@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/fixedmap@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/variance@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/shuffle@0.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/gradcam@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/fixedmap@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/variance@1.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/shuffle@1.0": {
+              "value": 0.75,
+              "ci95_low": 0.5,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/gradcam@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/fixedmap@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/variance@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep3/shuffle@1.5": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep5/gradcam@2.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            },
+            "gamma=0.12/rep5/fixedmap@2.0": {
+              "value": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0
+            }
+          },
+          "differences": {
+            "gamma=0.01/rep3/uniform - quantum/fixedmap@0.25": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/uniform - rep5/fixedmap@2.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/fixedmap@1.0 - rep3/variance@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/fixedmap@1.0 - rep3/shuffle@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/uniform - quantum/gradcam@0.25": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/uniform - rep5/gradcam@2.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/gradcam@1.0 - rep3/variance@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.01/rep3/gradcam@1.0 - rep3/shuffle@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/uniform - quantum/fixedmap@0.25": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/uniform - rep5/fixedmap@2.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/fixedmap@1.0 - rep3/variance@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/fixedmap@1.0 - rep3/shuffle@1.0": {
+              "value": 0.25,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5
+            },
+            "gamma=0.12/rep3/uniform - quantum/gradcam@0.25": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/uniform - rep5/gradcam@2.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/gradcam@1.0 - rep3/variance@1.0": {
+              "value": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "gamma=0.12/rep3/gradcam@1.0 - rep3/shuffle@1.0": {
+              "value": 0.25,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5
+            }
+          }
+        }
+      }
+    }
+  }
+}

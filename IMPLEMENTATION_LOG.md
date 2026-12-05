@@ -928,7 +928,131 @@ All checks pass their pre-set tolerances (`results/aer_check.md`, `.json`; run t
 - Check 3 (small codes only, exact): real and twirled damping give the same failure probability to rounding for Steane and the [[9,1,3]] surface code at every gamma (e.g. 1.740e-2 and 1.527e-2 at gamma 0.12). Not expected; explained in `results/aer_check.md`: with every qubit read in the X basis, amplitude damping and its twirl act identically on what is measured, for any state. Reported to Firdous; nothing changed.
 - Check 4: unprotected-bit and outcome-flip rates match p(1−q) + (1−p)q (one of 24 points outside the 95% interval, inside the Bonferroni one, as allowed). P_L at gamma 0.12: 1.9e-3 / 4.0e-3 / 7.8e-3 for q = 0.001 / 0.005 / 0.01 (decoder told q); telling the decoder q changes P_L little (at most 25 vs 32 failures in 100,000, gamma 0.06, q 0.01; within sampling noise).
 
+## Work package: quantum code vs classical codes at equal qubit cost (4 Dec 2026) — rules fixed BEFORE running
+
+Separate task (Firdous). No test sets. Paper not edited. Main simulation, pools and seeds unchanged.
+Question: for classical bits read out in the X basis, how does the [[144,12,12]] code compare with classical codes at
+the same qubit cost? Basis for a like-for-like comparison: with every qubit read in X and noiseless syndromes, each
+qubit's outcome flips independently with probability p_u = (1/2)(1 − sqrt(1 − gamma)) (lambda = 0), exactly, for the
+real damping channel as well as for its twirl (Aer check 3). So every scheme below sees the same binary symmetric
+channel BSC(p_u), one use per qubit.
+
+**Part 1, code level** (lambda = 0; gamma = 0.005, 0.01, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12). Script
+`scripts/classical_compare.py --part 1`; outputs `results/classical_compare/part1.{md,json}`. New seed 4201.
+- (a) Repetition n = 3, 5, 12, majority vote, exact binomial sums. n = 12 is even: a 6–6 tie is broken by a fair coin,
+  so f = P(≥ 7 flips) + (1/2)·P(6 flips). One bit: f; 12-bit group: 1 − (1 − f)^12. Extra qubits per payload bit n − 1.
+- (b) Classical [144, 12, 48] code: the extended binary Golay code [24, 12, 8] (cyclic Golay code with generator
+  x^11 + x^10 + x^6 + x^5 + x^4 + x^2 + 1, plus an overall parity bit), each Golay bit repeated 6 times; systematic
+  encoder. Checked numerically before use: weight enumerator 1, 759, 2576, 759, 1 at weights 0, 8, 12, 16, 24 (times 6
+  after repetition). Decoder: exact maximum likelihood on BSC(p_u) = minimum Hamming distance over all 4,096 codewords,
+  ties broken uniformly at random (the failure probability counts a tie of t best codewords containing the sent one as
+  failure with probability 1 − 1/t). Failure probability: the union bound Σ_w A_w · PEP(6w) with PEP(d) = P(> d/2 of d
+  bits flip) + (1/2)·P(d/2 flip) is reported as an upper bound at every gamma; Monte Carlo (ML decoder, 10^6 codewords
+  per point, seed 4201) is reported next to it. Check (corrected before running: the bound is an upper bound and may be loose
+  at high p): wherever Monte Carlo sees ≥ 10 failures, the lower end of its 95% interval must not exceed the union
+  bound; stress values p = 0.10, 0.15, 0.20 are added only to validate the bound and the decoder.
+  12-bit group failure = decoded codeword ≠ sent; per-bit rate from the systematic positions (Monte Carlo only).
+- (c) Quantum code: P_L and per-bit flip rate from the existing 1,000,000-codeword pools (`results/qldpc/pl_curve*.json`,
+  BP+OSD), read only. Extra qubits per payload bit: 144/12 − 1 = 11 (rep-3: 2, rep-5: 4, rep-12: 11, Golay×6: 11).
+- No pass/fail; the comparison is reported as measured. Stop after Part 1 and show Firdous the numbers.
+
+**Part 2, image level** (only after Firdous sees Part 1). Validation images only: PneumoniaMNIST 50 (D35) and the
+BRISC 3-class validation sample of the earlier pilots, 20 runs each, the existing channel draws (D41 rule) where they
+apply. Schemes: uniform repetition of every block, 3× and 5× (every bit of every block sent n times, majority vote);
+fixed map and Grad-CAM with the weight rule at rho = 0.1, 0.25, 0.5; none and full protection as references. Report
+total qubits per image and class-balanced agreement for every scheme, and say plainly whether uniform classical
+protection gives higher agreement at equal or lower total qubits. Remaining details (exact image lists, seeds,
+evaluators) are written here before Part 2 runs.
+
+### Quantum vs classical codes — Part 1 results (4 Dec 2026). Code level only; no images, no test sets
+
+`results/classical_compare/part1.{md,json}` (4 minutes). 12-bit group failure at gamma = 0.12 (p_u = 0.031): no protection
+0.31; rep-3 3.3e-3; rep-5 3.4e-3; rep-12 4.3e-6; Golay×6 [144,12,48] union bound 3.7e-21 (Monte Carlo 0 in 10^6);
+quantum [[144,12,12]] 1.56e-3. At equal cost (11 extra qubits per payload bit) both classical codes beat the quantum
+code at every gamma where the pools see failures (rep-12 by a factor of about 360 at gamma 0.12, 290 at 0.08; Golay×6 by
+many orders of magnitude). The quantum code beats rep-3 and rep-5, which use 2 and 4 extra qubits per bit. Golay
+bound check: Monte Carlo 5.75e-6 vs bound 5.84e-6 at p = 0.15, 1.05e-3 vs 1.58e-3 at p = 0.20 (passes; bound loose
+at high p as expected). Reason, recorded as interpretation: with X readout the quantum code's protection comes only from
+its 66 independent X checks (Hx); the other 66 checks (Hz) protect against X errors, which X readout never sees. A
+classical [144,12] code has 132 parity checks to use against the same bit flips. Waiting for Firdous before Part 2.
+
+### Quantum vs classical codes — Part 2 (image level), rules fixed BEFORE running (Firdous, 4 Dec 2026)
+
+Validation images only; no test set; paper not edited; main simulation, pools and seeds unchanged. Script
+`scripts/classical_compare_part2.py` (reuses `scripts/full_run.py` for loading, importance maps and the quantum-code
+masks); outputs `outputs/classical_compare/<dataset>_val.npz`, `results/classical_compare/part2*.{md,json}`.
+
+**Images, runs, shared random numbers (the earlier pilots' samples and draws).**
+- PneumoniaMNIST: the 50 Phase 4 pilot images (25 + 25, seed 0, D35); channel draw `default_rng([2029, index,
+  round(10000·gamma), run])` (D41).
+- BRISC 3-class: the 30 validation images of the full-run check (10 per class, seed 0); draw `default_rng([2030, 1, 0,
+  index, round(10000·gamma), run])`.
+- RSNA: the 40 validation images of the full-run check (10 per view × label, seed 0); draw `default_rng([2030, 2, 0,
+  index, round(10000·gamma), run])`.
+- 8 gammas (0.005–0.12), lambda 0, 20 runs. Evaluators: DenseNet-121 (main), EfficientNet-B0 (second). Main pipeline
+  only (syntax-only detection, edge interpolation). Fixed map = the saved training-set mean Grad-CAM (D58).
+- Repetition copies: copy 1 of every bit is the shared unprotected flip of the draw above (so an unprotected block and
+  copy 1 of a repeated block see the same flips); copies 2–5 come from a new stream `default_rng([4202, dataset code,
+  index, round(10000·gamma), run])`, 4 × B_i flips per block, Bernoulli(p_u). Rep-3 uses copies 1–3, rep-5 copies 1–5.
+  Majority vote per bit (odd n, no ties). Every scheme uses the same draws.
+
+**Schemes** (cost = extra qubits per payload bit = extra qubits / Σ B_i of the image; side channel (mask, lengths) is
+the same for every scheme and not counted):
+1. Uniform repetition of every block: rep-3 (cost 2), rep-5 (cost 4).
+2. Selective quantum code (existing rule): fixed map and Grad-CAM, weight rule, rho = 0.1, 0.25, 0.5; masks from
+   `full_run.compute_masks` (budget rho·Σ c_i, c_i = 144·ceil(B_i/12) − B_i). Cost reported as measured.
+3. Selective rep-3: budget b·Σ B_i extra qubits, b = 0.5, 1.0, 1.5; block cost 2·B_i; blocks walked by weight (largest
+   first, ties random with seed 0 per setting, walked over the images in sample order), a block that does not fit is
+   skipped (same greedy walk as the weight rule); the rest unprotected. Sources: Grad-CAM, fixed map, variance, shuffle
+   (random order = the saved uniform numbers, seed 1, as in the pilots).
+4. Selective rep-5 at b = 2.0 (block cost 4·B_i): Grad-CAM and fixed map.
+5. References: no protection; full quantum-code protection.
+
+**Outputs for every scheme:** extra qubits per payload bit (mean and range over images), total qubits per image
+(Σ B_i + extra), class-balanced agreement [95% bootstrap CI over images, 2000 resamples, seed 12345, runs averaged
+inside each image], block fates (intact / concealed / silent shares), at all 8 gammas, both evaluators.
+
+**Questions** (answered at gamma = 0.12 with the main evaluator, paired 95% bootstrap intervals of the difference in
+class-balanced agreement (same resamples for both schemes); all gammas and the second evaluator shown too). A
+difference "favours" a scheme only if its interval excludes 0.
+- Q1. Uniform rep-3 − the best selective quantum scheme at rho = 0.25. "Best" = whichever of fixed map / Grad-CAM has
+  the higher class-balanced agreement at gamma 0.12 with the main evaluator, per dataset (chosen after the run, which
+  favours the quantum side); both differences are shown. Also state whether rep-3's total qubits are lower.
+- Q2. Selective rep-3 at b = 1.0: Grad-CAM − variance, Grad-CAM − shuffle, fixed map − variance, fixed map − shuffle.
+- Q3. At 2.0 extra qubits per bit: uniform rep-3 − selective rep-5 (Grad-CAM), uniform rep-3 − selective rep-5 (fixed map).
+
+**Internal check before reading the answers:** the quantum-code schemes, none and full must reproduce the earlier
+runs exactly where the same images and draws were used (BRISC and RSNA: `outputs/full/<ds>_val.npz`, block counts equal
+and predicted labels equal; PneumoniaMNIST: `outputs/phase4/pilot_sim.npz`, DenseNet, settings none, full and
+fixed map / Grad-CAM weight at rho 0.25 and 0.5). If not, stop and report.
+
+### Quantum vs classical codes — Part 2 results (4 Dec 2026). Validation images only; no test set
+
+`results/classical_compare/part2.{md,json}`; simulation `outputs/classical_compare/<ds>_val.npz` (15 minutes).
+Reproduction check passed exactly (`part2_reproduction_check.json`): none, full and every quantum scheme give the same
+block counts and probabilities (max difference 0.0) as `outputs/full/{brisc3,rsna}_val.npz` and `outputs/phase4/pilot_sim.npz`.
+Costs (extra qubits per payload bit): rep-3 2.00, rep-5 4.00, quantum rho 0.1 / 0.25 / 0.5 = 1.14–1.20 / 2.90–3.00 /
+5.83–6.00, full quantum 11.7–12.0.
+At gamma 0.12, DenseNet (main), paired 95% CI:
+- Q1. Uniform rep-3 (cost 2.0) − best selective quantum at rho 0.25 (cost 2.9–3.0): PneumoniaMNIST +0.047 [+0.025,
+  +0.072] (vs Grad-CAM); BRISC +0.340 [+0.239, +0.438] (vs Grad-CAM); RSNA +0.192 [+0.128, +0.253] (vs fixed map).
+  Yes on all three, at about one third fewer extra qubits. Second evaluator: +0.087*, +0.165*, +0.057* (vs fixed map;
+  RSNA vs Grad-CAM +0.028, CI includes 0).
+- Q2. Rep-3 at 1.0: Grad-CAM and fixed map each beat variance and shuffle on all three datasets (all 12 CIs exclude 0;
+  +0.074 to +0.187); also with the second evaluator (12 of 12).
+- Q3. At 2.0: uniform rep-3 beats selective rep-5 on BRISC (+0.145*, +0.210*) and RSNA (+0.045*, +0.071*); on
+  PneumoniaMNIST rep-3 beats rep-5 fixed map (+0.020*) and loses narrowly to rep-5 Grad-CAM (−0.005 [−0.011, −0.001]).
+  Second evaluator: no CI excludes 0 at gamma 0.12.
+- Plainly: uniform classical repetition gives higher agreement than selective quantum protection at lower total
+  qubits, at every gamma ≥ 0.02 on every dataset with the main evaluator. Selective rep-3 at 1.0 extra qubit per bit
+  also beats selective quantum at rho 0.25 (about 3) on all three datasets. Uniform rep-5 (cost 4) reaches 0.987–0.999,
+  close to full quantum protection (cost 12, 0.998–1.000).
+- Block fates at gamma 0.12 (intact / concealed / silent, PneumoniaMNIST): none 0.08 / 0.26 / 0.67; rep-3 uniform
+  0.78 / 0.04 / 0.19; quantum Grad-CAM rho 0.25 0.32 / 0.19 / 0.50; full quantum 0.99 / 0.00 / 0.01 (all datasets in the md).
+Nothing else run; waiting for Firdous.
+
 ## Open questions
+- Classical comparison (Parts 1–2): for classical bits read in the X basis, classical repetition beats the [[144,12,12]] code at equal or lower qubit cost, at code level and image level (validation). Decide how the paper frames the quantum code. Paper not edited.
 - Aer check 3: the twirl is exact for transversal X readout with noiseless syndromes (real vs twirled gap 0 on small codes, with a general reason). Decide whether and how the paper states this; the brief's wording treats the twirl as an approximation. Paper not edited.
 - RSNA test run: the fixed map beats Grad-CAM at the primary point for both evaluators, in AP and in PA, and at every rho = 0.25 and 0.5 point; Grad-CAM wins only at rho = 0.1. Together with BRISC (DenseNet) and PneumoniaMNIST (EfficientNet), decide how the paper states what the image-specific map adds over a fixed map.
 - **Future work, not to be run (Firdous, 1 Dec 2026):** a combined map (per-image map plus the fixed map). Reason: on BRISC segmentation the per-image map wins at rho = 0.1 but loses at rho = 0.25, because unprotected background blocks create false tumour pixels; a combination might get both effects. Not tested.
