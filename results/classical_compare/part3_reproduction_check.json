@@ -1,0 +1,114 @@
+{
+  "pneumoniamnist": {
+    "none": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "full": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "quantum/fixedmap@0.25": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "quantum/gradcam@0.25": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "rep3/uniform": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "rep3/gradcam@1.0": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "rep3/fixedmap@1.0": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    }
+  },
+  "brisc3": {
+    "none": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "full": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "quantum/fixedmap@0.25": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "quantum/gradcam@0.25": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "rep3/uniform": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "rep3/gradcam@1.0": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "rep3/fixedmap@1.0": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    }
+  },
+  "rsna": {
+    "none": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "full": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "quantum/fixedmap@0.25": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "quantum/gradcam@0.25": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "rep3/uniform": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "rep3/gradcam@1.0": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "rep3/fixedmap@1.0": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    }
+  },
+  "pass": true
+}

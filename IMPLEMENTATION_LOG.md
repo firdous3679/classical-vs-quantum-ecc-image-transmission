@@ -1051,6 +1051,33 @@ At gamma 0.12, DenseNet (main), paired 95% CI:
   0.78 / 0.04 / 0.19; quantum Grad-CAM rho 0.25 0.32 / 0.19 / 0.50; full quantum 0.99 / 0.00 / 0.01 (all datasets in the md).
 Nothing else run; waiting for Firdous.
 
+### Quantum vs classical codes — Part 3 (BCH), rules fixed BEFORE running (Firdous, 4 Dec 2026)
+
+All rules are in DECISIONS.md D70–D76 (codes verified, packing, draws (new seed 4203), what happens above t, schemes,
+questions Q4–Q5, reproduction check). Validation images only; no test set; paper not edited. Script
+`scripts/classical_compare_part3.py`; outputs `outputs/classical_compare/<ds>_val_part3.npz`,
+`results/classical_compare/part3.{md,json}`.
+
+### Quantum vs classical codes — Part 3 (BCH) results (4 Dec 2026). Validation images only; no test set
+
+`results/classical_compare/part3.{md,json}` (9 minutes). Reproduction check passed exactly (`part3_reproduction_check.json`):
+none, full, quantum @0.25 and the three rep-3 schemes equal the Part 2 output (counts equal, probability difference 0.0).
+BCH decoder verified before running (D73); in the run, codewords above t: BCH(255,163) at gamma 0.12 2,030 of 36,440
+(PneumoniaMNIST; exact P(> 12 flips) = 5.6e-2), BCH(255,131) 25 of 45,160 (exact 4.4e-4); all detected; 0 miscorrections
+in any scheme, dataset or gamma.
+Costs: BCH(255,131) 0.95–0.96, BCH(255,115) 1.22–1.23, BCH(255,163) 0.57, selective BCH(255,131) 0.56 extra qubits per bit.
+At gamma 0.12, DenseNet, paired 95% CI:
+- Q4. Uniform BCH(255,131) (0.95) − rep-3 at 1.0: PneumoniaMNIST +0.030* (Grad-CAM), +0.059* (fixed map); BRISC
+  +0.492*, +0.467*; RSNA +0.213*, +0.171*. Yes on all three; also with EfficientNet (6 of 6). BCH(255,131) uniform gives
+  class-balanced agreement 1.000 [1.000, 1.000] on all three datasets with both evaluators.
+- Q5. Uniform BCH(255,163) (0.57) − selective BCH(255,131) (0.56): vs Grad-CAM / fixed map: PneumoniaMNIST −0.003
+  [−0.007, +0.000] / +0.007 [−0.001, +0.017] (no difference); BRISC +0.125* / +0.130*; RSNA +0.055* / +0.042*. Vs variance
+  and shuffle: uniform better on all three (+0.05 to +0.50). Importance selection still helps among selective schemes:
+  Grad-CAM and fixed map each beat variance and shuffle on all three datasets (12 of 12, +0.044 to +0.370); with
+  EfficientNet 11 of 12 (RSNA fixed map − shuffle +0.059 [−0.008, +0.122]). But no selective scheme beats uniform
+  BCH(255,163) at the same cost on any dataset.
+Nothing else run; waiting for Firdous.
+
 ## Open questions
 - Classical comparison (Parts 1–2): for classical bits read in the X basis, classical repetition beats the [[144,12,12]] code at equal or lower qubit cost, at code level and image level (validation). Decide how the paper frames the quantum code. Paper not edited.
 - Aer check 3: the twirl is exact for transversal X readout with noiseless syndromes (real vs twirled gap 0 on small codes, with a general reason). Decide whether and how the paper states this; the brief's wording treats the twirl as an approximation. Paper not edited.
