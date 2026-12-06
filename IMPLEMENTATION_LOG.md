@@ -1108,6 +1108,19 @@ Decoder-shortcut proof (D84), `scripts/bch_shortcut_proof.py` → `results/class
 
 The estimate is above 12 h, so the options went to Firdous. **Waiting for approval; nothing has run on a test set.**
 
+### Approval and seed question (Firdous, 5 Dec 2026)
+**Approved: option 2.** Session 1 runs PneumoniaMNIST and BRISC. Session 2 runs RSNA, started when Firdous says so, under caffeinate with batches of 100. There are no rule changes: the full test sets and 12 workers. Each dataset's reproduction check reports only pass or fail (and any crash). No new-scheme number is opened until all three checks have passed. Then the analysis runs once.
+
+**Question: which seed did the stored PneumoniaMNIST test outputs use, and does the Step 3 check compare against outputs made with that seed?**
+
+The stored file is `outputs/full/pneumoniamnist_test.npz`. It holds 624 images, 20 runs and the 8 gammas, and was produced by `scripts/full_run.py` with the code of commit 34dbbbd (the stored hash is dfd9672, a log-only commit). That code draws the channel with `default_rng([CHANNEL_SEED = 2030, dataset code 0, split code 1, image index, round(10000·γ), run])` (full_run.py line 114 at 34dbbbd).
+
+Seed 2029 was used only by the Phase 4 pilot on 50 validation images. Part 2 reused those draws for PneumoniaMNIST validation; that is why the dry run had no PneumoniaMNIST comparison.
+
+The new script draws with `default_rng([FR.CHANNEL_SEED = 2030, 0, 1, index, round(10000·γ), run])`, the same seed. Since 34dbbbd, `src/qmit/transmit.py` and `src/qmit/qldpc.py` are unchanged, and the edits to `full_run.py` add only RSNA support and batching, with no seed or delivery change.
+
+The same code path, dataset code aside, reproduced the BRISC and RSNA full-run validation outputs exactly in the dry run. **So the PneumoniaMNIST check compares against outputs made with the same seed and can work.**
+
 ## Open questions
 - Classical comparison (Parts 1–2): for classical bits read in the X basis, classical repetition beats the [[144,12,12]] code at equal or lower qubit cost, at code level and image level (validation). Decide how the paper frames the quantum code. Paper not edited.
 - Aer check 3: the twirl is exact for transversal X readout with noiseless syndromes (real vs twirled gap 0 on small codes, with a general reason). Decide whether and how the paper states this; the brief's wording treats the twirl as an approximation. Paper not edited.
