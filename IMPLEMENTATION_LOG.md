@@ -1121,6 +1121,13 @@ The new script draws with `default_rng([FR.CHANNEL_SEED = 2030, 0, 1, index, rou
 
 The same code path, dataset code aside, reproduced the BRISC and RSNA full-run validation outputs exactly in the dry run. **So the PneumoniaMNIST check compares against outputs made with the same seed and can work.**
 
+### Session 1: PneumoniaMNIST and BRISC test sets (5 Dec 2026)
+Both runs completed without a crash or restart: PneumoniaMNIST 624/624 images in 1384 s, and BRISC 860/860 images in 8336 s. Logs are in `outputs/logs/cc_test_*.log`.
+
+The reproduction check (`check --split test`) compared the six stored schemes with `outputs/full/<ds>_test.npz` for each dataset, 12 comparisons in all. Every comparison had equal counts and a maximum probability difference of 0.0. **Result: PASS for both datasets.** Details are in `results/classical_compare/test_reproduction_check.json`.
+
+Following the approval, no new-scheme result has been opened. RSNA (Session 2) waits for Firdous's go.
+
 ## Open questions
 - Classical comparison (Parts 1–2): for classical bits read in the X basis, classical repetition beats the [[144,12,12]] code at equal or lower qubit cost, at code level and image level (validation). Decide how the paper frames the quantum code. Paper not edited.
 - Aer check 3: the twirl is exact for transversal X readout with noiseless syndromes (real vs twirled gap 0 on small codes, with a general reason). Decide whether and how the paper states this; the brief's wording treats the twirl as an approximation. Paper not edited.

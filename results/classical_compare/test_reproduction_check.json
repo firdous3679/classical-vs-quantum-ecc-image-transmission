@@ -1,0 +1,68 @@
+{
+  "pneumoniamnist": {
+    "none vs pneumoniamnist_test.npz": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "full vs pneumoniamnist_test.npz": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "quantum/gradcam@0.25 vs pneumoniamnist_test.npz": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "quantum/fixedmap@0.25 vs pneumoniamnist_test.npz": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "quantum/variance@0.25 vs pneumoniamnist_test.npz": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "quantum/shuffle@0.25 vs pneumoniamnist_test.npz": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    }
+  },
+  "brisc3": {
+    "none vs brisc3_test.npz": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "full vs brisc3_test.npz": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "quantum/gradcam@0.25 vs brisc3_test.npz": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "quantum/fixedmap@0.25 vs brisc3_test.npz": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "quantum/variance@0.25 vs brisc3_test.npz": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "quantum/shuffle@0.25 vs brisc3_test.npz": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    }
+  },
+  "n_comparisons": 12,
+  "pass": true
+}
