@@ -125,3 +125,63 @@ Each entry: the decision, then one sentence on why. Earlier decisions (Stages 0�
 - **D75. Questions (gamma 0.12, main evaluator DenseNet-121; EfficientNet-B0 and all 8 gammas reported).** Paired 95% bootstrap intervals (2000 resamples, seed 12345, same resamples for both schemes); a scheme "beats" another only if the interval excludes 0. Q4: uniform BCH(255,131) − rep-3 Grad-CAM@1.0, and − rep-3 fixed map@1.0. Q5: uniform BCH(255,163) − each selective BCH(255,131) (4 differences); importance selection "still helps" if Grad-CAM and fixed map each beat variance and shuffle (4 differences).
 - **D76. Reproduction check before reading the answers: none, full and quantum @0.25 must equal the earlier runs exactly (as in Part 2), and the three rep-3 schemes must equal the Part 2 output exactly (block counts and labels). If not, stop.** Images: the same validation samples as Part 2 (PneumoniaMNIST 50, BRISC 30, RSNA 40), 8 gammas, lambda 0, 20 runs. No test set; paper not edited.
 
+
+## Test-set confirmation run of the classical comparison (Firdous, 5 Dec 2026; fixed BEFORE any test image is read)
+
+Full plan: `results/classical_compare/TEST_PLAN.md`. Only planned test-set run for the comparison paper.
+
+- **D77. Schemes (21, none added later):**
+  - none and full (uniform quantum);
+  - selective quantum Grad-CAM, fixed map, variance and shuffle at ρ = 0.25 (weight rule);
+  - uniform rep-3 and rep-5;
+  - uniform BCH(255,163), (255,131) and (255,115);
+  - selective BCH(255,131) by Grad-CAM, fixed map, variance and shuffle, at the cost of uniform BCH(255,163) on each image;
+  - selective rep-3 at 1.0 by Grad-CAM, fixed map, variance and shuffle;
+  - selective rep-5 at 2.0 by Grad-CAM and fixed map.
+
+  Pipeline as in Parts 2–3 (D67, D68, D70–D74): main pipeline, λ = 0, 8 gammas, 20 runs, both evaluators. Images: every test image (PneumoniaMNIST 624, BRISC 860, RSNA 4,496).
+- **D78. None, full and the four selective quantum schemes reuse the stored test-set outputs (`outputs/full/<ds>_test.npz`); nothing is re-drawn.**
+  - All schemes use the full-run test draws `default_rng([2030, dataset code, 1, index, round(10000·γ), run])`.
+  - The six stored schemes are simulated again only for the reproduction check (D85). After the check passes, the analysis reads them from the stored file.
+- **D79. Classical seeds = the Parts 2–3 rule unchanged:**
+  - copy 1 and the BCH information bits use the shared unprotected flip;
+  - repetition copies 2–5 use `[4202, code, index, round(10000·γ), run]`;
+  - BCH parity uses `[4203, code, index, round(10000·γ), run]`.
+
+  The split is not part of these seeds (as in Parts 2–3), so test image i shares the seed of validation image i. Validation and test results are never pooled, so this does not affect any test comparison.
+- **D80. Masks are fixed by the Parts 2–3 rules over all test images in test order.**
+  - Ties: seed 0 per setting.
+  - Shuffle: the stored uniform numbers (seed 1).
+  - Fixed map: the saved training-set mean Grad-CAM.
+
+  Before simulating, the script asserts that the Grad-CAM and variance weights, the uniform numbers and the six quantum masks equal the stored ones.
+- **D81. Primary analysis (γ = 0.12, DenseNet-121, class-balanced agreement, image value = mean of its 20 runs, paired bootstrap over images, 2000 resamples, seed 12345, percentile):**
+  - H1: uniform BCH(255,131) − selective quantum Grad-CAM@0.25, supported if the 95% CI is above 0.
+  - H2: uniform BCH(255,131) − uniform quantum, supported if the lower end is above −0.01.
+
+  The main claim is confirmed only if H1 and H2 hold on all three datasets. All six intervals are reported whatever the outcome.
+- **D82. Secondary (labelled secondary):**
+  - S1: uniform comparator − each selective classical scheme. The comparator is BCH(255,163) for selective BCH, BCH(255,131) for selective rep-3@1.0, and rep-3 for selective rep-5@2.0. "No selective scheme clearly better than uniform" fails for a scheme whose CI lies entirely below 0.
+  - S2: Grad-CAM and fixed map − variance and shuffle, for selective BCH and selective rep-3@1.0.
+  - S3: BCH(255,163) − rep-3; rep-3 − selective quantum Grad-CAM@0.25 and fixed map@0.25.
+  - S4: all of the above at 8 gammas and with EfficientNet-B0.
+  - S5: RSNA AP and PA separately.
+  - S6: McNemar exact test (one outcome per image, ≥ 11 of 20 runs agree) for H1 and H2.
+
+  Anything defined after results are seen is labelled exploratory.
+- **D83. Perfect scores:** for every scheme, the report gives:
+  - the number of images whose majority label changed (fewer than 11 of 20 runs give the reference label);
+  - the number of image-runs whose label changed;
+  - the one-sided 95% Clopper–Pearson upper bound on the share of images with a changed majority label.
+- **D84. Decoder shortcut (codewords with ≤ t flips are not decoded; zero residual flips) is proved on 100,000 random codewords per code, before the run:** half shortened, error weight uniform 0..t. `scripts/bch_shortcut_proof.py` checks that the full decoder on the received word returns the transmitted codeword with status ok or corrected, and that decoding the error alone gives the same estimate. Result: 0 mismatches for each of BCH(255,163), (255,131) and (255,115).
+- **D85. Reproduction check before any new result is read:** none, full and the four selective quantum schemes must equal the stored test outputs exactly: block fates (intact, concealed, silent) identical, and maximum probability difference 0.0 for both evaluators. If not, stop and report without looking at the new results.
+  - No re-runs after results are seen, except after a crash, which is logged with its reason.
+  - Batches of 100 images are saved, so a crashed run resumes and gives the same file.
+- **D86. Dry run before the test run:** 5 validation images per dataset (positions 0, ⌊n/5⌋, …, ⌊4n/5⌋ of the Part 2 sample), masks computed over the whole Part 2 sample, all 21 schemes, 8 gammas, 20 runs.
+  - For BRISC and RSNA the draws equal Part 2's, so the dry run must reproduce the Part 2, Part 3 and full-run validation outputs for those images exactly.
+  - Runtime estimate = dry-run seconds per image × test images. If it is above 12 hours, options are listed and Firdous chooses.
+- **D87. Report extras:**
+  - classifier performance on the reference test images: sender and both evaluators; accuracy, AUC, sensitivity, specificity; positive class pneumonia / opacity; BRISC macro one-vs-rest; bootstrap 2000, seed 12345;
+  - how the validation samples were drawn;
+  - what `tests/test_bch.py` checks;
+  - two figures: agreement vs extra qubits per bit at γ = 0.12, and agreement vs γ for six schemes. Names are from the TEST_PLAN.md table, because no paper file is in this folder.
