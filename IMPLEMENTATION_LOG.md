@@ -1078,6 +1078,36 @@ At gamma 0.12, DenseNet, paired 95% CI:
   BCH(255,163) at the same cost on any dataset.
 Nothing else run; waiting for Firdous.
 
+## Test-set confirmation run of the classical comparison: plan and dry run (5 Dec 2026)
+
+**Step 1, plan.** `results/classical_compare/TEST_PLAN.md` and DECISIONS.md D77–D87 were committed as c87a982 before any test image was read.
+- Schemes: 21.
+- Seeds: the full-run test draws, plus the Parts 2–3 classical streams.
+- Primary hypotheses H1 and H2; secondary analyses S1–S6; perfect-score items.
+- Test-set history.
+
+Decoder-shortcut proof (D84), `scripts/bch_shortcut_proof.py` → `results/classical_compare/bch_shortcut_proof.json`: 100,000 random codewords per code, 0 mismatches for BCH(255,163), (255,131) and (255,115); 27 s.
+
+**Step 2, dry run** (validation only; no test image read). `scripts/classical_compare_test.py simulate/check/summary --split val`, 5 images per dataset, all 21 schemes, 8 gammas, 20 runs.
+- Inputs: the Grad-CAM and variance weights, the uniform numbers and the six quantum masks equal the stored full-run validation file (BRISC, RSNA).
+- Masks equal the Parts 2–3 masks.
+- Reproduction (`results/classical_compare/dryrun/dryrun_reproduction_check.json`): pass, 58 comparisons. For BRISC and RSNA, every shared scheme equals the Part 2 output, the Part 3 output and `outputs/full/<ds>_val.npz` exactly: block counts equal, probability difference 0.0, BCH outcomes equal. PneumoniaMNIST has no comparison, because its Part 2 draws used seed 2029.
+- The summary, report (`dryrun/dryrun.md`) and figures (`figures/cc_test_*_dryrun.png`) are produced end to end. These are 5-image numbers and not results.
+
+**Runtime.** Throughput benchmark: each of the 5 dry-run images submitted 8 times (40 jobs), 12 workers, as in `simulate`.
+
+| Dataset | Seconds per image | Test images | Estimate |
+|---|---|---|---|
+| PneumoniaMNIST | 2.2 | 624 | about 0.4 h |
+| BRISC | 8.6 | 860 | about 2.1 h |
+| RSNA | 9.7 | 4,496 | about 12.1 h |
+
+- Total: about 14.6 h.
+- Mask building for 4,496 images (synthetic arrays): 22 s.
+- The earlier full runs took about 1.2 times their validation-based estimates.
+
+The estimate is above 12 h, so the options went to Firdous. **Waiting for approval; nothing has run on a test set.**
+
 ## Open questions
 - Classical comparison (Parts 1–2): for classical bits read in the X basis, classical repetition beats the [[144,12,12]] code at equal or lower qubit cost, at code level and image level (validation). Decide how the paper frames the quantum code. Paper not edited.
 - Aer check 3: the twirl is exact for transversal X readout with noiseless syndromes (real vs twirled gap 0 on small codes, with a general reason). Decide whether and how the paper states this; the brief's wording treats the twirl as an approximation. Paper not edited.
