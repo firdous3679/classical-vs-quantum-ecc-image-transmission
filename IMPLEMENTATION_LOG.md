@@ -1189,7 +1189,7 @@ Requested by Firdous. No images, no test set, and no existing result file change
 3. `src/qmit/polar.py`, `tests/test_polar.py` (25 tests, all pass) and `scripts/polar_compare.py` were committed before the run (8786284).
 4. A smoke test checked the pipeline. It used chunk indices outside the plan's range and wrote only to the scratchpad.
 
-One test, "SCL-8 never further from the received word than SC", was dropped before the run: it is not guaranteed, because SCL can prune the SC path.
+Dropped test (D90): `test_scl8_never_worse_metric_than_sc_on_small_code` (SCL-8's decoded codeword never further from the received word than SC's) was dropped before the run. It is not guaranteed: SCL keeps only the 8 best partial paths at each information bit, so the SC path can be pruned. The surviving paths can then end with a worse final metric than the SC path would have had. The test passed on its 500 draws, but that was luck, not a property of the decoder.
 
 **Run:** once, with 1,000,000 codewords per (N, γ) and 12 workers. It took 1347 s with no crash.
 

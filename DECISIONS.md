@@ -207,3 +207,4 @@ Full plan: `results/classical_compare/TEST_PLAN.md`. Only planned test-set run f
   - **Rule at each γ:** "polar better" if the upper end is below the repetition-3 value; "repetition better" if the lower end is above it; otherwise "no clear difference".
   - **Primary verdict:** at γ = 0.12, for each of the 6 (N, decoder) pairs. Other γ and BER are secondary.
   - Unit tests (`tests/test_polar.py`) must pass before the run.
+  - Test dropped before the run: `test_scl8_never_worse_metric_than_sc_on_small_code` (SCL-8's decoded codeword never further from the received word than SC's) was dropped before the run. It is not guaranteed: SCL keeps only the 8 best partial paths at each information bit, so the SC path can be pruned. The surviving paths can then end with a worse final metric than the SC path would have had. The test passed on its 500 draws, but that was luck, not a property of the decoder.

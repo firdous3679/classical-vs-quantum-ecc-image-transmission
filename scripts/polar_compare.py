@@ -151,6 +151,9 @@ def write_md(res, secs):
           f"construction at p_d = p_u({G_DESIGN}) = {res['design_p']:.6f} (one frozen set per N), exact check-node update, "
           f"SC and SCL with L = {L} (no CRC), same received words for both. {res['n_codewords']:,} codewords per (N, γ), "
           f"seed [{SEED}, N, round(10000γ), chunk]. Repetition-3: majority vote, exact. Run time {secs:.0f} s.", "",
+          f"**Design flip probability:** one, not one per γ. The frozen sets were built once per N, at p_d = p_u({G_DESIGN}) = "
+          f"{res['design_p']:.6f}, and the same code was used at all eight γ. At each γ the decoders use that γ's true p_u "
+          "in the channel LLRs.", "",
           "**12-bit group failure** (the quantity of the paper's codeword table): probability that a group of 12 payload "
           "bits has at least one error. Polar: payload bits of a codeword in payload order are cut into consecutive groups "
           "of 12 (⌊K/12⌋ groups; leftover bits only in BER); one group per codeword is chosen at random, giving independent "
