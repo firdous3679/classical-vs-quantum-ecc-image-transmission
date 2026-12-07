@@ -218,7 +218,7 @@ def figure(res):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     col = {64: "#f47230", 256: "#00b894", 1024: "#257de0"}
-    fig, ax = plt.subplots(figsize=(7.5, 5))
+    fig, ax = plt.subplots(figsize=(9.5, 5))
     ax.plot(GAMMAS, [res["rep3"][str(g)]["group_failure"] for g in GAMMAS], color="#222222", lw=2, marker="o", ms=5,
             label="Repetition-3, majority (exact)")
     for i, N in enumerate(NS):
@@ -232,7 +232,7 @@ def figure(res):
                     label=f"Polar N = {N}, {dec}")
             for x, e in zip(xs, es):
                 if e["count"]:
-                    ax.plot([x, x], [max(e["ci95_low"], 1e-7), e["ci95_high"]], color=col[N], lw=1)
+                    ax.plot([x, x], [max(e["ci95_low"], 1e-8), e["ci95_high"]], color=col[N], lw=1)
                 else:
                     ax.plot(x, e["upper_bound_one_sided"], marker="v", ms=6, color=col[N],
                             mfc="white" if dec == "SC" else col[N], ls="")
@@ -243,7 +243,8 @@ def figure(res):
     ax.grid(alpha=0.25, which="both", lw=0.5)
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
-    ax.legend(fontsize=7.5, frameon=False, loc="lower right")
+    ax.set_ylim(1e-8, 0.1)
+    ax.legend(fontsize=8, frameon=False, loc="upper left", bbox_to_anchor=(1.01, 1.0))
     fig.text(0.01, 0.005, "Bars: 95% Clopper–Pearson. ▼: one-sided 95% upper bound where no failure was seen "
              f"({res['n_codewords']:,} codewords per point).", fontsize=7)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
@@ -254,9 +255,13 @@ def figure(res):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--figure-only", action="store_true", help="redraw the figure from polar.json (no simulation)")
     ap.add_argument("--n", type=int, default=1_000_000)
     ap.add_argument("--workers", type=int, default=12)
     a = ap.parse_args()
+    if a.figure_only:
+        figure(json.loads((RESULTS / "classical_compare" / "polar.json").read_text()))
+        return
     assert a.n % CHUNK == 0
     t0 = time.time()
     # largest jobs first

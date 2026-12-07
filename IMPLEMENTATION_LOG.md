@@ -1180,6 +1180,38 @@ Firdous accepted the test-set confirmation run (478989b). Both follow-ups read o
   - RSNA EfficientNet-B0: 4.
 - The other 784 differences have CIs entirely above 0.
 
+## Rate-1/3 polar code vs three-fold repetition, codeword level (7 Dec 2026, D90)
+Requested by Firdous. No images, no test set, and no existing result file changed.
+
+**Order of work:**
+1. The plan (`results/classical_compare/POLAR_PLAN.md`) and D90 were committed first (fd9ea0a).
+2. A timing check on noiseless words fixed the sample size; it gave no error information.
+3. `src/qmit/polar.py`, `tests/test_polar.py` (25 tests, all pass) and `scripts/polar_compare.py` were committed before the run (8786284).
+4. A smoke test checked the pipeline. It used chunk indices outside the plan's range and wrote only to the scratchpad.
+
+One test, "SCL-8 never further from the received word than SC", was dropped before the run: it is not guaranteed, because SCL can prune the SC path.
+
+**Run:** once, with 1,000,000 codewords per (N, γ) and 12 workers. It took 1347 s with no crash.
+
+After the run, the figure was redrawn from polar.json (`--figure-only`). That fixed two styling problems: the legend now sits outside the plot, and CI bars are drawn down to 1e-8 instead of being cut at 1e-7. Points are dodged horizontally by up to ±5% of γ for readability. No number changed.
+
+**Result:** 12-bit group failure at γ = 0.12. Repetition-3 is exactly 3.33e-02.
+
+| N | decoder | group failure [95% CI] | codeword error [95% CI] | verdict |
+|---|---|---|---|---|
+| 64 | SC | 2.80e-05 [1.86e-05, 4.05e-05] | 2.55e-04 [2.25e-04, 2.88e-04] | polar better |
+| 64 | SCL-8 | 4.00e-06 [1.09e-06, 1.02e-05] | 2.24e-04 [1.96e-04, 2.55e-04] | polar better |
+| 256 | SC | 1.00e-06 [2.53e-08, 5.57e-06] | 3.00e-06 [6.19e-07, 8.77e-06] | polar better |
+| 256 | SCL-8 | 0 (< 3.00e-06) | 2.00e-06 [2.42e-07, 7.22e-06] | polar better |
+| 1024 | SC | 0 (< 3.00e-06) | 0 (< 3.00e-06) | polar better |
+| 1024 | SCL-8 | 0 (< 3.00e-06) | 0 (< 3.00e-06) | polar better |
+
+All six primary verdicts are "polar better". All 48 group verdicts (6 × 8 γ) and all 48 BER verdicts are also "polar better". At γ = 0.12, BER is 4.34e-05 (N = 64 SC) against repetition-3's 2.82e-03.
+
+The polar codes cost 2.003–2.048 extra bits per payload bit, against repetition-3's 2.000.
+
+For context, from Part 1 (not part of this plan): the quantum [[144,12,12]] code's 12-bit failure at γ = 0.12 is 1.56e-03 [1.48e-03, 1.64e-03], at 11 extra qubits per payload bit. All three rate-1/3 polar codes have lower group failure at that point, at about 2 extra bits per payload bit.
+
 ## Open questions
 - Classical comparison (Parts 1–2): for classical bits read in the X basis, classical repetition beats the [[144,12,12]] code at equal or lower qubit cost, at code level and image level (validation). Decide how the paper frames the quantum code. Paper not edited.
 - Aer check 3: the twirl is exact for transversal X readout with noiseless syndromes (real vs twirled gap 0 on small codes, with a general reason). Decide whether and how the paper states this; the brief's wording treats the twirl as an approximation. Paper not edited.
