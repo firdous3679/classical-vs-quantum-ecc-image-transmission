@@ -1239,6 +1239,9 @@ For context, from Part 1 (not part of this plan): the quantum [[144,12,12]] code
 - BCH proof: a run under 100,000 trials prints that it is a smoke run and writes a separate `_smoke` JSON. Before this fix, the smoke run in the snapshot clone (n = 2000) overwrote the clone's copy of bch_shortcut_proof.json; the copy in this repository was never touched.
 - Snapshot rebuilt with the author's address.
 
+## Licence restored (7 Dec 2026, D93)
+- The MIT LICENSE is restored, the same text as in D91. The README says MIT licence. The snapshot is rebuilt.
+
 ## Open questions
 - Classical comparison (Parts 1–2): for classical bits read in the X basis, classical repetition beats the [[144,12,12]] code at equal or lower qubit cost, at code level and image level (validation). Decide how the paper frames the quantum code. Paper not edited.
 - Aer check 3: the twirl is exact for transversal X readout with noiseless syndromes (real vs twirled gap 0 on small codes, with a general reason). Decide whether and how the paper states this; the brief's wording treats the twirl as an approximation. Paper not edited.

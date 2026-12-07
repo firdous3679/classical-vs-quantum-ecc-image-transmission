@@ -188,4 +188,4 @@ Recorded totals:
 
 ## Licence and citation
 
-Licence: to be decided. To cite, see `CITATION.cff`.
+MIT licence (`LICENSE`). To cite, see `CITATION.cff`.

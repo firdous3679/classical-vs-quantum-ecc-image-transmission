@@ -228,3 +228,4 @@ Full plan: `results/classical_compare/TEST_PLAN.md`. Only planned test-set run f
   - **.gitignore:** now ignores `results/runs/*/test_predictions.csv` for future runs. Files already tracked stay tracked here.
   - **BCH proof:** with fewer than 100,000 trials per code, `scripts/bch_shortcut_proof.py` prints that the run is too small to be a pass/fail check and writes `bch_shortcut_proof_smoke.json`, so a short run no longer overwrites the stored result. The stored `bch_shortcut_proof.json` is unchanged.
   - **Snapshot author:** the given address, via SNAPSHOT_AUTHOR_EMAIL.
+- **D93. Licence (Firdous, 7 Dec 2026).** The MIT LICENSE removed under D92 is restored, unchanged from D91 ("Copyright (c) 2026 Firdous Kausar"). The README states the MIT licence. No number changed.
