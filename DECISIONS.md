@@ -194,3 +194,16 @@ Full plan: `results/classical_compare/TEST_PLAN.md`. Only planned test-set run f
 - **D89. Figure styling and a derived listing (7 Dec 2026): no new analysis, no test image read.** Requested by Firdous after accepting 478989b. Both scripts read only `results/classical_compare/test.json`; test.md and test.json are not edited.
   - `scripts/cc_test_figures.py`: v2 figures (PNG and PDF) with readable labels. In the cost figure, colour = code and marker = uniform or importance source, replacing the text labels. In the gamma figure, selective quantum Grad-CAM and uniform quantum get distinct colours. Every plotted value and CI end is asserted equal to test.json before saving. The original figures are kept.
   - `scripts/cc_test_s1_exceptions.py` → `results/classical_compare/test_s1_exceptions.md`. It lists every S1 difference with CI entirely below 0 (8 of 800, all RSNA, EfficientNet-B0, fixed map) and every one whose CI includes 0 (8), over all gammas, both evaluators and the pooled, AP and PA groups. Values are copied, not recomputed.
+- **D90. Rate-1/3 polar code vs three-fold repetition, codeword level (Firdous, 7 Dec 2026; fixed BEFORE running).** No images and no test set; existing result files are unchanged. Full plan: `results/classical_compare/POLAR_PLAN.md`.
+  - **Channel:** BSC with p_u(γ) at λ = 0, at the eight γ values.
+  - **Codes:** N = 64, 256 and 1024 with K = ⌊N/3⌋ = 21, 85 and 341. G_N = F^{⊗m} in natural order, non-systematic, frozen bits 0. Built with the BSC Bhattacharyya recursion at design p_d = p_u(0.12); one frozen set per N, used at all γ.
+  - **Decoders:** SC, and SCL with L = 8 (LLR path metric, no CRC), both with the exact check-node update. A tie decides 0. Both decode the same received words.
+  - **Baseline:** repetition-3 majority, exact. The 12-bit group failure is 1 − (1 − q)¹² with q = 3p² − 2p³.
+  - **Metrics:**
+    - BER, with a bootstrap over codewords (2000 resamples, seed 12345);
+    - 12-bit group failure. Groups are consecutive payload bits within a codeword: ⌊K/12⌋ groups, with leftover bits excluded. The primary estimate takes one random complete group per codeword, giving independent trials and a Clopper–Pearson 95% interval; with zero failures, the one-sided bound 1 − 0.05^(1/n). The share of all groups is secondary;
+    - codeword error rate.
+  - **Sample:** n = 1,000,000 codewords per (N, γ), seed `[4401, N, round(10000·γ), chunk]`.
+  - **Rule at each γ:** "polar better" if the upper end is below the repetition-3 value; "repetition better" if the lower end is above it; otherwise "no clear difference".
+  - **Primary verdict:** at γ = 0.12, for each of the 6 (N, decoder) pairs. Other γ and BER are secondary.
+  - Unit tests (`tests/test_polar.py`) must pass before the run.
