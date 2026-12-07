@@ -25,6 +25,10 @@ results/**/*example*.png
 results/**/*examples*.png
 results/**/*examples_*.png
 
+# ---------------------------------------------------------------- per-image predictions on test sets
+# files already tracked stay tracked in the private record; new runs do not add them (D92)
+results/runs/*/test_predictions.csv
+
 # ---------------------------------------------------------------- private material
 Research Papers/
 .env

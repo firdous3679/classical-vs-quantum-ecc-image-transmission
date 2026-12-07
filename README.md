@@ -42,6 +42,8 @@ Every test-set run and the polar comparison were planned in writing, and the pla
 
 The hashes above refer to the full commit history. That history, and the detailed implementation log, are kept privately, and are available to editors and reviewers on request. This public repository is a snapshot of the final tree.
 
+Many files refer to `IMPLEMENTATION_LOG.md`. That working log is kept with the private history and is not part of this snapshot. The decisions and their order are recorded in `DECISIONS.md` and in the plan files (`results/classical_compare/TEST_PLAN.md`, `results/classical_compare/POLAR_PLAN.md`).
+
 ## Layout
 
 | Path | Contents |
@@ -95,7 +97,7 @@ The datasets are not in this repository and must not be redistributed. Get each 
 - the codeword pools and the quantum code's failure-rate table and curve;
 - the codeword-level comparison (needs the pools);
 - the polar code against repetition;
-- the BCH decoder-shortcut proof;
+- the BCH decoder-shortcut proof (`scripts/bch_shortcut_proof.py`; the check needs at least 100,000 trials per code, the default. A shorter run, such as `--n 2000`, is only a smoke run: it reports mismatches but no pass/fail, and writes `bch_shortcut_proof_smoke.json` so the stored result is not overwritten);
 - the Aer cross-check;
 - the agreement figures replotted from `results/classical_compare/test.json`, and the S1 listing;
 - the paper-number tables built from the saved summaries (`scripts/paper_numbers.py`);
@@ -186,4 +188,4 @@ Recorded totals:
 
 ## Licence and citation
 
-MIT licence (`LICENSE`). To cite, see `CITATION.cff`.
+Licence: to be decided. To cite, see `CITATION.cff`.

@@ -1231,6 +1231,14 @@ For context, from Part 1 (not part of this plan): the quantum [[144,12,12]] code
 - tests/conftest.py no longer imports qmit.utils, which needs torch, so the Aer tests run in the qmit-aer environment (9 pass);
 - README: order of work, RSNA link, paper items, and the checks that fail with retrained models.
 
+## Publication fixes (7 Dec 2026, D92)
+- The MIT LICENSE (D91) is removed: licence to be decided.
+- The README now notes the private log.
+- D91 is reworded.
+- `test_predictions.csv` is ignored for new runs.
+- BCH proof: a run under 100,000 trials prints that it is a smoke run and writes a separate `_smoke` JSON. Before this fix, the smoke run in the snapshot clone (n = 2000) overwrote the clone's copy of bch_shortcut_proof.json; the copy in this repository was never touched.
+- Snapshot rebuilt with the author's address.
+
 ## Open questions
 - Classical comparison (Parts 1–2): for classical bits read in the X basis, classical repetition beats the [[144,12,12]] code at equal or lower qubit cost, at code level and image level (validation). Decide how the paper frames the quantum code. Paper not edited.
 - Aer check 3: the twirl is exact for transversal X readout with noiseless syndromes (real vs twirled gap 0 on small codes, with a general reason). Decide whether and how the paper states this; the brief's wording treats the twirl as an approximation. Paper not edited.

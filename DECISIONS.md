@@ -210,7 +210,7 @@ Full plan: `results/classical_compare/TEST_PLAN.md`. Only planned test-set run f
   - Test dropped before the run: `test_scl8_never_worse_metric_than_sc_on_small_code` (SCL-8's decoded codeword never further from the received word than SC's) was dropped before the run. It is not guaranteed: SCL keeps only the 8 best partial paths at each information bit, so the SC path can be pruned. The surviving paths can then end with a worse final metric than the SC path would have had. The test passed on its 500 draws, but that was luck, not a property of the decoder.
 - **D91. Publication (Firdous, 7 Dec 2026).** This repository, with its full history, stays private as the record; nothing is removed from it. The public release is a separate snapshot with no history, built by `scripts/make_public_snapshot.sh <commit>` into `../classical-vs-quantum-ecc-image-transmission`.
   - **Left out of the snapshot:**
-    - the handoff document and IMPLEMENTATION_LOG.md;
+    - an internal project note and IMPLEMENTATION_LOG.md;
     - the 11 figures that show dataset images;
     - every `results/runs/*/test_predictions.csv`;
     - every `results/runs/*_smoke/` folder;
@@ -218,6 +218,13 @@ Full plan: `results/classical_compare/TEST_PLAN.md`. Only planned test-set run f
     - the snapshot script itself.
   - **Snapshot author:** the e-mail is a placeholder until Firdous gives the address; the machine-hostname address is never used.
   - **Licence:** MIT.
-  - **Wording only, no number changed:** "first paper's rule", "old paper's rule" and "handoff's rule" are replaced in `src/qmit/importance/blocks.py`, `scripts/phase3_classifiers_importance.py` and `results/phase3/summary.md`. In blocks.py the "handoff's rule" phrase described the block-weight rule (mean of the map over the block), not the variance baseline, so it was removed rather than renamed.
+  - **Wording only, no number changed:** "first paper's rule" and "old paper's rule" are replaced by "variance baseline rule" in `src/qmit/importance/blocks.py`, `scripts/phase3_classifiers_importance.py` and `results/phase3/summary.md`. In blocks.py a third phrase, naming the source of the block-weight rule (mean of the map over the block), was removed rather than renamed, because that rule is not the variance baseline.
   - **Aer interpreter:** the path to the qmit-aer Python is now given by `QMIT_AER_PYTHON`, with a clear error when qiskit-aer is missing. The stored Aer result files are unchanged.
   - **README:** adds the order of work (plan and run commit hashes), the RSNA link from the paper's data statement, paper items mapped to commands, and the checks that fail with retrained models.
+- **D92. Publication fixes (Firdous, 7 Dec 2026).** No number changed.
+  - **Licence:** the MIT LICENSE added under D91 is removed. The licence is to be decided, and the README says so.
+  - **README:** notes that many files refer to IMPLEMENTATION_LOG.md, which is kept with the private history, and that DECISIONS.md and the plan files carry the decisions and their order.
+  - **D91 entry:** reworded to name no internal document.
+  - **.gitignore:** now ignores `results/runs/*/test_predictions.csv` for future runs. Files already tracked stay tracked here.
+  - **BCH proof:** with fewer than 100,000 trials per code, `scripts/bch_shortcut_proof.py` prints that the run is too small to be a pass/fail check and writes `bch_shortcut_proof_smoke.json`, so a short run no longer overwrites the stored result. The stored `bch_shortcut_proof.json` is unchanged.
+  - **Snapshot author:** the given address, via SNAPSHOT_AUTHOR_EMAIL.

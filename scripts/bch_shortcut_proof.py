@@ -77,8 +77,13 @@ def main():
                                           "pass": v["mismatches"] == 0 and v["trials"] >= 100_000}
         print(f"BCH(255,{k}) t={code.t}: {v['trials']} trials, {v['mismatches']} mismatches")
     out["pass"] = all(c["pass"] for c in out["codes"].values())
-    save_json(out, RESULTS / "classical_compare" / "bch_shortcut_proof.json")
-    print("pass:", out["pass"], f"({time.time() - t0:.0f} s)")
+    if a.n < 100_000:  # smoke run: too few trials for the check; do not overwrite the stored result (D92)
+        save_json(out, RESULTS / "classical_compare" / "bch_shortcut_proof_smoke.json")
+        print(f"smoke run: {a.n} trials per code is too small to be a pass/fail check (needs 100,000)"
+              f" ({time.time() - t0:.0f} s)")
+    else:
+        save_json(out, RESULTS / "classical_compare" / "bch_shortcut_proof.json")
+        print("pass:", out["pass"], f"({time.time() - t0:.0f} s)")
 
 
 if __name__ == "__main__":
