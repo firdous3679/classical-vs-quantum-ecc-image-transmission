@@ -1,10 +1,10 @@
 """Importance maps and 8x8 block weights.
 
 Every map M has values in [0, 1] (divided by its own maximum; an all-zero map stays zero).
-Block weight w_i = mean of M over 8x8 block i (the handoff's rule). The maximum over
-the block is available as the alternative the draft mentions.
+Block weight w_i = mean of M over 8x8 block i. The maximum over
+the block is available as an alternative.
 
-Variance baseline (first paper's rule): the pixel variance of each 8x8 block,
+Variance baseline rule: the pixel variance of each 8x8 block,
 spread over that block's pixels, then scaled to [0, 1].
 """
 from __future__ import annotations

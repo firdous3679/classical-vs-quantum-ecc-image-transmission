@@ -1212,6 +1212,25 @@ The polar codes cost 2.003–2.048 extra bits per payload bit, against repetitio
 
 For context, from Part 1 (not part of this plan): the quantum [[144,12,12]] code's 12-bit failure at γ = 0.12 is 1.56e-03 [1.48e-03, 1.64e-03], at 11 extra qubits per payload bit. All three rate-1/3 polar codes have lower group failure at that point, at about 2 extra bits per payload bit.
 
+## Publication preparation (7 Dec 2026, D91)
+**Audit (read-only).**
+- No secrets in the tree or history.
+- No tracked file over 10 MB.
+- 11 tracked PNGs show dataset images.
+- 13 `test_predictions.csv` files: 11 in full runs and 2 in smoke-run folders. The audit report said 12, which was a miscount.
+- Private notes are in the handoff document and in this log.
+
+**Preparation commits** (two, not three as the report said): c5c74b3 and 96a7c10.
+- c5c74b3: README, .gitignore, environment files, regeneration script, CITATION.cff.
+- 96a7c10: tests/conftest.py, which skips dataset tests when a dataset is absent.
+
+**D91 commit:**
+- LICENSE (MIT) and `scripts/make_public_snapshot.sh`;
+- wording changes to the variance-baseline rule (no number changed);
+- `QMIT_AER_PYTHON` for the Aer interpreter;
+- tests/conftest.py no longer imports qmit.utils, which needs torch, so the Aer tests run in the qmit-aer environment (9 pass);
+- README: order of work, RSNA link, paper items, and the checks that fail with retrained models.
+
 ## Open questions
 - Classical comparison (Parts 1–2): for classical bits read in the X basis, classical repetition beats the [[144,12,12]] code at equal or lower qubit cost, at code level and image level (validation). Decide how the paper frames the quantum code. Paper not edited.
 - Aer check 3: the twirl is exact for transversal X readout with noiseless syndromes (real vs twirled gap 0 on small codes, with a general reason). Decide whether and how the paper states this; the brief's wording treats the twirl as an approximation. Paper not edited.

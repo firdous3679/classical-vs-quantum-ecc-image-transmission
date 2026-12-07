@@ -3,7 +3,7 @@
 - Test images go through the Phase 2 per-block JPEG-75 codec with no noise (our decoder; equal to Pillow's).
 - Sender (ResNet-18, seed 0) and evaluator (DenseNet-121, seed 1): accuracy, AUC, sensitivity, specificity,
   95% bootstrap CIs (2000 resamples, seed 12345). Runs reused from Stage 2 (DECISIONS.md D11).
-- Importance sources: Grad-CAM (sender only, predicted class, layer4), pixel variance (old paper's rule), random
+- Importance sources: Grad-CAM (sender only, predicted class, layer4), pixel variance (variance baseline rule), random
   (uniform weights, seed 1). Block weight w_i = mean of the map over block i; the max is stored as an option.
   The evaluator is never used to build a map.
 - Checks against the earlier files: evaluator / sender predictions (Stage 2) and block weights (Stage 4).
@@ -116,7 +116,7 @@ def main():
     imp = res["importance"]
     L += ["## Importance maps\n",
           "- Sources: **Grad-CAM** of the sender (predicted class, layer4, one cell per 8x8 block, scaled to [0, 1]); "
-          "**variance** = pixel variance of each block, scaled to [0, 1] (old paper's rule); **random** = uniform "
+          "**variance** = pixel variance of each block, scaled to [0, 1] (variance baseline rule); **random** = uniform "
           "weights, seed 1. Block weight w_i = mean of the map over the block (max kept as an option; for variance the "
           f"two are identical: {imp['variance_mean_equals_max']}). The evaluator never builds a map.",
           f"- Same block weights as Stage 4: largest difference Grad-CAM {imp['max_abs_diff_vs_stage4']['gradcam']:.1e}, "

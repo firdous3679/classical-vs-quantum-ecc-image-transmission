@@ -1,7 +1,8 @@
 """Small versions of the Qiskit Aer cross-check (scripts/aer_check.py). Needs the separate env `qmit-aer`
 (qiskit, qiskit-aer, ldpc 2.4.1); skipped where qiskit-aer is not installed (e.g. the main `qmit` env).
 
-Run: PYTHONPATH=src /opt/anaconda3/envs/qmit-aer/bin/python -m pytest tests/test_aer_check.py
+Run (QMIT_AER_PYTHON = the python of the qmit-aer environment, see environment-aer.yml):
+  PYTHONPATH=src "$QMIT_AER_PYTHON" -m pytest tests/test_aer_check.py
 """
 import importlib.util
 from pathlib import Path
@@ -9,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-pytest.importorskip("qiskit_aer")
+pytest.importorskip("qiskit_aer", reason="needs the qmit-aer environment: set QMIT_AER_PYTHON to its python and run PYTHONPATH=src \"$QMIT_AER_PYTHON\" -m pytest tests/test_aer_check.py")
 
 ROOT = Path(__file__).resolve().parents[1]
 _sp = importlib.util.spec_from_file_location("aer_check", ROOT / "scripts" / "aer_check.py")

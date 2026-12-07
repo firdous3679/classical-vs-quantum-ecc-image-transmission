@@ -13,7 +13,7 @@ Check against the Stage 2 prediction files: sender: 0 labels differ, largest pro
 
 ## Importance maps
 
-- Sources: **Grad-CAM** of the sender (predicted class, layer4, one cell per 8x8 block, scaled to [0, 1]); **variance** = pixel variance of each block, scaled to [0, 1] (old paper's rule); **random** = uniform weights, seed 1. Block weight w_i = mean of the map over the block (max kept as an option; for variance the two are identical: True). The evaluator never builds a map.
+- Sources: **Grad-CAM** of the sender (predicted class, layer4, one cell per 8x8 block, scaled to [0, 1]); **variance** = pixel variance of each block, scaled to [0, 1] (variance baseline rule); **random** = uniform weights, seed 1. Block weight w_i = mean of the map over the block (max kept as an option; for variance the two are identical: True). The evaluator never builds a map.
 - Same block weights as Stage 4: largest difference Grad-CAM 0.0e+00, variance 0.0e+00.
 - Do variance and Grad-CAM rank the blocks alike? Spearman rank correlation per image, mean over images: all -0.225 [-0.240, -0.209]; normal -0.121 [-0.143, -0.098]; pneumonia -0.287 [-0.304, -0.270].
 
