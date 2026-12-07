@@ -191,3 +191,6 @@ Full plan: `results/classical_compare/TEST_PLAN.md`. Only planned test-set run f
   - Uniform BCH(255,131) beats selective quantum Grad-CAM@0.25 by +0.121 / +0.564 / +0.282.
   - It is non-inferior to uniform quantum: +0.004 / +0.014 / +0.017, all CIs above 0.
   - The full intervals and all secondary analyses are in `results/classical_compare/test.md`.
+- **D89. Figure styling and a derived listing (7 Dec 2026): no new analysis, no test image read.** Requested by Firdous after accepting 478989b. Both scripts read only `results/classical_compare/test.json`; test.md and test.json are not edited.
+  - `scripts/cc_test_figures.py`: v2 figures (PNG and PDF) with readable labels. In the cost figure, colour = code and marker = uniform or importance source, replacing the text labels. In the gamma figure, selective quantum Grad-CAM and uniform quantum get distinct colours. Every plotted value and CI end is asserted equal to test.json before saving. The original figures are kept.
+  - `scripts/cc_test_s1_exceptions.py` → `results/classical_compare/test_s1_exceptions.md`. It lists every S1 difference with CI entirely below 0 (8 of 800, all RSNA, EfficientNet-B0, fixed map) and every one whose CI includes 0 (8), over all gammas, both evaluators and the pooled, AP and PA groups. Values are copied, not recomputed.

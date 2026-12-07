@@ -1160,6 +1160,26 @@ Notable secondary results:
 
 Figure note: some point labels in the cost figure overlap. They were left as they are, because the analysis is not rerun.
 
+### Follow-ups after acceptance (7 Dec 2026, D89): figure replot and S1 exceptions listing
+Firdous accepted the test-set confirmation run (478989b). Both follow-ups read only `results/classical_compare/test.json`. There was no re-analysis and no test image was read. test.md and test.json are unchanged.
+
+**1. Figure replot.** `scripts/cc_test_figures.py` writes `figures/cc_test_agreement_vs_cost_v2.{png,pdf}` and `figures/cc_test_agreement_vs_gamma_v2.{png,pdf}`. The originals are kept.
+- Cost figure: the text labels are gone. Colour now shows the code family, marker shape shows uniform vs importance source, and a two-part legend sits below the panels.
+- Gamma figure: selective quantum Grad-CAM is violet, dashed, with open triangles. Uniform quantum is blue, solid, with filled circles.
+- The palette is the dataviz skill's reference categorical order. Its validator could not be run because Node is not installed. Colour is never the only cue: marker shapes and dash styles also differ.
+- Before saving, each plotted point and both CI ends are read back from the matplotlib artists and asserted exactly equal to test.json. That is 63 points for the cost figure and 144 for the gamma figure, and all passed.
+
+**2. S1 exceptions.** `scripts/cc_test_s1_exceptions.py` writes `results/classical_compare/test_s1_exceptions.md`.
+- Scope: 10 S1 differences × 8 gammas × 10 dataset-evaluator-group combinations (each dataset pooled; RSNA also AP and PA; both evaluators) = 800 differences.
+- **CI entirely below 0: 8**, as Firdous expected. All 8 are RSNA, EfficientNet-B0, fixed map:
+  - uniform rep-3 − selective rep-5 fixed map: pooled at γ 0.1 and 0.12, AP at 0.12, PA at 0.08, 0.1 and 0.12;
+  - uniform BCH(255,163) − selective BCH(255,131) fixed map: pooled and PA at 0.12.
+- **CI includes 0: 8**:
+  - PneumoniaMNIST, DenseNet-121, γ 0.12: 2;
+  - RSNA AP, DenseNet-121, γ 0.12: 2;
+  - RSNA EfficientNet-B0: 4.
+- The other 784 differences have CIs entirely above 0.
+
 ## Open questions
 - Classical comparison (Parts 1–2): for classical bits read in the X basis, classical repetition beats the [[144,12,12]] code at equal or lower qubit cost, at code level and image level (validation). Decide how the paper frames the quantum code. Paper not edited.
 - Aer check 3: the twirl is exact for transversal X readout with noiseless syndromes (real vs twirled gap 0 on small codes, with a general reason). Decide whether and how the paper states this; the brief's wording treats the twirl as an approximation. Paper not edited.
