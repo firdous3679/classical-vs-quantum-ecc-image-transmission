@@ -63,6 +63,38 @@
       "max_prob_diff": 0.0
     }
   },
-  "n_comparisons": 12,
+  "rsna": {
+    "none vs rsna_test.npz": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "full vs rsna_test.npz": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "quantum/gradcam@0.25 vs rsna_test.npz": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "quantum/fixedmap@0.25 vs rsna_test.npz": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "quantum/variance@0.25 vs rsna_test.npz": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    },
+    "quantum/shuffle@0.25 vs rsna_test.npz": {
+      "counts_equal": true,
+      "labels_equal_share": 1.0,
+      "max_prob_diff": 0.0
+    }
+  },
+  "n_comparisons": 18,
   "pass": true
 }

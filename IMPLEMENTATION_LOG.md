@@ -1128,6 +1128,11 @@ The reproduction check (`check --split test`) compared the six stored schemes wi
 
 Following the approval, no new-scheme result has been opened. RSNA (Session 2) waits for Firdous's go.
 
+### Session 2: RSNA test set (6–7 Dec 2026)
+Firdous gave the go on 6 Dec. The Session 1 log was committed first (1ad01a4). The run used caffeinate, batches of 100 and 12 workers, and moved to AC power soon after the start. It completed without a crash or restart: 4496/4496 images in 45246 s (10.1 s per image), finishing 7 Dec 00:19.
+
+The reproduction check was then rerun on all three datasets together, 18 comparisons in all. Every comparison had equal counts and a maximum probability difference of 0.0. **Result: PASS for PneumoniaMNIST, BRISC and RSNA.** This record was committed before the analysis was run.
+
 ## Open questions
 - Classical comparison (Parts 1–2): for classical bits read in the X basis, classical repetition beats the [[144,12,12]] code at equal or lower qubit cost, at code level and image level (validation). Decide how the paper frames the quantum code. Paper not edited.
 - Aer check 3: the twirl is exact for transversal X readout with noiseless syndromes (real vs twirled gap 0 on small codes, with a general reason). Decide whether and how the paper states this; the brief's wording treats the twirl as an approximation. Paper not edited.
