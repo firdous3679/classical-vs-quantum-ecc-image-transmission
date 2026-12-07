@@ -185,3 +185,9 @@ Full plan: `results/classical_compare/TEST_PLAN.md`. Only planned test-set run f
   - how the validation samples were drawn;
   - what `tests/test_bch.py` checks;
   - two figures: agreement vs extra qubits per bit at γ = 0.12, and agreement vs γ for six schemes. Names are from the TEST_PLAN.md table, because no paper file is in this folder.
+- **D88. Outcome (7 Dec 2026), recorded after the single analysis run; no rule was changed.**
+  - All three reproduction checks passed (18 comparisons, exact).
+  - At γ = 0.12 with DenseNet-121, H1 and H2 hold on all three datasets, so **the main claim is CONFIRMED** under the D77–D87 rule.
+  - Uniform BCH(255,131) beats selective quantum Grad-CAM@0.25 by +0.121 / +0.564 / +0.282.
+  - It is non-inferior to uniform quantum: +0.004 / +0.014 / +0.017, all CIs above 0.
+  - The full intervals and all secondary analyses are in `results/classical_compare/test.md`.

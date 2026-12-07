@@ -1133,6 +1133,33 @@ Firdous gave the go on 6 Dec. The Session 1 log was committed first (1ad01a4). T
 
 The reproduction check was then rerun on all three datasets together, 18 comparisons in all. Every comparison had equal counts and a maximum probability difference of 0.0. **Result: PASS for PneumoniaMNIST, BRISC and RSNA.** This record was committed before the analysis was run.
 
+### Step 4: analysis and report (7 Dec 2026)
+`summary --split test` was run once (58 s, no error). It wrote:
+- `results/classical_compare/test.md` and `test.json`;
+- `figures/cc_test_agreement_vs_cost.png` and `figures/cc_test_agreement_vs_gamma.png`.
+
+A hand-written "Run record" section was added at the top of test.md. It holds commits, timings, the check result and the figure paths. No number was changed.
+
+Primary result (γ = 0.12, DenseNet-121, class-balanced agreement, 95% paired bootstrap CI):
+
+| Dataset | H1: BCH(255,131) − selective quantum Grad-CAM@0.25 | H2: BCH(255,131) − uniform quantum |
+|---|---|---|
+| PneumoniaMNIST | +0.121 [+0.104, +0.137] | +0.004 [+0.002, +0.006] |
+| BRISC | +0.564 [+0.554, +0.574] | +0.014 [+0.011, +0.018] |
+| RSNA | +0.282 [+0.273, +0.291] | +0.017 [+0.015, +0.019] |
+
+**Main claim: CONFIRMED.**
+
+Notable secondary results:
+- In S1, two of 60 differences fail "no selective scheme clearly better than uniform", both on RSNA with EfficientNet-B0 at γ = 0.12:
+  - uniform BCH(255,163) − selective BCH(255,131) fixed map: −0.010 [−0.014, −0.006];
+  - uniform rep-3 − selective rep-5 fixed map: −0.018 [−0.022, −0.014].
+  With DenseNet-121 (main) none fails.
+- In S2, all 48 differences are positive with CIs excluding 0.
+- BCH miscorrections: 0 in all 168 cells (7 BCH schemes × 8 gammas × 3 datasets). Detected failures occur and are counted in test.md.
+
+Figure note: some point labels in the cost figure overlap. They were left as they are, because the analysis is not rerun.
+
 ## Open questions
 - Classical comparison (Parts 1–2): for classical bits read in the X basis, classical repetition beats the [[144,12,12]] code at equal or lower qubit cost, at code level and image level (validation). Decide how the paper frames the quantum code. Paper not edited.
 - Aer check 3: the twirl is exact for transversal X readout with noiseless syndromes (real vs twirled gap 0 on small codes, with a general reason). Decide whether and how the paper states this; the brief's wording treats the twirl as an approximation. Paper not edited.
