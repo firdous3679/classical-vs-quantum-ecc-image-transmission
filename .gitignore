@@ -1,17 +1,43 @@
-# data (read-only, never committed)
+# ---------------------------------------------------------------- datasets (never committed; licences forbid redistribution)
 datasets/
 dataset_check/
-# checkpoints and large outputs
+*.dcm
+*.dicom
+*.zip
+
+# ---------------------------------------------------------------- model checkpoints and large outputs
+# outputs/ holds trained models (outputs/runs/*/best.pt), codeword pools (outputs/qldpc/),
+# image-level simulation outputs, data caches and logs. Regenerate with scripts/regenerate_prerequisites.sh.
 outputs/
 *.pt
 *.pth
+*.ckpt
+*.safetensors
 *.npz
 *.npy
+*.h5
+*.pkl
 results/cache/
-# misc
+
+# Figures that show dataset images (written by the Stage 4 / RSNA / BRISC check scripts).
+# Files of this kind already tracked are listed in the publication audit; untracking them is the author's decision.
+results/**/*example*.png
+results/**/*examples*.png
+results/**/*examples_*.png
+
+# ---------------------------------------------------------------- private material
+Research Papers/
+.env
+kaggle.json
+.netrc
+
+# ---------------------------------------------------------------- caches and editor files
 .DS_Store
 __pycache__/
 *.pyc
 .pytest_cache/
 .ipynb_checkpoints/
 *.egg-info/
+.Rhistory
+.vscode/
+.idea/

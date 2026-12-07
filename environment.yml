@@ -1,3 +1,8 @@
+# Main environment `qmit`: every result except the Qiskit-Aer cross-check.
+# Exported from the conda env used for all runs: Python 3.11.18, macOS 15.5 on Apple M4 Max (osx-arm64).
+# Pins are exact. The conda (non-pip) pins are osx-arm64 builds; on another platform drop that block's version
+# pins (or use requirements-lock.txt with Python 3.11.18). ldpc is pinned to 2.4.1 (decoder API, D9).
+# Create from the repository root:  conda env create -f environment.yml
 name: qmit
 channels:
   - defaults
@@ -50,7 +55,7 @@ dependencies:
       - pytest==9.2.0
       - python-dateutil==4.0.0
       - pyyaml==6.0.4
-      - qmit==0.1.0
+      - -e .   # this repository (package qmit, src/qmit)
       - scikit-image==0.26.0
       - scikit-learn==1.9.1
       - scipy==1.17.1

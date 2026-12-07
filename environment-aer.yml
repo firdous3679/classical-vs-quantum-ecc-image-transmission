@@ -1,0 +1,57 @@
+# Separate environment `qmit-aer`: only for the Qiskit-Aer cross-check (scripts/aer_check.py, tests/test_aer_check.py).
+# Kept apart so that qiskit does not change any package of the main environment.
+# Exported from the env used for the run: Python 3.11.18, macOS 15.5 on Apple M4 Max (osx-arm64). ldpc pinned to 2.4.1.
+# Create from the repository root:  conda env create -f environment-aer.yml
+# Run with the repository's src on the path (the package is not installed here):
+#   PYTHONPATH=src conda run -n qmit-aer python scripts/aer_check.py
+name: qmit-aer
+channels:
+  - defaults
+dependencies:
+  - bzip2=1.0.8
+  - ca-certificates=2026.11.5
+  - libcxx=23.1.4
+  - libexpat=2.10.0
+  - libffi=3.4.8
+  - libzlib=1.3.2
+  - ncurses=6.6
+  - openssl=3.5.9
+  - packaging=26.3
+  - pip=26.2.2
+  - python=3.11.18
+  - readline=8.3
+  - setuptools=84.2.1
+  - sqlite=3.54.1
+  - tk=8.6.15
+  - wheel=0.48.0
+  - xz=5.8.4
+  - zlib=1.3.2
+  - pip:
+      - contourpy==1.3.3
+      - cycler==0.12.1
+      - dill==0.4.1
+      - fonttools==4.69.1
+      - iniconfig==2.3.1
+      - kiwisolver==1.5.1
+      - ldpc==2.4.1
+      - matplotlib==3.11.2
+      - networkx==3.6.1
+      - numpy==2.4.6
+      - pillow==13.0.0
+      - pluggy==1.7.0
+      - psutil==7.2.2
+      - pygments==2.21.0
+      - pymatching==2.4.0
+      - pyparsing==3.3.3
+      - pytest==9.2.0
+      - python-dateutil==4.0.0
+      - qiskit==2.6.3
+      - qiskit-aer==0.18.4
+      - rustworkx==0.18.1
+      - scipy==1.17.1
+      - sinter==1.16.0
+      - stevedore==5.10.0
+      - stim==1.16.0
+      - tqdm==4.70.1
+      - typing-extensions==4.16.0
+      - tzdata==2026.6

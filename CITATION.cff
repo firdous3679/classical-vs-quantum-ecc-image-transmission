@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below (reference to be completed on publication)."
+title: "Classical and quantum error correction for image transmission over quantum channels: a comparison at equal qubit cost"
+type: software
+authors:
+  - family-names: Kausar
+    given-names: Firdous
+# TODO before release: add co-authors (if any), ORCID, the repository URL and the release version/date.
+# repository-code: "https://github.com/<owner>/<repository>"
+# version: "1.0.0"
+# date-released: "YYYY-MM-DD"
+preferred-citation:
+  type: article
+  title: "Classical and quantum error correction for image transmission over quantum channels: a comparison at equal qubit cost"
+  authors:
+    - family-names: Kausar
+      given-names: Firdous
+  # TODO: journal, year, volume, pages/article number, DOI
+  journal: "TBD"
+  year: 2026
